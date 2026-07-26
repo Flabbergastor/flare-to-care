@@ -21,7 +21,7 @@ export default function AboutPage() {
             <Image src="/logo.png" alt="Flare to Care Logo" width={400} height={300} className="max-w-full h-auto" />
           </div>
           <h1 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900">About Flare to Care</h1>
-          <p className="text-xl text-purple-600 font-semibold">Your Partner in Remission</p>
+          <p className="text-xl text-purple-600 font-semibold">Personal Health Tracker</p>
         </div>
 
         <div className="space-y-8">
@@ -29,10 +29,9 @@ export default function AboutPage() {
             <CardContent className="pt-6">
               <h2 className="text-2xl font-bold mb-4 text-gray-900 text-center">Our Mission</h2>
               <p className="text-lg text-gray-700 leading-relaxed text-center max-w-3xl mx-auto">
-                Flare to Care was created to support the 7+ million people worldwide living with Inflammatory Bowel
-                Disease (IBD). We understand the daily challenges of managing Crohn's disease and Ulcerative Colitis
-                because our founder lives with Crohn's disease. This platform provides comprehensive tools to track
-                symptoms, manage diet, schedule medications, and connect with a supportive community.
+                Flare to Care was created to support individuals living with chronic health conditions. 
+                This platform provides comprehensive tools to track symptoms, manage diet, schedule medications, 
+                and monitor lab results in one secure place.
               </p>
             </CardContent>
           </Card>
@@ -44,8 +43,8 @@ export default function AboutPage() {
                 <h3 className="text-xl font-bold mb-3 text-gray-900">Social Enterprise</h3>
                 <p className="text-gray-700 leading-relaxed">
                   We operate on an ad-based revenue model where{" "}
-                  <strong className="text-purple-600">15% of net revenue</strong> is donated to the Crohn's & Colitis
-                  Foundation for critical research and patient support.
+                  <strong className="text-purple-600">15% of net revenue</strong> is donated to health research 
+                  organizations for critical patient support.
                 </p>
               </CardContent>
             </Card>
@@ -55,8 +54,8 @@ export default function AboutPage() {
                 <Users className="h-12 w-12 text-purple-600 mx-auto mb-4" />
                 <h3 className="text-xl font-bold mb-3 text-gray-900">Community Driven</h3>
                 <p className="text-gray-700 leading-relaxed">
-                  Built with feedback from the IBD community in Georgia, including partnerships with Camp Oasis, and
-                  continuous collaboration with patients and healthcare providers.
+                  Built with feedback from the community, patient advocacy groups, and continuous collaboration with 
+                  healthcare providers.
                 </p>
               </CardContent>
             </Card>
@@ -66,8 +65,8 @@ export default function AboutPage() {
                 <Award className="h-12 w-12 text-purple-600 mx-auto mb-4" />
                 <h3 className="text-xl font-bold mb-3 text-gray-900">Research Support</h3>
                 <p className="text-gray-700 leading-relaxed">
-                  Supporting the Crohn's & Colitis Foundation through our donation program established October 7, 2025.
-                  Together, we're working toward better treatments and ultimately a cure.
+                  Supporting health foundations through our donation program established October 7, 2025. 
+                  Together, we're working toward better treatments.
                 </p>
               </CardContent>
             </Card>
@@ -77,14 +76,13 @@ export default function AboutPage() {
             <CardContent className="pt-6">
               <h2 className="text-2xl font-bold mb-4 text-gray-900 text-center">Our Story</h2>
               <p className="text-gray-700 leading-relaxed mb-4 text-center max-w-3xl mx-auto">
-                Founded by someone who personally experiences the challenges of Crohn's disease, Flare to Care was born
-                from the need for better tools to manage this complex condition. After years of tracking symptoms on
-                paper and struggling to identify triggers, we created a platform that makes health management
-                accessible, even during the most difficult flare-ups.
+                Flare to Care was born from the need for better, more accessible tools to manage complex health conditions. 
+                After seeing the difficulties of manual tracking and the struggle to identify patterns, we created a platform 
+                to make health organization easy and intuitive.
               </p>
               <p className="text-gray-700 leading-relaxed text-center max-w-3xl mx-auto">
-                With support from the Georgia IBD community and partnerships with organizations like Camp Oasis, we're
-                building more than an app—we're building a movement to improve life for everyone affected by IBD.
+                With a focus on user privacy and data security, we are committed to building simple, effective tracking utilities
+                that empower users to manage their daily health journey.
               </p>
             </CardContent>
           </Card>
