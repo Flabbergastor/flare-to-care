@@ -10,7 +10,7 @@ export function Footer() {
             <div className="mb-4">
               <Image src="/logo.png" alt="Flare to Care Logo" width={200} height={80} className="h-16 w-auto" />
             </div>
-            <p className="text-sm text-white">Your partner in remission</p>
+            <p className="text-sm text-white font-medium">Personal Health Tracker</p>
           </div>
 
           <div>

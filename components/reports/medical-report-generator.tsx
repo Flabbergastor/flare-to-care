@@ -114,21 +114,6 @@ export function MedicalReportGenerator({ userId }: { userId: string }) {
             </div>
           </CardHeader>
           <CardContent className="space-y-6">
-            {/* Patient Info */}
-            <div className="border-b pb-4">
-              <h3 className="font-semibold text-lg mb-2">Patient Information</h3>
-              <div className="grid md:grid-cols-2 gap-2 text-sm">
-                <div>
-                  <span className="font-medium">Diagnosis:</span> {reportData.profile?.diagnosis_type || "N/A"}
-                </div>
-                {reportData.profile?.diagnosis_date && (
-                  <div>
-                    <span className="font-medium">Diagnosis Date:</span>{" "}
-                    {new Date(reportData.profile.diagnosis_date).toLocaleDateString()}
-                  </div>
-                )}
-              </div>
-            </div>
 
             {/* Current Medications */}
             {reportData.medications.length > 0 && (

@@ -7,10 +7,10 @@ const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Flare to Care - Your Partner in IBD Remission",
+  title: "Flare to Care - Personal Health Tracker",
   description:
-    "Comprehensive IBD management platform for Crohn's disease and Ulcerative Colitis. Track symptoms, manage diet, schedule infusions, and monitor lab results.",
-  keywords: ["IBD", "Crohn's disease", "Ulcerative Colitis", "symptom tracker", "diet management", "health tracking"],
+    "Comprehensive health management platform. Track symptoms, manage diet, schedule infusions, and monitor lab results.",
+  keywords: ["health tracker", "symptom tracker", "diet management", "health tracking"],
   generator: "v0.app",
   icons: {
     icon: [

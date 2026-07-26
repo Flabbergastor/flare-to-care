@@ -21,8 +21,8 @@ class MockServerQueryBuilder {
             id: "demo-user-id",
             email: "user@example.com",
             full_name: "User",
-            diagnosis_type: "crohns",
-            diagnosis_date: "2025-01-01"
+            diagnosis_type: null,
+            diagnosis_date: null
           }
         ],
         error: null
