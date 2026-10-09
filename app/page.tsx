@@ -305,7 +305,7 @@ export default function HomePage() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-4 text-white">Contact</h4>
+              <h4 className="font-semibold mb-4 text-white">Contact Information</h4>
               <div className="text-sm text-purple-200 space-y-1">
                 <p>hitanmaykirani@gmail.com</p>
                 <p>atul.kuchi@gmail.com</p>

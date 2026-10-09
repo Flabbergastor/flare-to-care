@@ -97,9 +97,9 @@ export default function HIPAAPage() {
           <section>
             <h2 className="text-2xl font-bold mb-3 text-gray-900">Contact Information</h2>
             <p className="leading-relaxed">
-              <strong className="text-gray-900">Privacy Officer:</strong> hitanmaykirani@gmail.com
+              hitanmaykirani@gmail.com
               <br />
-              <strong className="text-gray-900">Support:</strong> atul.kuchi@gmail.com
+              atul.kuchi@gmail.com
               <br />
               <strong className="text-gray-900">Location:</strong> Cumming, Georgia
             </p>

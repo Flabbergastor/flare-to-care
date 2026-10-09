@@ -86,9 +86,9 @@ export default function TermsPage() {
             <p className="leading-relaxed">
               For questions about these Terms of Service:
               <br />
-              <strong className="text-gray-900">Email:</strong> hitanmaykirani@gmail.com
+              hitanmaykirani@gmail.com
               <br />
-              <strong className="text-gray-900">Support:</strong> atul.kuchi@gmail.com
+              atul.kuchi@gmail.com
             </p>
           </section>
 

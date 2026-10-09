@@ -118,13 +118,13 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold mb-3 text-gray-900">9. Contact Us</h2>
+            <h2 className="text-2xl font-bold mb-3 text-gray-900">9. Contact Information</h2>
             <p className="leading-relaxed">
-              For privacy questions or to exercise your rights:
+              For privacy questions or general inquiries:
               <br />
-              <strong className="text-gray-900">Email:</strong> hitanmaykirani@gmail.com
+              hitanmaykirani@gmail.com
               <br />
-              <strong className="text-gray-900">Support:</strong> atul.kuchi@gmail.com
+              atul.kuchi@gmail.com
             </p>
           </section>
         </div>

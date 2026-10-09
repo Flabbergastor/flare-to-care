@@ -88,11 +88,11 @@ export default function AboutPage() {
           </Card>
 
           <div className="text-center space-y-4">
-            <h2 className="text-2xl font-bold text-gray-900">Contact Us</h2>
+            <h2 className="text-2xl font-bold text-gray-900">Contact Information</h2>
             <p className="text-gray-700">
-              <strong className="text-gray-900">Email:</strong> hitanmaykirani@gmail.com
+              hitanmaykirani@gmail.com
               <br />
-              <strong className="text-gray-900">Support:</strong> atul.kuchi@gmail.com
+              atul.kuchi@gmail.com
             </p>
             <p className="text-gray-700">
               <strong className="text-gray-900">Location:</strong> Cumming, Georgia

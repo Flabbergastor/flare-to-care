@@ -66,7 +66,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4 text-white">Contact & Support</h4>
+            <h4 className="font-semibold mb-4 text-white">Contact Information</h4>
             <ul className="space-y-2 text-sm text-gray-200">
               <li>hitanmaykirani@gmail.com</li>
               <li>atul.kuchi@gmail.com</li>
