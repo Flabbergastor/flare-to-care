@@ -60,15 +60,6 @@ export function Header() {
             Reports
           </Link>
           <Link
-            href="/chat"
-            className={`text-sm font-medium flex items-center gap-2 transition-colors ${
-              isActive("/chat") ? "text-primary" : "text-foreground hover:text-primary"
-            }`}
-          >
-            <MessageCircle className="h-4 w-4" />
-            Chat
-          </Link>
-          <Link
             href="/resources"
             className={`text-sm font-medium flex items-center gap-2 transition-colors ${
               isActive("/resources") ? "text-primary" : "text-foreground hover:text-primary"
@@ -139,16 +130,6 @@ export function Header() {
               >
                 <FileText className="h-5 w-5" />
                 Reports
-              </Link>
-              <Link
-                href="/chat"
-                onClick={() => setIsOpen(false)}
-                className={`flex items-center gap-2 transition-colors ${
-                  isActive("/chat") ? "text-primary" : "text-foreground hover:text-primary"
-                }`}
-              >
-                <MessageCircle className="h-5 w-5" />
-                Chat
               </Link>
               <Link
                 href="/resources"

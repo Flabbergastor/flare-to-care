@@ -58,7 +58,7 @@ export function SymptomLogForm({ userId }: { userId: string }) {
   }
 
   return (
-    <Card className="border-purple-200 max-w-2xl">
+    <Card className="border-purple-200 max-w-2xl mx-auto w-full">
       <CardHeader>
         <CardTitle className="text-purple-900">Log Today's Symptoms</CardTitle>
         <CardDescription>Track how you're feeling to identify patterns</CardDescription>

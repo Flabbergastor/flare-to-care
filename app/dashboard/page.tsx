@@ -11,13 +11,13 @@ export default function DashboardPage() {
       <Header />
 
       <main className="flex-1 bg-gradient-to-br from-purple-50 to-white">
-        <div className="container px-4 md:px-8 py-8">
+        <div className="container max-w-5xl mx-auto px-4 md:px-8 py-8">
           {/* Welcome Section */}
-          <div className="mb-8">
+          <div className="mb-8 text-center">
             <h1 className="text-3xl md:text-4xl font-bold text-purple-900 mb-2">
               Welcome to Flare to Care!
             </h1>
-            <p className="text-gray-600">Your partner in managing your IBD journey</p>
+            <p className="text-gray-600">Your partner in managing your health journey</p>
           </div>
 
           {/* Quick Actions */}
