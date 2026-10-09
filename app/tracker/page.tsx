@@ -19,8 +19,8 @@ export default function TrackerPage() {
             <p className="text-gray-600">Log your daily symptoms and manage your medications</p>
           </div>
 
-          <Tabs defaultValue="symptoms" className="space-y-6 w-full flex flex-col items-center">
-            <TabsList className="grid w-full max-w-md grid-cols-3 bg-purple-100 mx-auto">
+          <Tabs defaultValue="symptoms" className="space-y-6 w-full max-w-2xl mx-auto flex flex-col items-center">
+            <TabsList className="grid w-full max-w-2xl grid-cols-3 bg-purple-100 mx-auto">
               <TabsTrigger
                 value="symptoms"
                 className="data-[state=active]:bg-purple-600 data-[state=active]:text-white"

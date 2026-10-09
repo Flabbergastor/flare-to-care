@@ -60,7 +60,7 @@ export function LabResultsChart({ userId }: { userId: string }) {
 
   if (isLoading) {
     return (
-      <Card className="border-purple-200">
+      <Card className="border-purple-200 w-full max-w-2xl mx-auto">
         <CardContent className="py-8">
           <p className="text-center text-gray-500">Loading chart data...</p>
         </CardContent>
@@ -70,7 +70,7 @@ export function LabResultsChart({ userId }: { userId: string }) {
 
   if (results.length === 0) {
     return (
-      <Card className="border-purple-200">
+      <Card className="border-purple-200 w-full max-w-2xl mx-auto">
         <CardHeader>
           <CardTitle className="text-purple-900">Lab Results Trends</CardTitle>
           <CardDescription>Add lab results to see trends over time</CardDescription>
@@ -83,7 +83,7 @@ export function LabResultsChart({ userId }: { userId: string }) {
   }
 
   return (
-    <Card className="border-purple-200">
+    <Card className="border-purple-200 w-full max-w-2xl mx-auto">
       <CardHeader>
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>

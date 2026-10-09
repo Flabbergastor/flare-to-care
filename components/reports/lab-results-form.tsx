@@ -66,7 +66,7 @@ export function LabResultsForm({ userId }: { userId: string }) {
   }
 
   return (
-    <Card className="border-purple-200 max-w-3xl">
+    <Card className="border-purple-200 w-full max-w-2xl mx-auto">
       <CardHeader>
         <CardTitle className="text-purple-900">Enter Lab Results</CardTitle>
         <CardDescription>Input your latest inflammatory markers and blood work results</CardDescription>

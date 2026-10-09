@@ -91,9 +91,9 @@ export function FoodToleranceManager({ userId }: { userId: string }) {
   }
 
   return (
-    <div className="space-y-6">
-      <Card className="border-purple-200">
-        <CardHeader className="flex flex-row items-center justify-between">
+    <div className="space-y-6 w-full max-w-2xl mx-auto">
+      <Card className="border-purple-200 w-full">
+        <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <CardTitle className="text-purple-900">Food Tolerance Tracker</CardTitle>
             <CardDescription>Track which foods are safe for you</CardDescription>

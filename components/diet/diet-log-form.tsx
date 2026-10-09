@@ -55,7 +55,7 @@ export function DietLogForm({ userId }: { userId: string }) {
   }
 
   return (
-    <Card className="border-purple-200 max-w-2xl">
+    <Card className="border-purple-200 w-full max-w-2xl mx-auto">
       <CardHeader>
         <CardTitle className="text-purple-900">Log Your Meal</CardTitle>
         <CardDescription>Track what you eat and how your body responds</CardDescription>
