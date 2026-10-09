@@ -280,33 +280,33 @@ export default function HomePage() {
       {/* Footer */}
       <footer className="border-t border-gray-200 py-12 bg-purple-900 text-white">
         <div className="container max-w-6xl mx-auto px-4 md:px-8">
-          <div className="grid md:grid-cols-4 gap-8 mb-8 text-center md:text-left">
-            <div>
-              <div className="mb-4 flex justify-center md:justify-start">
+          <div className="grid md:grid-cols-4 gap-8 mb-8 text-center justify-items-center">
+            <div className="flex flex-col items-center text-center">
+              <div className="mb-4 flex justify-center">
                 <Image src="/logo.png" alt="Flare to Care Logo" width={180} height={60} className="h-12 w-auto" />
               </div>
               <p className="text-sm text-purple-200">Personal Health Tracker</p>
             </div>
-            <div>
+            <div className="flex flex-col items-center text-center">
               <h4 className="font-semibold mb-4 text-white">Navigation</h4>
-              <ul className="space-y-2 text-sm text-purple-200">
+              <ul className="space-y-2 text-sm text-purple-200 flex flex-col items-center text-center">
                 <li><Link href="/dashboard" className="hover:text-white transition-colors">Dashboard</Link></li>
                 <li><Link href="/tracker" className="hover:text-white transition-colors">Symptom Tracker</Link></li>
                 <li><Link href="/diet" className="hover:text-white transition-colors">Diet Management</Link></li>
                 <li><Link href="/reports" className="hover:text-white transition-colors">Lab Results & Reports</Link></li>
               </ul>
             </div>
-            <div>
+            <div className="flex flex-col items-center text-center">
               <h4 className="font-semibold mb-4 text-white">Privacy & Legal</h4>
-              <ul className="space-y-2 text-sm text-purple-200">
+              <ul className="space-y-2 text-sm text-purple-200 flex flex-col items-center text-center">
                 <li><Link href="/hipaa" className="hover:text-white transition-colors">HIPAA Compliance</Link></li>
                 <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
                 <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
               </ul>
             </div>
-            <div>
+            <div className="flex flex-col items-center text-center">
               <h4 className="font-semibold mb-4 text-white">Contact Information</h4>
-              <div className="text-sm text-purple-200 space-y-1">
+              <div className="text-sm text-purple-200 space-y-1 flex flex-col items-center text-center">
                 <p>hitanmaykirani@gmail.com</p>
                 <p>atul.kuchi@gmail.com</p>
                 <p className="text-xs text-purple-300 pt-1">Cumming, Georgia</p>
