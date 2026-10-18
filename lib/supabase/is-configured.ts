@@ -1,0 +1,8 @@
+/**
+ * NEXT_PUBLIC_* Supabase env vars are inlined on both server and client.
+ */
+export function isSupabaseConfigured(): boolean {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim()
+  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim()
+  return Boolean(url && anon)
+}

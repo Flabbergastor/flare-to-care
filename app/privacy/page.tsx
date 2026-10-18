@@ -1,134 +1,195 @@
+"use client"
+
+import { Header } from "@/components/layout/header"
+import { Footer } from "@/components/layout/footer"
+import { Button } from "@/components/ui/button"
+import { Trash2, Printer, ShieldCheck } from "lucide-react"
+
 export default function PrivacyPage() {
+  const triggerDataErasure = () => {
+    window.dispatchEvent(new CustomEvent("open-data-erasure-modal"))
+  }
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-purple-50 to-white">
-      <div className="container mx-auto px-4 py-12 max-w-4xl">
-        <h1 className="text-4xl font-bold mb-8 text-gray-900 text-center">Privacy Policy</h1>
-        <p className="text-center text-gray-600 mb-8">Effective Date: October 7, 2025</p>
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
+      <Header />
 
-        <div className="bg-white rounded-lg shadow-lg p-8 space-y-6 text-gray-800">
-          <section>
-            <h2 className="text-2xl font-bold mb-3 text-gray-900">1. Information We Collect</h2>
-            <p className="leading-relaxed mb-3">To provide you with comprehensive IBD management tools, we collect:</p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>
-                <strong className="text-gray-900">Account Information:</strong> Email address, name, date of birth
-              </li>
-              <li>
-                <strong className="text-gray-900">Health Data:</strong> Symptom logs, dietary intake, medication
-                schedules, lab results
-              </li>
-              <li>
-                <strong className="text-gray-900">Usage Data:</strong> How you interact with the platform to improve
-                user experience
-              </li>
-            </ul>
-          </section>
+      <main className="flex-1 py-10 md:py-14">
+        <div className="container mx-auto px-4 md:px-8 max-w-4xl space-y-10">
+          {/* Editorial Header */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-8">
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">
+                <span>Privacy, Cookie &amp; Data Protection Policy</span>
+                <span className="text-muted-foreground">•</span>
+                <span className="text-muted-foreground font-mono">Last Updated: October 2026</span>
+              </div>
+              <h1 className="font-editorial text-3xl sm:text-4xl md:text-5xl text-foreground">Privacy Policy</h1>
+              <p className="text-sm text-muted-foreground">
+                Effective Date: October 7, 2025 • Last Updated: October 17, 2026 • Cumming, Georgia
+              </p>
+            </div>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-3 text-gray-900">2. How We Use Your Information</h2>
-            <p className="leading-relaxed mb-3">Your data is used to:</p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>Provide symptom tracking and health management tools</li>
-              <li>Generate medical reports for your healthcare providers</li>
-              <li>Analyze patterns in your symptoms and diet</li>
-              <li>Improve platform functionality and user experience</li>
-              <li>Send important updates about your account or the platform</li>
-            </ul>
-          </section>
+            <div className="flex items-center gap-2 no-print">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => window.print()}
+                className="bg-card text-xs font-semibold"
+              >
+                <Printer className="h-3.5 w-3.5 mr-1.5" />
+                Print Policy
+              </Button>
+              <Button
+                type="button"
+                variant="destructive"
+                size="sm"
+                onClick={triggerDataErasure}
+                className="text-xs font-semibold"
+              >
+                <Trash2 className="h-3.5 w-3.5 mr-1.5" />
+                Erase My Local Data
+              </Button>
+            </div>
+          </div>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-3 text-gray-900">3. Data Security Measures</h2>
-            <p className="leading-relaxed mb-3">We implement industry-standard security practices:</p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>
-                <strong className="text-gray-900">Encryption at Rest:</strong> AES 256-bit encryption for stored data
-              </li>
-              <li>
-                <strong className="text-gray-900">Encryption in Transit:</strong> TLS 1.2+ for all data transmission
-              </li>
-              <li>
-                <strong className="text-gray-900">Access Controls:</strong> Strict user authentication and authorization
-              </li>
-              <li>
-                <strong className="text-gray-900">Row Level Security:</strong> Database policies ensure users only see
-                their own data
-              </li>
-              <li>
-                <strong className="text-gray-900">Regular Backups:</strong> Automated backups to prevent data loss
-              </li>
-            </ul>
-          </section>
+          {/* Policy Sections */}
+          <div className="editorial-card p-6 sm:p-8 space-y-8 text-sm leading-relaxed text-muted-foreground">
+            <section className="space-y-2">
+              <h2 className="font-editorial text-2xl text-foreground">1. Zero-Cloud Data Collection Architecture</h2>
+              <p>
+                Flare to Care is engineered as a <strong className="text-foreground">100% client-side application</strong>.
+                We do not operate cloud user databases, analytics telemetry servers, or remote health record storage.
+                Any information you enter into the platform — including symptom logs, pain scores, Color Diet meals,
+                biologic infusion dates, laboratory test values, and custom OCR trigger blocklists — remains strictly on
+                your physical device inside your web browser&apos;s <code className="px-1 py-0.5 bg-secondary rounded text-foreground">localStorage</code>.
+              </p>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-3 text-gray-900">4. Your Rights</h2>
-            <p className="leading-relaxed mb-3">You have the right to:</p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>
-                <strong className="text-gray-900">Access:</strong> View all your personal and health data at any time
-              </li>
-              <li>
-                <strong className="text-gray-900">Amend:</strong> Correct or update your information
-              </li>
-              <li>
-                <strong className="text-gray-900">Delete:</strong> Request deletion of your account and all associated
-                data
-              </li>
-              <li>
-                <strong className="text-gray-900">Export:</strong> Download your data in a portable format
-              </li>
-              <li>
-                <strong className="text-gray-900">Restrict:</strong> Limit how your data is used
-              </li>
-            </ul>
-          </section>
+            <section id="cookies" className="space-y-2 scroll-mt-24">
+              <h2 className="font-editorial text-2xl text-foreground">
+                2. Cookie &amp; Browser Local Storage Policy
+              </h2>
+              <p>
+                <strong className="text-foreground">Zero Advertising or Third-Party Tracking Cookies:</strong> Flare to
+                Care does not set third-party advertising, behavioral profiling, or cross-site tracking cookies.
+              </p>
+              <ul className="list-disc pl-5 space-y-1.5 pt-1">
+                <li>
+                  <strong className="text-foreground">Functional Browser Storage (<code className="text-xs">localStorage</code>):</strong>{" "}
+                  Used exclusively on your device to save your health logs (<code className="text-xs">symptomLogs</code>,{" "}
+                  <code className="text-xs">meals</code>, <code className="text-xs">infusions</code>,{" "}
+                  <code className="text-xs">labResults</code>), your custom OCR trigger list (
+                  <code className="text-xs">trigger_blocklist</code>), theme preference (<code className="text-xs">ftc_theme</code>),
+                  and storage notice acknowledgment (<code className="text-xs">ftc_local_storage_consent</code>).
+                </li>
+                <li>
+                  <strong className="text-foreground">Ephemeral Session Storage (<code className="text-xs">sessionStorage</code>):</strong>{" "}
+                  Used solely during your active tab session to hold temporary navigation or campaign attribution
+                  parameters (<code className="text-xs">ftc_utm_params</code>), which are never transmitted to external
+                  analytics providers and are cleared when your browser session closes.
+                </li>
+              </ul>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-3 text-gray-900">5. Data Sharing</h2>
-            <p className="leading-relaxed mb-3">
-              <strong className="text-gray-900">We do NOT sell your data.</strong> We only share information:
-            </p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>When you generate a medical report to share with your doctor</li>
-              <li>If required by law or to protect safety</li>
-              <li>With service providers who help operate the platform (under strict confidentiality)</li>
-            </ul>
-          </section>
+            <section className="space-y-2">
+              <h2 className="font-editorial text-2xl text-foreground">
+                3. Third-Party SDK &amp; API Audit Disclosure
+              </h2>
+              <p>
+                We audit all dependencies to guarantee that zero patient data is leaked to external APIs:
+              </p>
+              <ul className="list-disc pl-5 space-y-1.5 pt-1">
+                <li>
+                  <strong className="text-foreground">On-Device OCR (Tesseract.js):</strong> Runs via local WebAssembly
+                  inside your browser. Photos of food labels or menus are never uploaded to Google Cloud Vision, OpenAI,
+                  or any external server.
+                </li>
+                <li>
+                  <strong className="text-foreground">Recipe URL Proxy (<code className="text-xs">/api/parse-recipe</code>):</strong>{" "}
+                  When you paste a public food blog URL in the Culinary Compiler, our stateless serverless route fetches
+                  only the public HTML of that recipe URL to extract <code className="text-xs">application/ld+json</code>{" "}
+                  recipe schema. No user identifiers or health records are attached or logged.
+                </li>
+              </ul>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-3 text-gray-900">6. Cookies & Tracking</h2>
-            <p className="leading-relaxed">
-              We use cookies to maintain your login session and improve user experience. Advertisement partners may use
-              cookies for ad delivery. You can control cookie preferences in your browser settings.
-            </p>
-          </section>
+            <section id="data-deletion" className="space-y-3 scroll-mt-24">
+              <h2 className="font-editorial text-2xl text-foreground">
+                4. Your Right to Access, Export &amp; Instant Data Deletion
+              </h2>
+              <p>
+                Because your data lives in your browser, you have immediate, unconditional control over it at all times:
+              </p>
+              <ul className="list-disc pl-5 space-y-1.5">
+                <li>
+                  <strong className="text-foreground">Instant 1-Click Erasure:</strong> Click the button below (or in
+                  the site footer) to permanently wipe all Flare to Care <code className="text-xs">localStorage</code>{" "}
+                  and <code className="text-xs">sessionStorage</code> data from your browser.
+                </li>
+                <li>
+                  <strong className="text-foreground">Email &amp; Support Correspondence Deletion:</strong> If you email
+                  our team directly, you may include the subject line <strong className="text-foreground">&ldquo;DELETE MY EMAIL THREAD&rdquo;</strong>{" "}
+                  or <strong className="text-foreground">&ldquo;UNSUBSCRIBE&rdquo;</strong> at any time to have your correspondence permanently purged.
+                </li>
+              </ul>
+              <div className="pt-2 no-print">
+                <Button type="button" variant="destructive" onClick={triggerDataErasure} className="font-semibold">
+                  <Trash2 className="h-4 w-4 mr-2" />
+                  Erase All My Local Data Now
+                </Button>
+              </div>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-3 text-gray-900">7. Local Data Storage</h2>
-            <p className="leading-relaxed">
-              All health and symptom data is stored locally on your device in a self-contained environment. We do not transmit or store your personal health information on external servers.
-            </p>
-          </section>
+            <section id="coppa" className="space-y-2 scroll-mt-24">
+              <h2 className="font-editorial text-2xl text-foreground">
+                5. Children&apos;s Privacy &amp; Age Consent (COPPA Compliance)
+              </h2>
+              <p>
+                Flare to Care is intended for general audiences aged <strong className="text-foreground">13 and older</strong>{" "}
+                (or minors using the platform under the direct supervision and verifiable consent of a parent or legal
+                guardian). Because Flare to Care collects zero personal information on external servers, we never
+                knowingly collect, store, or transmit personal data from children under 13. Parents or guardians can
+                clear local browser data at any time using the 1-Click Erasure button above.
+              </p>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-3 text-gray-900">8. Children's Privacy</h2>
-            <p className="leading-relaxed">
-              Our service is available to users of all ages, including minors with parental consent. Parents or
-              guardians should supervise minor users' accounts and tracking activity.
-            </p>
-          </section>
+            <section className="space-y-2">
+              <h2 className="font-editorial text-2xl text-foreground">
+                6. Unsubscribe &amp; Zero-Spam Communication Policy
+              </h2>
+              <p>
+                Flare to Care does not operate automated marketing mailing lists or newsletters, and we never send
+                unsolicited commercial emails. If you initiate direct email contact with us, we only reply to address
+                your inquiry and will immediately cease and delete thread records upon request.
+              </p>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-3 text-gray-900">9. Contact Information</h2>
-            <p className="leading-relaxed">
-              For privacy questions or general inquiries:
-              <br />
-              hitanmaykirani@gmail.com
-              <br />
-              atul.kuchi@gmail.com
-            </p>
-          </section>
+            <section className="space-y-2 border-t border-border pt-6">
+              <h2 className="font-editorial text-2xl text-foreground">7. Contact Information</h2>
+              <p>
+                For privacy inquiries, data deletion assistance, or compliance questions, contact us at:
+              </p>
+              <div className="text-foreground font-medium space-y-1 pt-1">
+                <p>
+                  <a href="mailto:hitanmaykirani@gmail.com" className="hover:underline">
+                    hitanmaykirani@gmail.com
+                  </a>
+                </p>
+                <p>
+                  <a href="mailto:atul.kuchi@gmail.com" className="hover:underline">
+                    atul.kuchi@gmail.com
+                  </a>
+                </p>
+                <p className="text-xs text-muted-foreground pt-1">Location: Cumming, Georgia</p>
+              </div>
+            </section>
+          </div>
         </div>
-      </div>
+      </main>
+
+      <Footer />
     </div>
   )
 }

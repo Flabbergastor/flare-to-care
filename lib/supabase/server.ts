@@ -1,78 +1,21 @@
-class MockServerQueryBuilder {
-  private table: string
+import type { SupabaseClient } from "@supabase/supabase-js"
+import { createClient as createSupabaseClient } from "@supabase/supabase-js"
 
-  constructor(table: string) {
-    this.table = table
+export { isSupabaseConfigured } from "./is-configured"
+
+export async function createClient(): Promise<SupabaseClient | null> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim()
+  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim()
+
+  if (!url || !anon) {
+    return null
   }
 
-  eq() { return this }
-  in() { return this }
-  gte() { return this }
-  lte() { return this }
-  order() { return this }
-  limit() { return this }
-  select() { return this }
-
-  async executeQuery() {
-    if (this.table === "profiles") {
-      return {
-        data: [
-          {
-            id: "demo-user-id",
-            email: "user@example.com",
-            full_name: "User",
-            diagnosis_type: null,
-            diagnosis_date: null
-          }
-        ],
-        error: null
-      }
-    }
-    return { data: [], error: null }
-  }
-
-  then(onfulfilled?: (value: any) => any, onrejected?: (reason: any) => any) {
-    return this.executeQuery().then(onfulfilled, onrejected)
-  }
-
-  async single() {
-    const { data } = await this.executeQuery()
-    return { data: data && data.length > 0 ? data[0] : null, error: data && data.length > 0 ? null : new Error("Not found") }
-  }
-
-  async insert(record: any) {
-    return { select: () => ({ single: () => Promise.resolve({ data: record, error: null }), then: (r: any) => r({ data: [record] }) }), then: (r: any) => r({ data: record }) }
-  }
-
-  async update(updates: any) {
-    return { data: [], error: null }
-  }
-
-  async delete() {
-    return { data: [], error: null }
-  }
-}
-
-export class MockSupabaseServerClient {
-  public auth = {
-    getUser: async () => {
-      return {
-        data: {
-          user: {
-            id: "demo-user-id",
-            email: "user@example.com",
-          },
-        },
-        error: null,
-      }
+  return createSupabaseClient(url, anon, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
     },
-  }
-
-  from(table: string) {
-    return new MockServerQueryBuilder(table)
-  }
-}
-
-export async function createClient() {
-  return new MockSupabaseServerClient()
+  })
 }

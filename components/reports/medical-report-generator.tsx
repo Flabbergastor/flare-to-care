@@ -6,12 +6,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { FileText, Printer } from "lucide-react"
+import { FileText, Printer, Copy, Check } from "lucide-react"
 
 export function MedicalReportGenerator({ userId }: { userId: string }) {
   const [dateRange, setDateRange] = useState("30")
   const [reportData, setReportData] = useState<any>(null)
   const [isLoading, setIsLoading] = useState(false)
+  const [copiedReport, setCopiedReport] = useState(false)
   const supabase = createClient()
 
   const generateReport = async () => {
@@ -61,18 +62,33 @@ export function MedicalReportGenerator({ userId }: { userId: string }) {
     window.print()
   }
 
+  const handleCopyReport = () => {
+    if (!reportData) return
+    const summary = [
+      `Flare to Care — Clinical Health Report (Last ${reportData.dateRange} Days)`,
+      `Generated: ${new Date().toLocaleDateString()}`,
+      `Symptom Logs Recorded: ${reportData.symptoms.length}`,
+      `Diet Logs Recorded: ${reportData.diet.length}`,
+      `Lab Results Recorded: ${reportData.labs.length}`,
+      `Active Medications: ${reportData.medications.length}`,
+    ].join("\n")
+    navigator.clipboard.writeText(summary)
+    setCopiedReport(true)
+    setTimeout(() => setCopiedReport(false), 2000)
+  }
+
   return (
     <div className="space-y-6 w-full max-w-2xl mx-auto">
-      <Card className="border-purple-200">
+      <Card className="border-border">
         <CardHeader>
-          <CardTitle className="text-purple-900">Generate Medical Report</CardTitle>
-          <CardDescription>Create a comprehensive report for your healthcare provider</CardDescription>
+          <CardTitle className="font-editorial text-2xl text-foreground">Generate Clinical Summary Report</CardTitle>
+          <CardDescription>Compile a structured report of your on-device logs for your gastroenterologist</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
             <Label>Report Time Period</Label>
             <Select value={dateRange} onValueChange={setDateRange}>
-              <SelectTrigger className="border-purple-200">
+              <SelectTrigger className="border-border bg-background">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -86,7 +102,7 @@ export function MedicalReportGenerator({ userId }: { userId: string }) {
             </Select>
           </div>
 
-          <Button onClick={generateReport} className="w-full bg-purple-600 hover:bg-purple-700" disabled={isLoading}>
+          <Button onClick={generateReport} className="w-full font-semibold" disabled={isLoading}>
             <FileText className="h-4 w-4 mr-2" />
             {isLoading ? "Generating..." : "Generate Report"}
           </Button>
@@ -94,23 +110,34 @@ export function MedicalReportGenerator({ userId }: { userId: string }) {
       </Card>
 
       {reportData && (
-        <Card className="border-purple-200 print:border-0" id="medical-report">
+        <Card className="border-border print:border-0" id="medical-report">
           <CardHeader className="print:pb-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <CardTitle className="text-purple-900 text-2xl mb-2">Medical Report</CardTitle>
+                <CardTitle className="font-editorial text-2xl text-foreground mb-1">Medical Report</CardTitle>
                 <CardDescription>
                   Generated on {new Date().toLocaleDateString()} | Period: Last {reportData.dateRange} days
                 </CardDescription>
               </div>
-              <Button
-                onClick={handlePrint}
-                variant="outline"
-                className="print:hidden border-purple-600 text-purple-700 bg-transparent"
-              >
-                <Printer className="h-4 w-4 mr-2" />
-                Print
-              </Button>
+              <div className="flex items-center gap-2 print:hidden">
+                <Button onClick={handleCopyReport} variant="outline" size="sm" className="bg-background text-xs">
+                  {copiedReport ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 mr-1.5 text-emerald-600" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5 mr-1.5" />
+                      Copy Summary
+                    </>
+                  )}
+                </Button>
+                <Button onClick={handlePrint} variant="outline" size="sm" className="bg-background text-xs">
+                  <Printer className="h-3.5 w-3.5 mr-1.5" />
+                  Print
+                </Button>
+              </div>
             </div>
           </CardHeader>
           <CardContent className="space-y-6">

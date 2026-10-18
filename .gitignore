@@ -28,3 +28,4 @@ next-env.d.ts
 
 # local database
 /db.json
+supabase/.temp/

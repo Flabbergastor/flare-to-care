@@ -4,37 +4,49 @@ import { SymptomLogForm } from "@/components/tracker/symptom-log-form"
 import { MedicationManager } from "@/components/tracker/medication-manager"
 import { SymptomHistory } from "@/components/tracker/symptom-history"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Activity } from "lucide-react"
 
 const DEMO_USER_ID = "demo-user-id"
 
 export default function TrackerPage() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Header />
 
-      <main className="flex-1 bg-gradient-to-br from-purple-50 to-white">
-        <div className="container max-w-4xl mx-auto px-4 md:px-8 py-8 flex flex-col items-center">
-          <div className="mb-8 text-center">
-            <h1 className="text-3xl md:text-4xl font-bold text-purple-900 mb-2">Symptom Tracker</h1>
-            <p className="text-gray-600">Log your daily symptoms and manage your medications</p>
+      <main className="flex-1 py-8 md:py-12">
+        <div className="container max-w-4xl mx-auto px-4 md:px-8 space-y-8">
+          <div className="lavender-hero-banner p-6 sm:p-8 space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#120d1d] text-xs font-extrabold border-2 border-[#120d1d]/15">
+              <Activity className="h-3.5 w-3.5 text-[#4c1d95]" />
+              Daily Health Log
+            </div>
+            <h1 className="font-editorial text-3xl sm:text-4xl">
+              Symptom &amp; Medication Tracker
+            </h1>
+            <p className="text-sm sm:text-base font-semibold max-w-xl">
+              Log daily pain, energy, and flare notes alongside medication and infusion reminders.
+            </p>
           </div>
 
-          <Tabs defaultValue="symptoms" className="space-y-6 w-full max-w-2xl mx-auto flex flex-col items-center">
-            <TabsList className="grid w-full max-w-2xl grid-cols-3 bg-purple-100 mx-auto">
+          <Tabs defaultValue="symptoms" className="space-y-6 w-full">
+            <TabsList className="grid w-full max-w-xl grid-cols-3 bg-secondary p-1 rounded-xl border border-border">
               <TabsTrigger
                 value="symptoms"
-                className="data-[state=active]:bg-purple-600 data-[state=active]:text-white"
+                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold rounded-lg"
               >
                 Log Symptoms
               </TabsTrigger>
-              <TabsTrigger value="history" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+              <TabsTrigger
+                value="history"
+                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold rounded-lg"
+              >
                 History
               </TabsTrigger>
               <TabsTrigger
                 value="medications"
-                className="data-[state=active]:bg-purple-600 data-[state=active]:text-white"
+                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold rounded-lg"
               >
-                Medications
+                Infusions &amp; Meds
               </TabsTrigger>
             </TabsList>
 

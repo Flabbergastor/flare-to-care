@@ -1,107 +1,154 @@
+"use client"
+
+import { Header } from "@/components/layout/header"
+import { Footer } from "@/components/layout/footer"
+import { Button } from "@/components/ui/button"
+import { Printer, AlertTriangle } from "lucide-react"
+
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-purple-50 to-white">
-      <div className="container mx-auto px-4 py-12 max-w-4xl">
-        <h1 className="text-4xl font-bold mb-8 text-gray-900 text-center">Terms of Service</h1>
-        <p className="text-center text-gray-600 mb-8">Effective Date: October 7, 2025</p>
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
+      <Header />
 
-        <div className="bg-white rounded-lg shadow-lg p-8 space-y-6 text-gray-800">
-          <section>
-            <h2 className="text-2xl font-bold mb-3 text-gray-900">1. Medical Disclaimer</h2>
-            <p className="leading-relaxed">
-              Flare to Care is an <strong className="text-gray-900">informational tool</strong> designed to help you
-              organize and track your health data. It is <strong className="text-gray-900">NOT a substitute</strong> for
-              professional medical advice, diagnosis, or treatment. The information and tracking tools provided here are
-              intended to support, not replace, the relationship that exists between a patient and their physician.
-            </p>
-            <div className="bg-red-50 border border-red-200 p-4 mt-4 rounded-lg">
-              <p className="text-red-800 font-semibold">
-                EMERGENCY WARNING: If you are experiencing a medical emergency, call 911 or go to the nearest emergency
-                room immediately. Do NOT rely on this website for emergency medical assistance.
+      <main className="flex-1 py-10 md:py-14">
+        <div className="container mx-auto px-4 md:px-8 max-w-4xl space-y-10">
+          {/* Editorial Header */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-8">
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">
+                <span>Terms of Service &amp; Clinical Disclaimers</span>
+                <span className="text-muted-foreground">•</span>
+                <span className="text-muted-foreground font-mono">Last Updated: October 2026</span>
+              </div>
+              <h1 className="font-editorial text-3xl sm:text-4xl md:text-5xl text-foreground">Terms of Service</h1>
+              <p className="text-sm text-muted-foreground">
+                Effective Date: October 7, 2025 • Last Updated: October 17, 2026 • Cumming, Georgia
               </p>
             </div>
-          </section>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-3 text-gray-900">2. No Doctor-Patient Relationship</h2>
-            <p className="leading-relaxed">
-              Use of this website does{" "}
-              <strong className="text-gray-900">NOT create a doctor-patient relationship</strong>. Always seek the
-              advice of your doctor or other qualified health provider with any questions you may have regarding IBD or
-              any medical condition. Never disregard professional medical advice or delay in seeking it because of
-              something you have recorded or read on this website.
-            </p>
-          </section>
+            <div className="no-print">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => window.print()}
+                className="bg-card text-xs font-semibold"
+              >
+                <Printer className="h-3.5 w-3.5 mr-1.5" />
+                Print Terms
+              </Button>
+            </div>
+          </div>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-3 text-gray-900">3. Revenue Model & Charitable Donations</h2>
-            <p className="leading-relaxed mb-3">
-              Flare to Care operates as a <strong className="text-gray-900">social enterprise</strong> with an ad-based
-              revenue model. We donate <strong className="text-gray-900">15% of net revenue</strong> to the Crohn's &
-              Colitis Foundation to support critical IBD research and patient programs.
-            </p>
-          </section>
+          <div className="editorial-card p-6 sm:p-8 space-y-8 text-sm leading-relaxed text-muted-foreground">
+            <section className="space-y-3">
+              <h2 className="font-editorial text-2xl text-foreground">
+                1. Medical Disclaimer &amp; No Unsupported Clinical Claims
+              </h2>
+              <p>
+                Flare to Care is an <strong className="text-foreground">educational and personal organization utility</strong>{" "}
+                designed to help individuals record daily symptoms, categorize meals, scan ingredient labels, and
+                explore low-FODMAP culinary substitutions. Flare to Care is{" "}
+                <strong className="text-foreground">NOT a medical device</strong> and is{" "}
+                <strong className="text-foreground">NOT a substitute</strong> for professional medical advice, clinical
+                diagnosis, or gastroenterological treatment.
+              </p>
+              <p>
+                Neither the On-Device OCR Trigger Scanner nor the Culinary Compiler guarantees that a food product or
+                recipe is free of allergens, gluten, emulsifiers, or IBD triggers. Always inspect physical product
+                packaging directly and consult your physician or registered dietitian before changing your diet or
+                medication regimen.
+              </p>
+              <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-900 text-red-900 dark:text-red-200 flex items-start gap-3">
+                <AlertTriangle className="h-5 w-5 text-red-600 shrink-0 mt-0.5" />
+                <p className="text-xs sm:text-sm font-semibold">
+                  EMERGENCY WARNING: If you are experiencing severe abdominal pain, high fever, significant rectal
+                  bleeding, or a medical emergency, call 911 or proceed to the nearest emergency department immediately.
+                </p>
+              </div>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-3 text-gray-900">4. Data Protection & Privacy</h2>
-            <p className="leading-relaxed mb-3">We take your health information seriously:</p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>
-                <strong className="text-gray-900">Encryption:</strong> AES 256-bit encryption at rest, TLS 1.2+ in
-                transit
-              </li>
-              <li>
-                <strong className="text-gray-900">Access Rights:</strong> You have the right to access, amend, and
-                delete your PHI (Protected Health Information)
-              </li>
-              <li>
-                <strong className="text-gray-900">Data Ownership:</strong> Your health data belongs to you
-              </li>
-              <li>
-                <strong className="text-gray-900">No Selling:</strong> We never sell your personal or health information
-              </li>
-            </ul>
-          </section>
+            <section className="space-y-2">
+              <h2 className="font-editorial text-2xl text-foreground">2. No Doctor-Patient Relationship</h2>
+              <p>
+                Use of Flare to Care does <strong className="text-foreground">NOT establish a doctor-patient or dietitian-patient relationship</strong>.
+                Never disregard professional medical advice or delay seeking medical care because of information read or
+                generated within this application.
+              </p>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-3 text-gray-900">5. Free Service</h2>
-            <p className="leading-relaxed">
-              Flare to Care is <strong className="text-gray-900">free to use</strong> for all patients. Our ad-based
-              model ensures the platform remains accessible to everyone in the IBD community, regardless of financial
-              circumstances.
-            </p>
-          </section>
+            <section id="financial-policy" className="space-y-2 scroll-mt-24">
+              <h2 className="font-editorial text-2xl text-foreground">
+                3. Zero-Fee Service, Refund Policy &amp; Charitable Transparency
+              </h2>
+              <p>
+                <strong className="text-foreground">100% Free Web Application (Zero Hidden Fees):</strong> Access to all
+                Flare to Care web tools (Dashboard, Symptom Tracker, Color Diet, On-Device OCR Trigger Scanner, Culinary
+                Compiler, Lab Reports, and Educational Resources) is completely free of charge. We do not charge
+                subscription fees, in-app purchases, or paywall fees on this website; therefore, no billing disputes or
+                software subscription refunds apply.
+              </p>
+              <p>
+                <strong className="text-foreground">Social Enterprise &amp; 15% Donation Commitment:</strong> Established
+                October 7, 2025 in Cumming, Georgia, Flare to Care pledges 15% of net proceeds from any community
+                awareness or sponsorship initiatives directly to Crohn&apos;s and Colitis research charities.
+              </p>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-3 text-gray-900">6. Governing Law</h2>
-            <p className="leading-relaxed">
-              These Terms of Service are governed by the laws of the{" "}
-              <strong className="text-gray-900">State of Georgia</strong>. Any disputes shall be resolved in courts
-              located in <strong className="text-gray-900">Cumming, Georgia</strong>.
-            </p>
-          </section>
+            <section className="space-y-2">
+              <h2 className="font-editorial text-2xl text-foreground">
+                4. Intellectual Property, Open-Source &amp; Font Licensing
+              </h2>
+              <p>
+                All interface typography (<code className="text-xs">Plus Jakarta Sans</code>,{" "}
+                <code className="text-xs">Newsreader</code>, and <code className="text-xs">JetBrains Mono</code>) is
+                licensed under the SIL Open Font License (OFL) via Google Fonts. Icons are provided under the ISC/MIT
+                License via Lucide, and client-side optical character recognition is powered by Apache-2.0 licensed
+                Tesseract.js.
+              </p>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-3 text-gray-900">7. Contact Information</h2>
-            <p className="leading-relaxed">
-              For questions about these Terms of Service:
-              <br />
-              hitanmaykirani@gmail.com
-              <br />
-              atul.kuchi@gmail.com
-            </p>
-          </section>
+            <section className="space-y-2">
+              <h2 className="font-editorial text-2xl text-foreground">
+                5. Age Eligibility &amp; Parental Supervision
+              </h2>
+              <p>
+                By using this platform, you affirm that you are at least 13 years of age or are using the platform with
+                the supervision and consent of a parent or legal guardian.
+              </p>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-3 text-gray-900">8. Changes to Terms</h2>
-            <p className="leading-relaxed">
-              We reserve the right to modify these terms at any time. Continued use of the platform after changes
-              constitutes acceptance of the updated terms. We will notify users of significant changes via email or
-              platform notifications.
-            </p>
-          </section>
+            <section className="space-y-2">
+              <h2 className="font-editorial text-2xl text-foreground">6. Governing Law &amp; Jurisdiction</h2>
+              <p>
+                These Terms of Service are governed by and construed in accordance with the laws of the{" "}
+                <strong className="text-foreground">State of Georgia</strong>, with venue located in{" "}
+                <strong className="text-foreground">Forsyth County / Cumming, Georgia</strong>.
+              </p>
+            </section>
+
+            <section className="space-y-2 border-t border-border pt-6">
+              <h2 className="font-editorial text-2xl text-foreground">7. Contact Information</h2>
+              <p>For questions regarding these Terms of Service, contact:</p>
+              <div className="text-foreground font-medium space-y-1 pt-1">
+                <p>
+                  <a href="mailto:hitanmaykirani@gmail.com" className="hover:underline">
+                    hitanmaykirani@gmail.com
+                  </a>
+                </p>
+                <p>
+                  <a href="mailto:atul.kuchi@gmail.com" className="hover:underline">
+                    atul.kuchi@gmail.com
+                  </a>
+                </p>
+                <p className="text-xs text-muted-foreground pt-1">Location: Cumming, Georgia</p>
+              </div>
+            </section>
+          </div>
         </div>
-      </div>
+      </main>
+
+      <Footer />
     </div>
   )
 }

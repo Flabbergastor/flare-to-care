@@ -5,37 +5,53 @@ import { DietHistory } from "@/components/diet/diet-history"
 import { FoodToleranceManager } from "@/components/diet/food-tolerance-manager"
 import { ColorDietGuide } from "@/components/diet/color-diet-guide"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Utensils } from "lucide-react"
 
 const DEMO_USER_ID = "demo-user-id"
 
 export default function DietPage() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Header />
 
-      <main className="flex-1 bg-gradient-to-br from-purple-50 to-white">
-        <div className="container max-w-4xl mx-auto px-4 md:px-8 py-8 flex flex-col items-center">
-          <div className="mb-8 text-center">
-            <h1 className="text-3xl md:text-4xl font-bold text-purple-900 mb-2">Diet Tracker</h1>
-            <p className="text-gray-600">Track your meals with the Green/Yellow/White color system</p>
+      <main className="flex-1 py-8 md:py-12">
+        <div className="container max-w-4xl mx-auto px-4 md:px-8 space-y-8">
+          <div className="lavender-hero-banner p-6 sm:p-8 space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#120d1d] text-xs font-extrabold border-2 border-[#120d1d]/15">
+              <Utensils className="h-3.5 w-3.5 text-[#4c1d95]" />
+              3-Phase Nutrition
+            </div>
+            <h1 className="font-editorial text-3xl sm:text-4xl">Color Diet Tracker</h1>
+            <p className="text-sm sm:text-base font-semibold max-w-xl">
+              Log meals using Green (Flare Safe), Yellow (Recovery), and Red (Trigger) food lists.
+            </p>
           </div>
 
-          <Tabs defaultValue="log" className="space-y-6 w-full flex flex-col items-center">
-            <TabsList className="grid w-full max-w-2xl grid-cols-4 bg-purple-100 mx-auto">
-              <TabsTrigger value="log" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+          <Tabs defaultValue="log" className="space-y-6 w-full">
+            <TabsList className="grid w-full max-w-2xl grid-cols-2 sm:grid-cols-4 h-auto gap-1 bg-secondary p-1 rounded-xl border border-border">
+              <TabsTrigger
+                value="log"
+                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg"
+              >
                 Log Meal
               </TabsTrigger>
-              <TabsTrigger value="history" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
-                History
+              <TabsTrigger
+                value="history"
+                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg"
+              >
+                Meal History
               </TabsTrigger>
               <TabsTrigger
                 value="tolerance"
-                className="data-[state=active]:bg-purple-600 data-[state=active]:text-white"
+                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg"
               >
                 Food Tolerance
               </TabsTrigger>
-              <TabsTrigger value="guide" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
-                Diet Guide
+              <TabsTrigger
+                value="guide"
+                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg"
+              >
+                Phase Guide
               </TabsTrigger>
             </TabsList>
 

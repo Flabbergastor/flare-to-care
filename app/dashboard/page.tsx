@@ -1,114 +1,268 @@
+"use client"
+
+import { useState, useEffect } from "react"
 import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { Activity, Calendar, Utensils, TrendingUp, Plus, FileText } from "lucide-react"
+import {
+  ArrowRight,
+  Plus,
+  Search,
+  Camera,
+  ChefHat,
+  Activity,
+  Utensils,
+  FileText,
+  Heart,
+  MapPin,
+} from "lucide-react"
+
+interface LocalStats {
+  symptomCount: number
+  mealCount: number
+  infusionCount: number
+  labCount: number
+  triggerCount: number
+}
 
 export default function DashboardPage() {
+  const [stats, setStats] = useState<LocalStats>({
+    symptomCount: 0,
+    mealCount: 0,
+    infusionCount: 0,
+    labCount: 0,
+    triggerCount: 17,
+  })
+
+  useEffect(() => {
+    try {
+      const symptomLogs = JSON.parse(localStorage.getItem("symptomLogs") || "[]")
+      const meals = JSON.parse(localStorage.getItem("meals") || "[]")
+      const infusions = JSON.parse(localStorage.getItem("infusions") || "[]")
+      const labResults = JSON.parse(localStorage.getItem("labResults") || "[]")
+      const triggers = JSON.parse(localStorage.getItem("trigger_blocklist") || "null")
+
+      setStats({
+        symptomCount: Array.isArray(symptomLogs) ? symptomLogs.length : 0,
+        mealCount: Array.isArray(meals) ? meals.length : 0,
+        infusionCount: Array.isArray(infusions) ? infusions.length : 0,
+        labCount: Array.isArray(labResults) ? labResults.length : 0,
+        triggerCount: Array.isArray(triggers) ? triggers.length : 17,
+      })
+    } catch {
+      // Ignore storage read errors
+    }
+  }, [])
+
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Header />
 
-      <main className="flex-1 bg-gradient-to-br from-purple-50 to-white">
-        <div className="container max-w-5xl mx-auto px-4 md:px-8 py-8">
-          {/* Welcome Section */}
-          <div className="mb-8 text-center">
-            <h1 className="text-3xl md:text-4xl font-bold text-purple-900 mb-2">
-              Welcome to Flare to Care!
-            </h1>
-            <p className="text-gray-600">Your partner in managing your health journey</p>
-          </div>
+      <main className="flex-1 py-8 md:py-12">
+        <div className="container max-w-6xl mx-auto px-4 md:px-8 space-y-8">
+          {/* High-Contrast #d9c8fa Welcome Banner */}
+          <div className="lavender-hero-banner p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#120d1d] text-xs font-extrabold border-2 border-[#120d1d]/15">
+                <Heart className="h-3.5 w-3.5 text-[#4c1d95] fill-current" />
+                Your Partner in Remission
+              </div>
+              <h1 className="font-editorial text-3xl sm:text-4xl md:text-5xl">
+                Welcome back
+              </h1>
+              <p className="text-sm sm:text-base font-semibold max-w-xl">
+                Scan a label, swap a recipe, or log how you feel today.
+              </p>
+            </div>
 
-          {/* Quick Actions */}
-          <div className="grid md:grid-cols-3 gap-6 mb-8">
-            <Card className="border-purple-200 hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <Activity className="h-10 w-10 text-purple-600 mb-2" />
-                <CardTitle>Log Symptoms</CardTitle>
-                <CardDescription>Track how you&apos;re feeling today</CardDescription>
-              </CardHeader>
-              <CardContent>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-site-search"))}
+                className="bg-white text-[#120d1d] border-2 border-[#120d1d]/25 hover:bg-white/90 text-xs font-extrabold rounded-xl"
+              >
+                <Search className="h-3.5 w-3.5 mr-1.5" />
+                Search (Ctrl+K)
+              </Button>
+              <Button
+                asChild
+                className="bg-[#120d1d] text-[#d9c8fa] hover:bg-[#241a38] text-xs font-extrabold rounded-xl border-2 border-[#120d1d]"
+              >
                 <Link href="/tracker">
-                  <Button className="w-full bg-purple-600 hover:bg-purple-700">
-                    <Plus className="h-4 w-4 mr-2" />
-                    Add Symptom Log
-                  </Button>
+                  <Plus className="h-3.5 w-3.5 mr-1.5" />
+                  Log Symptoms
                 </Link>
-              </CardContent>
-            </Card>
-
-            <Card className="border-purple-200 hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <Utensils className="h-10 w-10 text-purple-600 mb-2" />
-                <CardTitle>Log Meal</CardTitle>
-                <CardDescription>Record what you ate</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Link href="/diet">
-                  <Button className="w-full bg-purple-600 hover:bg-purple-700">
-                    <Plus className="h-4 w-4 mr-2" />
-                    Add Diet Entry
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            <Card className="border-purple-200 hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <FileText className="h-10 w-10 text-purple-600 mb-2" />
-                <CardTitle>View Reports</CardTitle>
-                <CardDescription>Generate medical reports</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Link href="/reports">
-                  <Button className="w-full bg-purple-600 hover:bg-purple-700">
-                    <TrendingUp className="h-4 w-4 mr-2" />
-                    View Reports
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
+              </Button>
+            </div>
           </div>
 
-          {/* Info Cards */}
-          <div className="grid md:grid-cols-2 gap-6 mb-8">
-            <Card className="border-purple-200">
-              <CardHeader>
-                <CardTitle className="text-purple-900">Getting Started</CardTitle>
-                <CardDescription>Start tracking your IBD symptoms</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="text-center py-4 text-gray-600">
-                  <Activity className="h-12 w-12 mx-auto mb-3 text-purple-400" />
-                  <p className="mb-4">Begin tracking your symptoms, diet, and medications to better understand your condition.</p>
-                  <Link href="/tracker">
-                    <Button variant="link" className="text-purple-600">
-                      Start Tracking
-                    </Button>
-                  </Link>
+          {/* Quick Stats Row */}
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
+            {[
+              { label: "Symptom Logs", value: stats.symptomCount, href: "/tracker" },
+              { label: "Logged Meals", value: stats.mealCount, href: "/diet" },
+              { label: "Med Reminders", value: stats.infusionCount, href: "/tracker" },
+              { label: "Lab Results", value: stats.labCount, href: "/reports" },
+              { label: "Saved Triggers", value: stats.triggerCount, href: "/scanner" },
+            ].map((stat) => (
+              <Link
+                key={stat.label}
+                href={stat.href}
+                className="editorial-card editorial-card-interactive p-4 flex flex-col justify-between group"
+              >
+                <span className="text-xs font-extrabold text-foreground">{stat.label}</span>
+                <div className="flex items-baseline justify-between mt-2">
+                  <span className="font-editorial text-2xl sm:text-3xl font-bold text-foreground">
+                    {stat.value}
+                  </span>
+                  <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[#d9c8fa] text-[#120d1d]">
+                    Open →
+                  </span>
                 </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-purple-200">
-              <CardHeader>
-                <CardTitle className="text-purple-900">Medication Management</CardTitle>
-                <CardDescription>Schedule your infusions</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="text-center py-4 text-gray-600">
-                  <Calendar className="h-12 w-12 mx-auto mb-3 text-purple-400" />
-                  <p className="mb-4">Keep track of your medications and upcoming infusion dates.</p>
-                  <Link href="/tracker">
-                    <Button variant="link" className="text-purple-600">
-                      Manage Medications
-                    </Button>
-                  </Link>
-                </div>
-              </CardContent>
-            </Card>
+              </Link>
+            ))}
           </div>
+
+          {/* Primary Tools */}
+          <section className="space-y-4">
+            <h2 className="font-editorial text-2xl sm:text-3xl text-foreground">
+              Quick Tools
+            </h2>
+
+            <div className="grid md:grid-cols-3 gap-5">
+              <div className="editorial-card editorial-card-interactive p-6 flex flex-col justify-between space-y-5">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between border-b border-border pb-3">
+                    <span className="h-10 w-10 rounded-xl bg-[#d9c8fa] text-[#120d1d] border-2 border-[#a882f0] flex items-center justify-center">
+                      <MapPin className="h-5 w-5" />
+                    </span>
+                    <span className="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#d9c8fa] text-[#120d1d]">
+                      GPS &amp; Address
+                    </span>
+                  </div>
+                  <h3 className="font-editorial text-2xl text-foreground">
+                    Restroom Finder
+                  </h3>
+                  <p className="text-sm text-foreground font-medium leading-snug">
+                    Find the closest accessible, single-stall, and public restrooms near you in seconds.
+                  </p>
+                </div>
+                <Button asChild className="w-full font-extrabold rounded-xl">
+                  <Link href="/restrooms">
+                    Find a Restroom
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
+
+              <div className="editorial-card editorial-card-interactive p-6 flex flex-col justify-between space-y-5">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between border-b border-border pb-3">
+                    <span className="h-10 w-10 rounded-xl bg-[#d9c8fa] text-[#120d1d] border-2 border-[#a882f0] flex items-center justify-center">
+                      <Camera className="h-5 w-5" />
+                    </span>
+                    <span className="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#d9c8fa] text-[#120d1d]">
+                      {stats.triggerCount} Triggers Watched
+                    </span>
+                  </div>
+                  <h3 className="font-editorial text-2xl text-foreground">
+                    Food Label Scanner
+                  </h3>
+                  <p className="text-sm text-foreground font-medium leading-snug">
+                    Snap a photo of any ingredient label or restaurant menu to highlight hidden gut triggers.
+                  </p>
+                </div>
+                <Button asChild className="w-full font-extrabold rounded-xl">
+                  <Link href="/scanner">
+                    Open Label Scanner
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
+
+              <div className="editorial-card editorial-card-interactive p-6 flex flex-col justify-between space-y-5">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between border-b border-border pb-3">
+                    <span className="h-10 w-10 rounded-xl bg-[#d9c8fa] text-[#120d1d] border-2 border-[#a882f0] flex items-center justify-center">
+                      <ChefHat className="h-5 w-5" />
+                    </span>
+                    <span className="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#d9c8fa] text-[#120d1d]">
+                      Instant Swaps
+                    </span>
+                  </div>
+                  <h3 className="font-editorial text-2xl text-foreground">
+                    Recipe Swapper
+                  </h3>
+                  <p className="text-sm text-foreground font-medium leading-snug">
+                    Paste any recipe link or ingredient list to swap garlic, onion, dairy, and wheat for gentle options.
+                  </p>
+                </div>
+                <Button asChild className="w-full font-extrabold rounded-xl">
+                  <Link href="/compiler">
+                    Open Recipe Swapper
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </section>
+
+          {/* Daily Health Tracking */}
+          <section className="space-y-4">
+            <h2 className="font-editorial text-2xl sm:text-3xl text-foreground">
+              Daily Health Tracking
+            </h2>
+
+            <div className="grid md:grid-cols-3 gap-5">
+              {[
+                {
+                  icon: Activity,
+                  title: "Symptom & Med Tracker",
+                  desc: "Log daily pain, energy, and flare triggers alongside infusion reminders.",
+                  href: "/tracker",
+                  cta: "Open Tracker",
+                },
+                {
+                  icon: Utensils,
+                  title: "Color Diet Meal Log",
+                  desc: "Plan and log meals using Green (Safe), Yellow (Recovery), and Red (Trigger) lists.",
+                  href: "/diet",
+                  cta: "Open Color Diet",
+                },
+                {
+                  icon: FileText,
+                  title: "Lab Results & Doctor Summary",
+                  desc: "Track CRP and Calprotectin trends and print a 1-page report for your doctor.",
+                  href: "/reports",
+                  cta: "Open Lab Reports",
+                },
+              ].map((m) => {
+                const Icon = m.icon
+                return (
+                  <div
+                    key={m.title}
+                    className="editorial-card editorial-card-interactive p-5 flex flex-col justify-between space-y-4"
+                  >
+                    <div className="space-y-2.5">
+                      <span className="h-10 w-10 rounded-xl bg-[#d9c8fa] text-[#120d1d] border-2 border-[#a882f0] flex items-center justify-center">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <h3 className="font-editorial text-xl text-foreground">{m.title}</h3>
+                      <p className="text-sm text-foreground font-medium leading-snug">{m.desc}</p>
+                    </div>
+                    <Button asChild variant="outline" className="w-full justify-between bg-background font-extrabold rounded-xl border-2">
+                      <Link href={m.href}>
+                        {m.cta}
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    </Button>
+                  </div>
+                )
+              })}
+            </div>
+          </section>
         </div>
       </main>
 

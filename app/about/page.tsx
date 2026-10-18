@@ -1,105 +1,125 @@
+"use client"
+
 import Link from "next/link"
 import Image from "next/image"
-import { Heart, Users, Award, ArrowLeft } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
+import { useState } from "react"
+import { Header } from "@/components/layout/header"
+import { Footer } from "@/components/layout/footer"
+import { Button } from "@/components/ui/button"
+import { Copy, Check, ArrowRight } from "lucide-react"
 
 export default function AboutPage() {
+  const [copiedEmail, setCopiedEmail] = useState<string | null>(null)
+
+  const handleCopy = (email: string) => {
+    navigator.clipboard.writeText(email)
+    setCopiedEmail(email)
+    setTimeout(() => setCopiedEmail(null), 2000)
+  }
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-purple-50 to-white">
-      <div className="container mx-auto px-4 py-8 max-w-5xl">
-        <div className="mb-6">
-          <Link
-            href="/"
-            className="inline-flex items-center text-sm font-medium text-purple-600 hover:text-purple-700 gap-2"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to Home
-          </Link>
-        </div>
-        <div className="text-center mb-12">
-          <div className="flex justify-center mb-6">
-            <Image src="/logo.png" alt="Flare to Care Logo" width={400} height={300} className="max-w-full h-auto" />
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900">About Flare to Care</h1>
-          <p className="text-xl text-purple-600 font-semibold">Personal Health Tracker</p>
-        </div>
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
+      <Header />
 
-        <div className="space-y-8">
-          <Card className="border-purple-100">
-            <CardContent className="pt-6">
-              <h2 className="text-2xl font-bold mb-4 text-gray-900 text-center">Our Mission</h2>
-              <p className="text-lg text-gray-700 leading-relaxed text-center max-w-3xl mx-auto">
-                Flare to Care was created to support individuals living with chronic health conditions. 
-                This platform provides comprehensive tools to track symptoms, manage diet, schedule medications, 
-                and monitor lab results in one secure place.
-              </p>
-            </CardContent>
-          </Card>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            <Card className="border-purple-100 hover:shadow-lg transition-shadow">
-              <CardContent className="pt-6 text-center">
-                <Heart className="h-12 w-12 text-purple-600 mx-auto mb-4" />
-                <h3 className="text-xl font-bold mb-3 text-gray-900">Social Enterprise</h3>
-                <p className="text-gray-700 leading-relaxed">
-                  We operate on an ad-based revenue model where{" "}
-                  <strong className="text-purple-600">15% of net revenue</strong> is donated to health research 
-                  organizations for critical patient support.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-purple-100 hover:shadow-lg transition-shadow">
-              <CardContent className="pt-6 text-center">
-                <Users className="h-12 w-12 text-purple-600 mx-auto mb-4" />
-                <h3 className="text-xl font-bold mb-3 text-gray-900">Community Driven</h3>
-                <p className="text-gray-700 leading-relaxed">
-                  Built with feedback from the community, patient advocacy groups, and continuous collaboration with 
-                  healthcare providers.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-purple-100 hover:shadow-lg transition-shadow">
-              <CardContent className="pt-6 text-center">
-                <Award className="h-12 w-12 text-purple-600 mx-auto mb-4" />
-                <h3 className="text-xl font-bold mb-3 text-gray-900">Research Support</h3>
-                <p className="text-gray-700 leading-relaxed">
-                  Supporting health foundations through our donation program established October 7, 2025. 
-                  Together, we're working toward better treatments.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-
-          <Card className="border-purple-100 bg-purple-50">
-            <CardContent className="pt-6">
-              <h2 className="text-2xl font-bold mb-4 text-gray-900 text-center">Our Story</h2>
-              <p className="text-gray-700 leading-relaxed mb-4 text-center max-w-3xl mx-auto">
-                Flare to Care was born from the need for better, more accessible tools to manage complex health conditions. 
-                After seeing the difficulties of manual tracking and the struggle to identify patterns, we created a platform 
-                to make health organization easy and intuitive.
-              </p>
-              <p className="text-gray-700 leading-relaxed text-center max-w-3xl mx-auto">
-                With a focus on user privacy and data security, we are committed to building simple, effective tracking utilities
-                that empower users to manage their daily health journey.
-              </p>
-            </CardContent>
-          </Card>
-
-          <div className="text-center space-y-4">
-            <h2 className="text-2xl font-bold text-gray-900">Contact Information</h2>
-            <p className="text-gray-700">
-              hitanmaykirani@gmail.com
-              <br />
-              atul.kuchi@gmail.com
-            </p>
-            <p className="text-gray-700">
-              <strong className="text-gray-900">Location:</strong> Cumming, Georgia
+      <main className="flex-1 py-10 md:py-14">
+        <div className="container mx-auto px-4 md:px-8 max-w-4xl space-y-8">
+          {/* High-Contrast #d9c8fa Header with Seamless Logo */}
+          <div className="lavender-hero-banner p-8 text-center space-y-3">
+            <div className="flex justify-center mb-1">
+              <Image
+                src="/logo.png"
+                alt="Flare to Care Logo"
+                width={240}
+                height={100}
+                className="h-22 w-auto rounded-xl bg-[#d9c8fa] p-1"
+              />
+            </div>
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-white text-[#120d1d] text-xs font-extrabold border-2 border-[#120d1d]/15">
+              Cumming, Georgia • Founded October 2025
+            </span>
+            <h1 className="font-editorial text-4xl sm:text-5xl">About Flare to Care</h1>
+            <p className="text-sm sm:text-base font-semibold max-w-xl mx-auto">
+              A free, private toolkit helping people with Crohn&apos;s and Colitis scan labels, swap recipes, find restrooms, and track daily gut health.
             </p>
           </div>
+
+          {/* 3 Concise Cards */}
+          <div className="grid md:grid-cols-3 gap-5">
+            <div className="editorial-card p-5 space-y-2">
+              <h2 className="font-editorial text-xl text-foreground">Private by Default</h2>
+              <p className="text-xs sm:text-sm text-foreground font-medium leading-snug">
+                Your symptom logs, meal records, and lab results stay on your own device — no accounts required.
+              </p>
+            </div>
+
+            <div className="editorial-card p-5 space-y-2">
+              <h2 className="font-editorial text-xl text-foreground">15% Research Pledge</h2>
+              <p className="text-xs sm:text-sm text-foreground font-medium leading-snug">
+                Every tool is 100% free. From our community fundraising campaigns, 15% of proceeds are donated to IBD research charities.
+              </p>
+            </div>
+
+            <div className="editorial-card p-5 space-y-2">
+              <h2 className="font-editorial text-xl text-foreground">Built for Daily Life</h2>
+              <p className="text-xs sm:text-sm text-foreground font-medium leading-snug">
+                Designed in Cumming, Georgia to make grocery shopping, cooking, doctor visits, and restroom access simpler.
+              </p>
+            </div>
+          </div>
+
+          {/* Equal-Priority Contact Information */}
+          <div className="editorial-card p-6 sm:p-8 text-center space-y-5">
+            <div className="space-y-1">
+              <h2 className="font-editorial text-2xl sm:text-3xl text-foreground">Contact Us</h2>
+              <p className="text-xs sm:text-sm text-foreground font-semibold">
+                Cumming, Georgia
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-xl mx-auto">
+              {["hitanmaykirani@gmail.com", "atul.kuchi@gmail.com"].map((email) => (
+                <div
+                  key={email}
+                  className="flex items-center justify-between gap-2.5 px-4 py-2.5 rounded-xl border-2 border-border bg-secondary w-full sm:w-auto"
+                >
+                  <a href={`mailto:${email}`} className="text-sm font-extrabold text-foreground hover:underline">
+                    {email}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(email)}
+                    className="inline-flex items-center gap-1 text-xs font-extrabold px-2.5 py-1 rounded-lg bg-card border border-border hover:bg-[#d9c8fa] hover:text-[#120d1d] text-foreground"
+                    aria-label={`Copy ${email}`}
+                  >
+                    {copiedEmail === email ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-600" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        Copy
+                      </>
+                    )}
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-1">
+              <Button asChild className="font-extrabold rounded-xl">
+                <Link href="/dashboard">
+                  Open Dashboard
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+          </div>
         </div>
-      </div>
+      </main>
+
+      <Footer />
     </div>
   )
 }

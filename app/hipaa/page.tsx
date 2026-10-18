@@ -1,121 +1,141 @@
-import Link from "next/link"
-import { ArrowLeft, ShieldCheck, HardDrive, Lock, RefreshCw, Zap } from "lucide-react"
+"use client"
+
+import { Header } from "@/components/layout/header"
+import { Footer } from "@/components/layout/footer"
+import { Button } from "@/components/ui/button"
+import { Printer, Trash2 } from "lucide-react"
 
 export default function HIPAAPage() {
+  const triggerDataErasure = () => {
+    window.dispatchEvent(new CustomEvent("open-data-erasure-modal"))
+  }
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-purple-50 to-white">
-      <div className="container mx-auto px-4 py-8 max-w-4xl">
-        <div className="mb-6">
-          <Link
-            href="/"
-            className="inline-flex items-center text-sm font-medium text-purple-600 hover:text-purple-700 gap-2"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to Home
-          </Link>
-        </div>
-        <h1 className="text-4xl font-bold mb-4 text-gray-900 text-center">HIPAA Compliance & Privacy Statement</h1>
-        <p className="text-center text-gray-600 mb-8">Effective Date: October 7, 2025</p>
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
+      <Header />
 
-        {/* 1. How It Works (Privacy & HIPAA Compliance) */}
-        <div className="bg-purple-50 border-2 border-purple-300 rounded-lg p-6 mb-8 shadow-sm">
-          <h2 className="text-2xl font-bold mb-4 text-purple-950 flex items-center gap-2">
-            <ShieldCheck className="h-6 w-6 text-purple-600" />
-            1. How It Works (Privacy & HIPAA Compliance)
-          </h2>
-          <div className="space-y-4">
-            <div className="bg-white border border-purple-200 rounded-lg p-4">
-              <h3 className="font-semibold text-lg text-gray-900 mb-2 flex items-center gap-2">
-                <HardDrive className="h-5 w-5 text-purple-600" />
-                100% On-Device Storage (sessionStorage / localStorage)
-              </h3>
-              <p className="text-gray-700 leading-relaxed">
-                Instead of sending your typed symptom logs, diet entries, medication schedules, or lab results to a central server or cloud database, all tracking history and cached entries are saved directly in your browser's private local storage engine.
+      <main className="flex-1 py-10 md:py-14">
+        <div className="container mx-auto px-4 md:px-8 max-w-4xl space-y-10">
+          {/* Editorial Header */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-8">
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">
+                <span>Zero-Server PHI Architecture</span>
+                <span className="text-muted-foreground">•</span>
+                <span className="text-muted-foreground font-mono">Last Updated: October 2026</span>
+              </div>
+              <h1 className="font-editorial text-3xl sm:text-4xl md:text-5xl text-foreground">
+                HIPAA &amp; On-Device Security Statement
+              </h1>
+              <p className="text-sm text-muted-foreground">
+                Effective Date: October 7, 2025 • Last Updated: October 17, 2026 • Cumming, Georgia
               </p>
             </div>
 
-            <div className="bg-white border border-purple-200 rounded-lg p-4">
-              <h3 className="font-semibold text-lg text-gray-900 mb-2 flex items-center gap-2">
-                <Lock className="h-5 w-5 text-purple-600" />
-                Zero Health Data on Servers (HIPAA Compliant)
-              </h3>
-              <p className="text-gray-700 leading-relaxed">
-                Because no sensitive symptom logs, lab results, or health-related user actions leave your device or touch a backend server, no Protected Health Information (PHI) is ever transmitted, logged, or exposed to third-party databases. This makes the system inherently private, cookie-free, and HIPAA-compliant by design.
+            <div className="flex items-center gap-2 no-print">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => window.print()}
+                className="bg-card text-xs font-semibold"
+              >
+                <Printer className="h-3.5 w-3.5 mr-1.5" />
+                Print Statement
+              </Button>
+              <Button
+                type="button"
+                variant="destructive"
+                size="sm"
+                onClick={triggerDataErasure}
+                className="text-xs font-semibold"
+              >
+                <Trash2 className="h-3.5 w-3.5 mr-1.5" />
+                Erase Local Data
+              </Button>
+            </div>
+          </div>
+
+          {/* Architectural Cards */}
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="editorial-card p-6 space-y-3">
+              <span className="font-mono text-xs font-semibold text-primary">ARCHITECTURE 01</span>
+              <h2 className="font-editorial text-xl text-foreground">
+                100% On-Device Storage (localStorage / sessionStorage)
+              </h2>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                Instead of transmitting your symptom logs, diet entries, medication schedules, or lab results to a
+                central cloud database, all tracking history and custom OCR trigger blocklists are saved directly inside
+                your browser&apos;s local storage sandbox.
+              </p>
+            </div>
+
+            <div className="editorial-card p-6 space-y-3">
+              <span className="font-mono text-xs font-semibold text-primary">ARCHITECTURE 02</span>
+              <h2 className="font-editorial text-xl text-foreground">
+                Zero Server Transmission of Health Records
+              </h2>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                Because no sensitive symptom logs, lab markers, or camera frames leave your device or touch a backend
+                database, no Protected Health Information (PHI) is ever stored on third-party servers.
               </p>
             </div>
           </div>
-        </div>
 
-        {/* 2. Why Data Doesn't Transfer Across Devices (The Trade-off) */}
-        <div className="bg-amber-50 border-2 border-amber-300 rounded-lg p-6 mb-8 shadow-sm">
-          <h2 className="text-2xl font-bold mb-4 text-amber-950 flex items-center gap-2">
-            <RefreshCw className="h-6 w-6 text-amber-600" />
-            2. Why Data Doesn't Transfer Across Devices (The Trade-off)
-          </h2>
-          <div className="space-y-4">
-            <div className="bg-white border border-amber-200 rounded-lg p-4">
-              <h3 className="font-semibold text-lg text-gray-900 mb-2">Browser Sandboxing</h3>
-              <p className="text-gray-700 leading-relaxed">
-                On-device storage is strictly isolated to the specific web browser and physical device where you performed the action (for example, Safari on your iPhone has a completely separate storage sandbox from Chrome on your computer).
+          <div className="editorial-card p-6 sm:p-8 space-y-6 text-sm leading-relaxed text-muted-foreground">
+            <section className="space-y-2">
+              <h2 className="font-editorial text-2xl text-foreground">
+                Why Data Does Not Transfer Automatically Across Devices
+              </h2>
+              <p>
+                <strong className="text-foreground">Browser Sandboxing:</strong> On-device storage is strictly isolated
+                to the specific web browser and physical device where you recorded your logs (for example, Safari on
+                your iPhone maintains a completely separate storage sandbox from Chrome on your laptop).
               </p>
-            </div>
+              <p>
+                <strong className="text-foreground">Zero Cloud Sync Trade-Off:</strong> You gain 0ms local read/write
+                speed, offline reliability, and total protection against server data breaches, while keeping full
+                custody of your health history on your personal device.
+              </p>
+            </section>
 
-            <div className="bg-white border border-amber-200 rounded-lg p-4">
-              <h3 className="font-semibold text-lg text-gray-900 mb-2">No Central Sync Server</h3>
-              <p className="text-gray-700 leading-relaxed">
-                Since there is no cloud database tracking your account or storing your health logs across the network (which would require storing user data on a server and managing HIPAA compliance scopes), Device B (e.g., your phone) has no way to read or fetch the private local data stored on Device A (e.g., your laptop).
+            <section className="space-y-2 border-t border-border pt-6">
+              <h2 className="font-editorial text-2xl text-foreground">
+                Data Ownership &amp; Immediate Erasure
+              </h2>
+              <p>
+                You retain 100% ownership of all entries stored in your browser:
               </p>
-            </div>
+              <ul className="list-disc pl-5 space-y-1">
+                <li>Symptom logs, pain ratings, and flare notes</li>
+                <li>Color Diet meal logs and personal food tolerance lists</li>
+                <li>Biologic infusion schedules and medication reminders</li>
+                <li>Laboratory biomarkers (CRP, Fecal Calprotectin, ESR, Hemoglobin, Albumin)</li>
+                <li>Custom OCR Trigger Blocklist ingredients</li>
+              </ul>
+            </section>
+
+            <section className="space-y-2 border-t border-border pt-6">
+              <h2 className="font-editorial text-2xl text-foreground">Contact Information</h2>
+              <div className="text-foreground font-medium space-y-1">
+                <p>
+                  <a href="mailto:hitanmaykirani@gmail.com" className="hover:underline">
+                    hitanmaykirani@gmail.com
+                  </a>
+                </p>
+                <p>
+                  <a href="mailto:atul.kuchi@gmail.com" className="hover:underline">
+                    atul.kuchi@gmail.com
+                  </a>
+                </p>
+                <p className="text-xs text-muted-foreground pt-1">Location: Cumming, Georgia</p>
+              </div>
+            </section>
           </div>
         </div>
+      </main>
 
-        {/* Summary Card */}
-        <div className="bg-green-50 border-2 border-green-300 rounded-lg p-6 mb-8 shadow-sm">
-          <h2 className="text-xl font-bold mb-2 text-green-950 flex items-center gap-2">
-            <Zap className="h-5 w-5 text-green-600" />
-            Summary
-          </h2>
-          <p className="text-gray-800 leading-relaxed font-medium">
-            You get 0ms instant performance, offline accessibility, and complete privacy guarantees on your current device, but your tracking history remains private to that specific device and browser.
-          </p>
-        </div>
-
-        {/* General Policy Sections */}
-        <div className="bg-white rounded-lg shadow-lg p-8 space-y-6 text-gray-800 border border-purple-100">
-          <section>
-            <h2 className="text-2xl font-bold mb-3 text-gray-900">Protected Health Information (PHI) & Ownership</h2>
-            <p className="leading-relaxed mb-3">You retain 100% ownership of your health logs. All entries remain strictly on your local device:</p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>Symptom logs and health status</li>
-              <li>Dietary intake and food tolerances</li>
-              <li>Medication schedules and infusion dates</li>
-              <li>Laboratory test results (CRP, fecal calprotectin, etc.)</li>
-              <li>Medical reports generated for your healthcare providers</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold mb-3 text-gray-900">Contact Information</h2>
-            <p className="leading-relaxed">
-              hitanmaykirani@gmail.com
-              <br />
-              atul.kuchi@gmail.com
-              <br />
-              <strong className="text-gray-900">Location:</strong> Cumming, Georgia
-            </p>
-          </section>
-        </div>
-
-        {/* Final Disclaimer */}
-        <div className="bg-purple-50 border border-purple-200 rounded-lg p-6 mt-8">
-          <p className="text-gray-800 leading-relaxed text-center">
-            <strong className="text-gray-900">
-              By using Flare to Care, your health data remains 100% private to your browser and device.
-            </strong>{" "}
-            This tool is for personal tracking purposes only, stores no server data, and does not provide medical advice.
-          </p>
-        </div>
-      </div>
+      <Footer />
     </div>
   )
 }
