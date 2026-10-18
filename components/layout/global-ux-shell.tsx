@@ -378,17 +378,17 @@ export function GlobalUXShell({ children }: { children: React.ReactNode }) {
       <div
         id="main-content"
         key={pathname}
-        className="page-transition-wrapper min-h-screen flex flex-col pb-16 lg:pb-0"
+        className="page-transition-wrapper min-h-screen flex flex-col pb-28 lg:pb-0"
       >
         {children}
       </div>
 
-      {/* 4. Mobile Bottom Navigation Bar */}
+      {/* 4. Mobile Bottom Navigation Bar - Floating & Lifted for Easy Tapping */}
       <nav
         aria-label="Mobile quick navigation"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-card border-t-2 border-border px-1.5 py-1.5 no-print"
+        className="lg:hidden fixed bottom-4 inset-x-3 sm:inset-x-6 z-50 max-w-md mx-auto bg-card/95 dark:bg-[#1a1426]/95 backdrop-blur-md border-2 border-[#b392f0]/80 dark:border-border rounded-2xl shadow-xl px-1.5 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] no-print"
       >
-        <div className="grid grid-cols-6 gap-0.5 max-w-md mx-auto">
+        <div className="grid grid-cols-6 gap-1 items-center">
           {mobileNavItems.map((item) => {
             const Icon = item.icon
             const active = pathname === item.href
@@ -396,14 +396,14 @@ export function GlobalUXShell({ children }: { children: React.ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-lg text-[11px] font-bold transition-all ${
+                className={`flex flex-col items-center justify-center py-2 px-1 rounded-xl min-h-[48px] text-[10px] font-bold transition-all ${
                   active
-                    ? "bg-[#d9c8fa] text-[#120d1d]"
-                    : "text-foreground hover:bg-secondary"
+                    ? "bg-[#d9c8fa] text-[#120d1d] shadow-2xs font-extrabold"
+                    : "text-foreground hover:bg-secondary active:scale-95"
                 }`}
               >
-                <Icon className="h-4 w-4 mb-0.5" />
-                <span className="truncate max-w-full">{item.label}</span>
+                <Icon className={`h-4 w-4 mb-1 transition-transform ${active ? "scale-110" : ""}`} />
+                <span className="truncate max-w-full leading-none">{item.label}</span>
               </Link>
             )
           })}
@@ -411,7 +411,7 @@ export function GlobalUXShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       {/* 5. Floating Quick Help / Contact & Back-to-Top Controls */}
-      <div className="fixed bottom-20 lg:bottom-6 right-4 z-40 flex flex-col items-end gap-2.5 no-print">
+      <div className="fixed bottom-24 lg:bottom-6 right-4 z-40 flex flex-col items-end gap-2.5 no-print">
         {showBackToTop && (
           <button
             type="button"
@@ -441,7 +441,7 @@ export function GlobalUXShell({ children }: { children: React.ReactNode }) {
         <div
           role="dialog"
           aria-label="Quick Help and Contact Information"
-          className="fixed bottom-32 lg:bottom-20 right-4 z-50 w-[calc(100vw-2rem)] max-w-sm bg-card text-card-foreground border border-border rounded-xl shadow-xl p-5 no-print"
+          className="fixed bottom-36 lg:bottom-20 right-4 z-50 w-[calc(100vw-2rem)] max-w-sm bg-card text-card-foreground border border-border rounded-xl shadow-xl p-5 no-print"
         >
           <div className="flex items-start justify-between gap-3 mb-3 pb-3 border-b border-border">
             <div>
