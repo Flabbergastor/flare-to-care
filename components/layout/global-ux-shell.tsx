@@ -28,6 +28,7 @@ import {
   MapPin,
 } from "lucide-react"
 import { FODMAP_DICTIONARY, DEFAULT_TRIGGER_BLOCKLIST } from "@/lib/fodmapDictionary"
+import { MouseEffect } from "@/components/ui/mouse-effect"
 
 interface SearchItem {
   id: string
@@ -98,7 +99,7 @@ const SITE_PAGES: SearchItem[] = [
   {
     id: "page-compiler",
     title: "Gut-Friendly Recipe Swapper",
-    subtitle: "Turn any recipe link or ingredient list into a gut-safe meal",
+    subtitle: "Turn any recipe or ingredient list into a gut-safe meal",
     category: "Page",
     href: "/compiler",
   },
@@ -351,6 +352,9 @@ export function GlobalUXShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      {/* Interactive Lavender Mouse Follower & Ambient Glow Effect */}
+      <MouseEffect />
+
       {/* 1. Skip to Main Content Accessibility Link */}
       <a
         href="#main-content"

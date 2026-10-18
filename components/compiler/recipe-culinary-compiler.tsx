@@ -1,13 +1,11 @@
 "use client"
 
 import React, { useState, useEffect } from "react"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Badge } from "@/components/ui/badge"
 import {
-  Link as LinkIcon,
   FileText,
   ArrowRight,
   CheckCircle2,
@@ -100,13 +98,8 @@ const SAMPLE_RECIPE = {
 }
 
 export function RecipeCulinaryCompiler() {
-  const [activeTab, setActiveTab] = useState<string>("url")
-  const [urlInput, setUrlInput] = useState<string>("")
   const [recipeNameInput, setRecipeNameInput] = useState<string>("")
   const [recipeTextInput, setRecipeTextInput] = useState<string>("")
-
-  const [isLoading, setIsLoading] = useState<boolean>(false)
-  const [scrapeError, setScrapeError] = useState<string | null>(null)
   const [copied, setCopied] = useState<boolean>(false)
 
   // Compiled Result
@@ -126,57 +119,6 @@ export function RecipeCulinaryCompiler() {
       setUserBlocklist(DEFAULT_TRIGGER_BLOCKLIST)
     }
   }, [])
-
-  // Handle URL Scrape & Compile
-  const handleUrlSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!urlInput.trim()) return
-
-    setIsLoading(true)
-    setScrapeError(null)
-
-    try {
-      const res = await fetch("/api/parse-recipe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: urlInput.trim() }),
-      })
-
-      const data = await res.json()
-
-      if (data.fallbackRequired || !data.success) {
-        setScrapeError(data.error || "Unable to read recipe automatically.")
-        if (data.recipeName) setRecipeNameInput(data.recipeName)
-        const parts: string[] = []
-        if (data.ingredients && data.ingredients.length > 0) {
-          parts.push("Ingredients:\n" + data.ingredients.map((i: string) => `• ${i}`).join("\n"))
-        }
-        if (data.instructions && data.instructions.length > 0) {
-          parts.push(
-            "Instructions:\n" + data.instructions.map((s: string, idx: number) => `${idx + 1}. ${s}`).join("\n")
-          )
-        }
-        if (parts.length > 0) {
-          setRecipeTextInput(parts.join("\n\n"))
-        }
-        setActiveTab("text")
-        return
-      }
-
-      const compiled = compileRecipe(
-        data.recipeName,
-        data.ingredients,
-        data.instructions,
-        userBlocklist
-      )
-      setResult(compiled)
-    } catch {
-      setScrapeError("Network error or site blocked automated reading. Please paste the recipe text directly.")
-      setActiveTab("text")
-    } finally {
-      setIsLoading(false)
-    }
-  }
 
   // Handle Text Compile
   const handleTextSubmit = (e: React.FormEvent) => {
@@ -207,7 +149,6 @@ export function RecipeCulinaryCompiler() {
       userBlocklist
     )
     setResult(compiled)
-    setActiveTab("text")
   }
 
   // Copy compiled recipe to clipboard
@@ -253,123 +194,71 @@ export function RecipeCulinaryCompiler() {
           Gut-Friendly Recipe Swapper
         </h1>
         <p className="text-sm sm:text-base font-semibold max-w-xl">
-          Paste any recipe link or ingredient list to swap garlic, onion, dairy, and wheat for gentle alternatives.
+          Paste any recipe or ingredient list to swap garlic, onion, dairy, and wheat for gentle alternatives.
         </p>
       </div>
 
-      {/* Compiler Input Card */}
-      <div className="editorial-card p-5 sm:p-6 space-y-6 no-print">
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-            <TabsList className="grid grid-cols-2 w-full sm:w-80 bg-secondary">
-              <TabsTrigger
-                value="url"
-                className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-xs sm:text-sm font-extrabold"
-              >
-                <LinkIcon className="h-3.5 w-3.5 mr-1.5" />
-                Paste Link
-              </TabsTrigger>
-              <TabsTrigger
-                value="text"
-                className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-xs sm:text-sm font-extrabold"
-              >
-                <FileText className="h-3.5 w-3.5 mr-1.5" />
-                Paste Recipe Text
-              </TabsTrigger>
-            </TabsList>
+      {/* Compiler Input Card (Unified 1-Box Input) */}
+      <div className="editorial-card p-5 sm:p-6 space-y-5 no-print">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
+          <div>
+            <h2 className="font-editorial text-xl sm:text-2xl text-foreground">Paste Your Recipe</h2>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              Enter ingredients and cooking instructions together in one box.
+            </p>
+          </div>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={loadSample}
+            className="text-xs h-9 bg-background font-extrabold border-2 self-start sm:self-auto shrink-0"
+          >
+            Try Sample Pasta Recipe
+          </Button>
+        </div>
 
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={loadSample}
-              className="text-xs h-9 bg-background font-extrabold border-2"
-            >
-              Try Sample Pasta Recipe
-            </Button>
+        <form onSubmit={handleTextSubmit} className="space-y-4">
+          <div>
+            <label htmlFor="recipe-title-input" className="block text-xs font-semibold text-foreground mb-1.5">
+              Recipe Title (Optional)
+            </label>
+            <Input
+              id="recipe-title-input"
+              value={recipeNameInput}
+              onChange={(e) => setRecipeNameInput(e.target.value)}
+              placeholder="e.g., Homemade Garlic & Onion Pasta Sauce"
+              className="bg-background text-sm"
+            />
           </div>
 
-          {/* TAB 1: Paste Recipe URL */}
-          <TabsContent value="url" className="space-y-4">
-            <form onSubmit={handleUrlSubmit} className="space-y-3">
-              <div className="flex flex-col sm:flex-row gap-2.5">
-                <Input
-                  type="url"
-                  value={urlInput}
-                  onChange={(e) => setUrlInput(e.target.value)}
-                  placeholder="https://www.allrecipes.com/recipe/..."
-                  className="bg-background text-sm"
-                  aria-label="Public recipe URL"
-                  required
-                />
-                <Button type="submit" disabled={isLoading} className="shrink-0 font-extrabold">
-                  {isLoading ? "Reading Recipe..." : "Swap Recipe"}
-                </Button>
-              </div>
-              <p className="text-xs text-foreground font-medium">
-                Paste a link from AllRecipes, Food Network, NYT Cooking, or switch to Paste Recipe Text.
-              </p>
-            </form>
+          <div>
+            <div className="flex items-center justify-between mb-1.5">
+              <label htmlFor="recipe-text-input" className="block text-xs font-semibold text-foreground">
+                Recipe Text (Ingredients &amp; Instructions in One Box) *
+              </label>
+              <span className="text-[11px] text-muted-foreground">
+                Auto-separates ingredients and cooking steps
+              </span>
+            </div>
+            <Textarea
+              id="recipe-text-input"
+              rows={10}
+              value={recipeTextInput}
+              onChange={(e) => setRecipeTextInput(e.target.value)}
+              placeholder="Paste the entire recipe here (ingredients and instructions together). Example:&#10;&#10;Ingredients:&#10;1 cup heavy cream&#10;4 cloves garlic, minced&#10;1 yellow onion, chopped&#10;2 tbsp all-purpose flour&#10;&#10;Instructions:&#10;Melt butter in a pan and sauté the onions and garlic until fragrant.&#10;Whisk in flour, then pour in heavy cream and simmer."
+              className="bg-background text-sm font-sans leading-relaxed"
+              required
+            />
+          </div>
 
-            {scrapeError && (
-              <div
-                role="alert"
-                className="p-3.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-900 text-amber-900 dark:text-amber-200 rounded-lg text-xs flex items-start gap-2.5"
-              >
-                <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-semibold">Automated Reading Notice: </span>
-                  {scrapeError}
-                </div>
-              </div>
-            )}
-          </TabsContent>
-
-          {/* TAB 2: Paste Recipe Text (Unified 1-Box Input) */}
-          <TabsContent value="text" className="space-y-4">
-            <form onSubmit={handleTextSubmit} className="space-y-4">
-              <div>
-                <label htmlFor="recipe-title-input" className="block text-xs font-semibold text-foreground mb-1.5">
-                  Recipe Title (Optional)
-                </label>
-                <Input
-                  id="recipe-title-input"
-                  value={recipeNameInput}
-                  onChange={(e) => setRecipeNameInput(e.target.value)}
-                  placeholder="e.g., Homemade Garlic & Onion Pasta Sauce"
-                  className="bg-background text-sm"
-                />
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label htmlFor="recipe-text-input" className="block text-xs font-semibold text-foreground">
-                    Recipe Text (Ingredients &amp; Instructions in One Box) *
-                  </label>
-                  <span className="text-[11px] text-muted-foreground">
-                    Auto-separates ingredients and cooking steps
-                  </span>
-                </div>
-                <Textarea
-                  id="recipe-text-input"
-                  rows={10}
-                  value={recipeTextInput}
-                  onChange={(e) => setRecipeTextInput(e.target.value)}
-                  placeholder="Paste the entire recipe here (ingredients and instructions together). Example:&#10;&#10;Ingredients:&#10;1 cup heavy cream&#10;4 cloves garlic, minced&#10;1 yellow onion, chopped&#10;2 tbsp all-purpose flour&#10;&#10;Instructions:&#10;Melt butter in a pan and sauté the onions and garlic until fragrant.&#10;Whisk in flour, then pour in heavy cream and simmer."
-                  className="bg-background text-sm font-sans leading-relaxed"
-                  required
-                />
-              </div>
-
-              <div className="flex justify-end">
-                <Button type="submit" className="font-semibold">
-                  Compile Low-FODMAP Recipe
-                  <ArrowRight className="h-4 w-4 ml-2" />
-                </Button>
-              </div>
-            </form>
-          </TabsContent>
-        </Tabs>
+          <div className="flex justify-end">
+            <Button type="submit" className="font-extrabold">
+              Compile Low-FODMAP Recipe
+              <ArrowRight className="h-4 w-4 ml-2" />
+            </Button>
+          </div>
+        </form>
       </div>
 
       {/* COMPILER OUTPUT SECTION (Single Unified Recipe Card) */}

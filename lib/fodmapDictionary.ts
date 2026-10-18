@@ -27,6 +27,11 @@ export const DEFAULT_TRIGGER_BLOCKLIST: string[] = [
   "caffeine",
   "capsaicin",
   "alcohol",
+  "garlic",
+  "onion",
+  "wheat",
+  "gluten",
+  "lactose",
 ]
 
 export const FODMAP_DICTIONARY: FodmapEntry[] = [

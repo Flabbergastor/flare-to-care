@@ -196,7 +196,7 @@ export default function DashboardPage() {
                     Recipe Swapper
                   </h3>
                   <p className="text-sm text-foreground font-medium leading-snug">
-                    Paste any recipe link or ingredient list to swap garlic, onion, dairy, and wheat for gentle options.
+                    Paste any recipe or ingredient list to swap garlic, onion, dairy, and wheat for gentle options.
                   </p>
                 </div>
                 <Button asChild className="w-full font-extrabold rounded-xl">

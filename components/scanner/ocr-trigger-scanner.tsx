@@ -362,50 +362,97 @@ export function OCRTriggerScanner() {
     reader.readAsDataURL(file)
   }
 
-  // Load Preset Sample Label for quick testing
+  // Load Preset Sample Label with Default Triggers for Instant Demonstration
   const loadSampleLabel = () => {
     stopCamera()
+    setCameraError(null)
+
     const sampleCanvas = document.createElement("canvas")
     sampleCanvas.width = 900
-    sampleCanvas.height = 600
+    sampleCanvas.height = 560
     const ctx = sampleCanvas.getContext("2d")
     if (!ctx) return
 
     ctx.fillStyle = "#ffffff"
     ctx.fillRect(0, 0, sampleCanvas.width, sampleCanvas.height)
 
+    // Outer card border
     ctx.strokeStyle = "#111827"
     ctx.lineWidth = 4
-    ctx.strokeRect(40, 30, sampleCanvas.width - 80, sampleCanvas.height - 60)
+    ctx.strokeRect(30, 25, sampleCanvas.width - 60, sampleCanvas.height - 50)
 
     ctx.fillStyle = "#111827"
-    ctx.font = "bold 32px sans-serif"
-    ctx.fillText("INGREDIENTS LABEL", 60, 80)
+    ctx.font = "bold 30px sans-serif"
+    ctx.fillText("INGREDIENTS LABEL", 50, 75)
 
-    ctx.fillStyle = "#374151"
-    ctx.font = "20px sans-serif"
+    ctx.strokeStyle = "#d1d5db"
+    ctx.lineWidth = 2
+    ctx.beginPath()
+    ctx.moveTo(50, 95)
+    ctx.lineTo(sampleCanvas.width - 50, 95)
+    ctx.stroke()
 
-    const lines = [
-      "Water, Cane Sugar, Whey Protein Concentrate, Maltodextrin,",
-      "High Fructose Corn Syrup, Modified Corn Starch, Carrageenan,",
-      "Xanthan Gum, Salt, Natural Flavors, Polysorbate 80, Inulin (Chicory Root),",
-      "Sorbitol, Citric Acid, Sodium Benzoate (Preservative).",
+    ctx.fillStyle = "#111827"
+    ctx.font = "bold 21px sans-serif"
+
+    // Multi-line ingredient words with explicit positioning for exact bounding box demonstration
+    const lineTexts = [
+      "Ingredients: Water, Cane Sugar, Whey Protein, Maltodextrin, Garlic Powder,",
+      "High Fructose Corn Syrup, Wheat Flour, Lactose, Carrageenan, Xanthan Gum,",
+      "Natural Flavors, Polysorbate 80, Inulin (Chicory Root), Sorbitol, Salt,",
+      "Citric Acid, Caffeine, Sodium Benzoate (Preservative).",
     ]
 
-    lines.forEach((line, i) => {
-      ctx.fillText(line, 60, 150 + i * 45)
+    const rawWords: OCRWordItem[] = []
+    const startY = 145
+    const lineHeight = 55
+    const startX = 50
+
+    lineTexts.forEach((lineStr, lineIdx) => {
+      const y = startY + lineIdx * lineHeight
+      ctx.fillText(lineStr, startX, y)
+
+      // Measure words in this line to compute exact bounding boxes
+      const tokens = lineStr.split(" ")
+      let currentX = startX
+
+      tokens.forEach((token) => {
+        const wordWidth = ctx.measureText(token).width
+        rawWords.push({
+          text: token,
+          confidence: 96,
+          bbox: {
+            x0: Math.round(currentX),
+            y0: Math.round(y - 24),
+            x1: Math.round(currentX + wordWidth),
+            y1: Math.round(y + 8),
+          },
+        })
+        currentX += wordWidth + ctx.measureText(" ").width
+      })
     })
 
     const dataUrl = sampleCanvas.toDataURL("image/png")
     setCapturedImageSrc(dataUrl)
-    setFlaggedMatches([])
-    setHasScanned(false)
 
-    const img = new Image()
-    img.onload = () => {
-      processImageForOCR(img)
-    }
-    img.src = dataUrl
+    const rawFullText = lineTexts.join(" ")
+    setRawExtractedText(rawFullText)
+    setScannedWordCount(rawWords.length)
+
+    // Match against the user's active blocklist
+    const matches = matchOCRTriggers(rawWords, blocklist)
+    setFlaggedMatches(matches)
+    setHasScanned(true)
+    setIsProcessing(false)
+    setProgressPercent(100)
+    setProgressStatus("")
+
+    // Draw red bounding boxes immediately onto the overlay canvas
+    setTimeout(() => {
+      const renderedW = imageRef.current?.clientWidth || sampleCanvas.width
+      const renderedH = imageRef.current?.clientHeight || sampleCanvas.height
+      drawBoundingBoxes(matches, sampleCanvas.width, sampleCanvas.height, renderedW, renderedH)
+    }, 60)
   }
 
   const handleCopyScanSummary = () => {
