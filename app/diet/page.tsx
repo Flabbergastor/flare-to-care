@@ -23,7 +23,7 @@ export default function DietPage() {
             </div>
             <h1 className="font-editorial text-3xl sm:text-4xl">Color Diet Tracker</h1>
             <p className="text-sm sm:text-base font-semibold max-w-xl">
-              Log meals using Green (Flare Safe), Yellow (Recovery), and Red (Trigger) food lists.
+              Log meals using Green (Remission), Yellow (Recovery), and White (Active Flare) food lists.
             </p>
           </div>
 

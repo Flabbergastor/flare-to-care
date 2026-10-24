@@ -26,13 +26,13 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Flare to Care | On-Device IBD & Crohn's Health Management",
   description:
-    "100% on-device personal health tracker, OCR ingredient trigger scanner, and low-FODMAP culinary compiler for Crohn's disease and Ulcerative Colitis.",
+    "100% on-device personal health tracker, private ingredient trigger scanner, and low-FODMAP culinary compiler for Crohn's disease and Ulcerative Colitis.",
   keywords: [
     "IBD tracker",
     "Crohn's disease",
     "Ulcerative Colitis",
     "FODMAP compiler",
-    "OCR ingredient scanner",
+    "ingredient trigger scanner",
     "personal health tracker",
   ],
   icons: {

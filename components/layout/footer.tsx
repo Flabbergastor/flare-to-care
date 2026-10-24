@@ -95,6 +95,11 @@ export function Footer() {
             </h4>
             <ul className="space-y-2 text-sm text-[#120d1d] dark:text-white flex flex-col items-center text-center font-semibold">
               <li>
+                <Link href="/?home=true" className="hover:underline">
+                  Public Overview
+                </Link>
+              </li>
+              <li>
                 <Link href="/privacy" className="hover:underline">
                   Privacy Policy
                 </Link>

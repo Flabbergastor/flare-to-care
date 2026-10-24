@@ -457,7 +457,7 @@ export function OCRTriggerScanner() {
 
   const handleCopyScanSummary = () => {
     const lines = [
-      `Flare to Care — OCR Trigger Scan Summary`,
+      `Flare to Care — Food Label Scan Summary`,
       `Flagged Triggers (${flaggedMatches.length}): ${
         flaggedMatches.length > 0 ? flaggedMatches.map((m) => m.triggerWord).join(", ") : "None"
       }`,

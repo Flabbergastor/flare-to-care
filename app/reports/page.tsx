@@ -1,15 +1,21 @@
+"use client"
+
+import { useState } from "react"
 import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
 import { LabResultsForm } from "@/components/reports/lab-results-form"
 import { LabResultsHistory } from "@/components/reports/lab-results-history"
 import { LabResultsChart } from "@/components/reports/lab-results-chart"
 import { MedicalReportGenerator } from "@/components/reports/medical-report-generator"
+import { BloodWorkOCRImporter } from "@/components/reports/blood-work-ocr-importer"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { FileText } from "lucide-react"
+import { FileText, Sparkles, PlusCircle, History, LineChart } from "lucide-react"
 
 const DEMO_USER_ID = "demo-user-id"
 
 export default function ReportsPage() {
+  const [activeTab, setActiveTab] = useState("ocr")
+
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Header />
@@ -25,40 +31,63 @@ export default function ReportsPage() {
               Lab Results &amp; Doctor Reports
             </h1>
             <p className="text-sm sm:text-base font-semibold max-w-xl">
-              Track CRP, Calprotectin, and Hemoglobin and print a clean 1-page summary for your doctor.
+              Import or track CRP, Calprotectin, and Hemoglobin with 100% on-device privacy and generate a clean 1-page summary for your gastroenterologist.
             </p>
           </div>
 
-          <Tabs defaultValue="add" className="space-y-6 w-full">
-            <TabsList className="grid w-full max-w-2xl grid-cols-2 sm:grid-cols-4 h-auto gap-1 bg-secondary p-1 rounded-xl border border-border no-print">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6 w-full">
+            <TabsList className="grid w-full max-w-3xl grid-cols-2 sm:grid-cols-5 h-auto gap-1 bg-secondary p-1 rounded-xl border border-border no-print">
+              <TabsTrigger
+                value="ocr"
+                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg gap-1.5"
+              >
+                <Sparkles className="h-3.5 w-3.5 text-purple-700 shrink-0" />
+                <span>Scan Blood Work</span>
+              </TabsTrigger>
               <TabsTrigger
                 value="add"
-                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg"
+                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg gap-1.5"
               >
-                Add Results
+                <PlusCircle className="h-3.5 w-3.5 shrink-0" />
+                <span>Manual Entry</span>
               </TabsTrigger>
               <TabsTrigger
                 value="history"
-                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg"
+                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg gap-1.5"
               >
-                Lab History
+                <History className="h-3.5 w-3.5 shrink-0" />
+                <span>History</span>
               </TabsTrigger>
               <TabsTrigger
                 value="charts"
-                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg"
+                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg gap-1.5"
               >
-                Charts
+                <LineChart className="h-3.5 w-3.5 shrink-0" />
+                <span>Charts</span>
               </TabsTrigger>
               <TabsTrigger
                 value="generate"
-                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg"
+                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg gap-1.5"
               >
-                Doctor Report
+                <FileText className="h-3.5 w-3.5 shrink-0" />
+                <span>Doctor Report</span>
               </TabsTrigger>
             </TabsList>
 
+            <TabsContent value="ocr" className="w-full flex justify-center">
+              <BloodWorkOCRImporter
+                userId={DEMO_USER_ID}
+                onImportSuccess={(targetTab) => {
+                  setActiveTab(targetTab || "generate")
+                }}
+              />
+            </TabsContent>
+
             <TabsContent value="add" className="w-full flex justify-center">
-              <LabResultsForm userId={DEMO_USER_ID} />
+              <LabResultsForm
+                userId={DEMO_USER_ID}
+                onSwitchToOCR={() => setActiveTab("ocr")}
+              />
             </TabsContent>
 
             <TabsContent value="history" className="w-full flex justify-center">

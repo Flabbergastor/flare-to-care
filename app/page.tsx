@@ -1,11 +1,13 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
 import { Button } from "@/components/ui/button"
 import { compileRecipe } from "@/lib/recipeCompiler"
+import { checkHasUserData } from "@/lib/userDataHelper"
 import {
   ArrowRight,
   ChevronDown,
@@ -157,7 +159,29 @@ const FAQ_ITEMS = [
 ]
 
 export default function HomePage() {
+  const router = useRouter()
+  const [isCheckingRedirect, setIsCheckingRedirect] = useState(true)
   const [activeDemoTab, setActiveDemoTab] = useState<"compiler" | "scanner">("compiler")
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search)
+      const forceHome =
+        params.get("home") === "true" ||
+        params.get("landing") === "true" ||
+        params.get("preview") === "true"
+
+      // If returning user with existing health data, automatically default to Dashboard
+      if (!forceHome && checkHasUserData()) {
+        router.replace("/dashboard")
+        return
+      }
+    } catch {
+      // In case of restricted window access
+    }
+    setIsCheckingRedirect(false)
+  }, [router])
+
   const [selectedRecipeIdx, setSelectedRecipeIdx] = useState(0)
   const [selectedLabelIdx, setSelectedLabelIdx] = useState(0)
   const [selectedMoodIdx, setSelectedMoodIdx] = useState(0)
@@ -187,6 +211,17 @@ export default function HomePage() {
     navigator.clipboard.writeText(text)
     setCopiedDemo(true)
     setTimeout(() => setCopiedDemo(false), 2000)
+  }
+
+  if (isCheckingRedirect) {
+    return (
+      <div className="min-h-screen flex flex-col bg-background text-foreground items-center justify-center p-6">
+        <div className="flex flex-col items-center gap-3">
+          <div className="h-8 w-8 rounded-full border-3 border-purple-600 border-t-transparent animate-spin" />
+          <span className="text-sm font-bold text-foreground">Loading Flare to Care...</span>
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -547,7 +582,7 @@ export default function HomePage() {
               {
                 icon: Utensils,
                 title: "Color Diet Guide",
-                description: "Match your meals to how you feel with Green, Yellow, and Red food lists.",
+                description: "Match your meals to how you feel with Green, Yellow, and White food lists.",
                 href: "/diet",
                 cta: "View Color Diet",
               },
@@ -652,20 +687,20 @@ export default function HomePage() {
             <div className="editorial-card p-5 space-y-3">
               <div className="flex items-center justify-between border-b border-border pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="h-3.5 w-3.5 rounded-full bg-red-600" />
-                  <h3 className="font-editorial text-xl text-foreground">Red Phase</h3>
+                  <span className="h-3.5 w-3.5 rounded-full bg-white border-2 border-neutral-400" />
+                  <h3 className="font-editorial text-xl text-foreground">White Phase</h3>
                 </div>
-                <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-red-100 dark:bg-red-950 text-red-950 dark:text-red-200">
-                  Triggers
+                <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-neutral-100 dark:bg-zinc-800 text-neutral-900 dark:text-zinc-100 border border-neutral-300">
+                  Active Flare
                 </span>
               </div>
               <p className="text-sm text-foreground font-medium">
-                Common irritants to avoid during flares.
+                Ultra-bland, soothing foods to calm intestinal inflammation.
               </p>
               <ul className="space-y-1.5 text-xs text-foreground font-bold">
-                <li>• Carrageenan, Polysorbate 80, Maltodextrin</li>
-                <li>• Raw broccoli, whole nuts, popcorn</li>
-                <li>• Whole garlic, onion, heavy dairy, caffeine</li>
+                <li>• Plain white rice, clear broth, plain toast</li>
+                <li>• Poached chicken breast, eggs, peeled potatoes</li>
+                <li>• Plain lactose-free yogurt, avoid spices &amp; seeds</li>
               </ul>
             </div>
           </div>

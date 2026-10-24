@@ -11,9 +11,9 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { Info } from "lucide-react"
+import { Info, Sparkles } from "lucide-react"
 
-export function LabResultsForm({ userId }: { userId: string }) {
+export function LabResultsForm({ userId, onSwitchToOCR }: { userId: string; onSwitchToOCR?: () => void }) {
   const [testDate, setTestDate] = useState(new Date().toISOString().split("T")[0])
   const [crpLevel, setCrpLevel] = useState("")
   const [fecalCalprotectin, setFecalCalprotectin] = useState("")
@@ -72,6 +72,29 @@ export function LabResultsForm({ userId }: { userId: string }) {
         <CardDescription>Input your latest inflammatory markers and blood work results</CardDescription>
       </CardHeader>
       <CardContent>
+        {onSwitchToOCR && (
+          <div className="mb-6 p-4 rounded-xl border-2 border-purple-200 bg-purple-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-bold text-purple-900 flex items-center gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-purple-700" />
+                Have a paper or photo of your lab results?
+              </p>
+              <p className="text-xs text-purple-700">
+                Import CRP, Calprotectin, and blood counts instantly with private on-device scanner.
+              </p>
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={onSwitchToOCR}
+              className="bg-white hover:bg-purple-100 text-purple-900 border-purple-300 font-bold text-xs shrink-0"
+            >
+              Scan Blood Work
+            </Button>
+          </div>
+        )}
+
         <Alert className="mb-6 border-blue-300 bg-blue-50">
           <Info className="h-4 w-4 text-blue-600" />
           <AlertDescription className="text-blue-800 text-sm">

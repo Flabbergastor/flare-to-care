@@ -1,8 +1,14 @@
 const getSessionDb = () => {
   if (typeof window === "undefined") return {}
   try {
-    const data = sessionStorage.getItem("flare_to_care_db")
-    return data ? JSON.parse(data) : {}
+    const sessionData = sessionStorage.getItem("flare_to_care_db")
+    if (sessionData) return JSON.parse(sessionData)
+    const localData = localStorage.getItem("flare_to_care_db")
+    if (localData) {
+      sessionStorage.setItem("flare_to_care_db", localData)
+      return JSON.parse(localData)
+    }
+    return {}
   } catch {
     return {}
   }
@@ -11,9 +17,20 @@ const getSessionDb = () => {
 const setSessionDb = (db: any) => {
   if (typeof window === "undefined") return
   try {
-    sessionStorage.setItem("flare_to_care_db", JSON.stringify(db))
+    const serialized = JSON.stringify(db)
+    sessionStorage.setItem("flare_to_care_db", serialized)
+    localStorage.setItem("flare_to_care_db", serialized)
+
+    // Check if user has entered any records and mark flag
+    const hasRecords = Object.keys(db).some((key) => {
+      if (key === "profiles") return false
+      return Array.isArray(db[key]) && db[key].length > 0
+    })
+    if (hasRecords) {
+      localStorage.setItem("ftc_has_user_data", "true")
+    }
   } catch (e) {
-    console.error("Failed to write to sessionStorage", e)
+    console.error("Failed to write to storage", e)
   }
 }
 

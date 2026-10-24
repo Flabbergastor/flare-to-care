@@ -39,12 +39,37 @@ export function MedicationManager({ userId }: { userId: string }) {
   const [formData, setFormData] = useState({
     medication_name: "",
     dosage: "",
-    frequency: "",
-    infusion_schedule_days: "",
+    frequency: "Every 8 weeks",
+    infusion_schedule_days: "56",
     last_infusion_date: "",
     notes: "",
   })
+  const [intervalCount, setIntervalCount] = useState("8")
+  const [intervalUnit, setIntervalUnit] = useState<"weeks" | "days">("weeks")
   const router = useRouter()
+
+  const handleIntervalChange = (count: string, unit: "weeks" | "days") => {
+    setIntervalCount(count)
+    setIntervalUnit(unit)
+    if (!count) {
+      setFormData((prev) => ({
+        ...prev,
+        frequency: "",
+        infusion_schedule_days: "",
+      }))
+      return
+    }
+    const num = Number.parseInt(count, 10)
+    if (isNaN(num) || num <= 0) return
+
+    const days = unit === "weeks" ? num * 7 : num
+    const freqLabel = `Every ${num} ${unit === "weeks" ? (num === 1 ? "week" : "weeks") : (num === 1 ? "day" : "days")}`
+    setFormData((prev) => ({
+      ...prev,
+      frequency: freqLabel,
+      infusion_schedule_days: days.toString(),
+    }))
+  }
 
   const loadMedications = useCallback(async () => {
     setIsLoading(true)
@@ -78,11 +103,13 @@ export function MedicationManager({ userId }: { userId: string }) {
       setFormData({
         medication_name: "",
         dosage: "",
-        frequency: "",
-        infusion_schedule_days: "",
+        frequency: "Every 8 weeks",
+        infusion_schedule_days: "56",
         last_infusion_date: "",
         notes: "",
       })
+      setIntervalCount("8")
+      setIntervalUnit("weeks")
       loadMedications()
       router.refresh()
     }
@@ -138,24 +165,67 @@ export function MedicationManager({ userId }: { userId: string }) {
                     placeholder="e.g., 5mg/kg"
                   />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="frequency">Frequency</Label>
-                  <Input
-                    id="frequency"
-                    value={formData.frequency}
-                    onChange={(e) => setFormData({ ...formData, frequency: e.target.value })}
-                    placeholder="e.g., Every 8 weeks"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="infusion_schedule_days">Schedule (days between infusions)</Label>
-                  <Input
-                    id="infusion_schedule_days"
-                    type="number"
-                    value={formData.infusion_schedule_days}
-                    onChange={(e) => setFormData({ ...formData, infusion_schedule_days: e.target.value })}
-                    placeholder="e.g., 56 for 8 weeks"
-                  />
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="frequency_interval">Infusion Schedule &amp; Frequency</Label>
+                    {intervalCount && (
+                      <span className="text-xs font-bold text-purple-800 dark:text-purple-300">
+                        {intervalUnit === "weeks"
+                          ? `${Number(intervalCount) * 7} days between doses`
+                          : `${intervalCount} days`}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Preset quick buttons */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      { label: "Every 8 weeks", count: "8", unit: "weeks" as const },
+                      { label: "Every 6 weeks", count: "6", unit: "weeks" as const },
+                      { label: "Every 4 weeks", count: "4", unit: "weeks" as const },
+                      { label: "Every 2 weeks", count: "2", unit: "weeks" as const },
+                    ].map((preset) => {
+                      const isActive = intervalCount === preset.count && intervalUnit === preset.unit
+                      return (
+                        <button
+                          key={preset.label}
+                          type="button"
+                          onClick={() => handleIntervalChange(preset.count, preset.unit)}
+                          className={`text-xs px-2.5 py-1 rounded-full border transition-all font-semibold ${
+                            isActive
+                              ? "bg-purple-700 text-white border-purple-700 shadow-xs"
+                              : "bg-background text-foreground border-border hover:bg-secondary"
+                          }`}
+                        >
+                          {preset.label}
+                        </button>
+                      )
+                    })}
+                  </div>
+
+                  {/* Single Unified Interval Input */}
+                  <div className="flex items-center gap-2 pt-1">
+                    <span className="text-sm font-medium text-foreground shrink-0">Every</span>
+                    <Input
+                      id="frequency_interval"
+                      type="number"
+                      min="1"
+                      max="365"
+                      value={intervalCount}
+                      onChange={(e) => handleIntervalChange(e.target.value, intervalUnit)}
+                      placeholder="8"
+                      className="w-20 text-center font-bold"
+                    />
+                    <select
+                      value={intervalUnit}
+                      onChange={(e) => handleIntervalChange(intervalCount, e.target.value as "weeks" | "days")}
+                      className="h-9 px-3 rounded-md border border-input bg-background text-sm font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                      aria-label="Schedule interval unit"
+                    >
+                      <option value="weeks">Weeks</option>
+                      <option value="days">Days</option>
+                    </select>
+                  </div>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="last_infusion_date">Last Infusion Date</Label>

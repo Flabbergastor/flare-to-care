@@ -85,7 +85,7 @@ const SITE_PAGES: SearchItem[] = [
   {
     id: "page-diet",
     title: "Color Diet Tracker",
-    subtitle: "Log Green, Yellow, and Red phase meals",
+    subtitle: "Log Green, Yellow, and White phase meals",
     category: "Page",
     href: "/diet",
   },

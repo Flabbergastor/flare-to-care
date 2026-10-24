@@ -121,11 +121,12 @@ export function DietLogForm({ userId }: { userId: string }) {
                   <p className="text-xs text-yellow-700">Recovery phase - rice, grains, gentle foods</p>
                 </Label>
               </div>
-              <div className="flex items-center space-x-2 p-3 border-2 border-gray-300 bg-gray-50 rounded-lg">
-                <RadioGroupItem value="white" id="white" />
+              <div className="flex items-center space-x-2.5 p-3 border-2 border-neutral-300 bg-white rounded-lg shadow-xs dark:bg-zinc-900 dark:border-zinc-700">
+                <RadioGroupItem value="white" id="white" className="border-neutral-400 text-neutral-900 dark:text-zinc-100 focus-visible:ring-neutral-400" />
+                <div className="h-4 w-4 rounded-full bg-white border-2 border-neutral-400 shrink-0 shadow-2xs" />
                 <Label htmlFor="white" className="cursor-pointer flex-1">
-                  <span className="font-semibold text-gray-900">White Diet</span>
-                  <p className="text-xs text-gray-700">Active flare - bland, non-spiced foods</p>
+                  <span className="font-semibold text-neutral-900 dark:text-zinc-100">White Diet</span>
+                  <p className="text-xs text-neutral-600 dark:text-zinc-400">Active flare - bland, non-spiced foods</p>
                 </Label>
               </div>
             </RadioGroup>

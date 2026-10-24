@@ -102,9 +102,9 @@ export default function PrivacyPage() {
               </p>
               <ul className="list-disc pl-5 space-y-1.5 pt-1">
                 <li>
-                  <strong className="text-foreground">On-Device OCR (Tesseract.js):</strong> Runs via local WebAssembly
-                  inside your browser. Photos of food labels or menus are never uploaded to Google Cloud Vision, OpenAI,
-                  or any external server.
+                  <strong className="text-foreground">On-Device OCR &amp; Document Scanning (Tesseract.js):</strong> Runs via local WebAssembly
+                  inside your browser. Photos of food labels, restaurant menus, and blood work / clinical laboratory reports are processed
+                  strictly on your device and are never uploaded to Google Cloud Vision, OpenAI, or any external server.
                 </li>
                 <li>
                   <strong className="text-foreground">Recipe URL Proxy (<code className="text-xs">/api/parse-recipe</code>):</strong>{" "}

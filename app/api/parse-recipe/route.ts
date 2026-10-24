@@ -99,6 +99,30 @@ export async function POST(req: NextRequest) {
       )
     }
 
+    // SSRF Prevention: Block loopback, link-local, private networks, and cloud metadata endpoints
+    const hostname = parsedUrl.hostname.toLowerCase()
+    const isPrivateOrInternal =
+      hostname === "localhost" ||
+      hostname === "127.0.0.1" ||
+      hostname === "::1" ||
+      hostname === "0.0.0.0" ||
+      hostname === "169.254.169.254" ||
+      hostname === "metadata.google.internal" ||
+      hostname.endsWith(".internal") ||
+      hostname.endsWith(".local") ||
+      /^10\./.test(hostname) ||
+      /^192\.168\./.test(hostname) ||
+      /^172\.(1[6-9]|2[0-9]|3[0-1])\./.test(hostname) ||
+      /^127\./.test(hostname) ||
+      /^169\.254\./.test(hostname)
+
+    if (isPrivateOrInternal) {
+      return NextResponse.json(
+        { fallbackRequired: true, error: "Access to private or local network addresses is restricted." },
+        { status: 400 }
+      )
+    }
+
     // Fetch HTML with standard browser headers and timeout
     const controller = new AbortController()
     const timeoutId = setTimeout(() => controller.abort(), 8000)

@@ -263,29 +263,34 @@ export function RecipeCulinaryCompiler() {
 
       {/* COMPILER OUTPUT SECTION (Single Unified Recipe Card) */}
       {result && (
-        <div className="editorial-card overflow-hidden">
-          <div className="bg-secondary/60 border-b border-border p-5 sm:p-6">
+        <div className="editorial-card recipe-card-wrapper overflow-hidden print:overflow-visible print:border-none print:shadow-none print:bg-transparent print:m-0 print:p-0">
+          <div className="bg-secondary/60 border-b border-border p-5 sm:p-6 print:bg-transparent print:border-b-2 print:border-gray-800 print:p-0 print:pb-4 print:mb-5">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="space-y-1.5">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-primary">
-                  Compiled Recipe Output
-                </p>
-                <h2 className="font-editorial text-2xl sm:text-3xl text-foreground">{result.recipeName}</h2>
-                <div className="flex flex-wrap items-center gap-2.5 pt-1 text-xs text-muted-foreground">
-                  <span className="inline-flex items-center gap-1 font-semibold text-foreground bg-card px-2.5 py-0.5 rounded border border-border">
-                    <Flame className="h-3.5 w-3.5 text-primary" />
+              <div className="space-y-1.5 print:space-y-1">
+                <div className="flex items-center justify-between">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-primary print:text-black">
+                    Flare to Care • Low-FODMAP Recipe
+                  </p>
+                  <span className="hidden print:inline-block text-[11px] text-gray-600 font-medium">
+                    flaretocare.com
+                  </span>
+                </div>
+                <h2 className="font-editorial text-2xl sm:text-3xl text-foreground print:text-2xl print:text-black print:font-bold">{result.recipeName}</h2>
+                <div className="flex flex-wrap items-center gap-2.5 pt-1 text-xs text-muted-foreground print:text-black">
+                  <span className="inline-flex items-center gap-1 font-semibold text-foreground print:text-black bg-card print:bg-transparent px-2.5 py-0.5 rounded border border-border print:border-gray-400">
+                    <Flame className="h-3.5 w-3.5 text-primary print:text-black" />
                     {result.swapsCount} Trigger{result.swapsCount === 1 ? "" : "s"} Swapped
                   </span>
                   <span>•</span>
                   <span className="inline-flex items-center gap-1">
-                    <Clock className="h-3.5 w-3.5" />
+                    <Clock className="h-3.5 w-3.5 print:hidden" />
                     Compiled in {result.compileTimeMs}ms
                   </span>
                   {result.categoriesInvolved.length > 0 && (
                     <>
                       <span>•</span>
                       <span className="inline-flex items-center gap-1">
-                        <Layers className="h-3.5 w-3.5" />
+                        <Layers className="h-3.5 w-3.5 print:hidden" />
                         Categories: {result.categoriesInvolved.join(", ")}
                       </span>
                     </>
@@ -364,30 +369,30 @@ export function RecipeCulinaryCompiler() {
             </div>
           </div>
 
-          <div className="p-5 sm:p-6 space-y-8">
+          <div className="p-5 sm:p-6 space-y-8 print:p-0 print:space-y-6">
             {/* SECTION 1: INGREDIENTS */}
-            <div className="space-y-4">
-              <div className="flex items-center justify-between pb-2.5 border-b border-border">
-                <h3 className="font-editorial text-xl text-foreground">
+            <div className="space-y-4 recipe-section">
+              <div className="flex items-center justify-between pb-2.5 border-b border-border recipe-section-header print:border-gray-400">
+                <h3 className="font-editorial text-xl text-foreground print:text-lg print:font-bold print:text-black">
                   {viewMode === "original"
                     ? "Original Unmodified Ingredients"
                     : viewMode === "compiled"
                     ? "IBD-Safe Low-FODMAP Ingredients"
                     : "Deconstructed Ingredients (Diff View)"}
                 </h3>
-                <Badge variant="outline" className="text-xs">
+                <Badge variant="outline" className="text-xs print:border-gray-400">
                   {result.ingredients.length} items
                 </Badge>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-3">
+              <div className="grid sm:grid-cols-2 gap-3 recipe-ingredients-grid">
                 {result.ingredients.map((item) => {
                   // MODE 1: ORIGINAL MODE
                   if (viewMode === "original") {
                     return (
                       <div
                         key={item.id}
-                        className="flex items-start gap-2.5 p-3 rounded-lg text-sm text-foreground bg-secondary/40 border border-border"
+                        className="recipe-ingredient-item print-avoid-break flex items-start gap-2.5 p-3 rounded-lg text-sm text-foreground bg-secondary/40 border border-border print:bg-white print:border-gray-300 print:p-2.5"
                       >
                         <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground mt-2 shrink-0" />
                         <span>{item.original}</span>
@@ -400,13 +405,13 @@ export function RecipeCulinaryCompiler() {
                     return (
                       <div
                         key={item.id}
-                        className={`flex items-start gap-2.5 p-3 rounded-lg text-sm border ${
+                        className={`recipe-ingredient-item print-avoid-break flex items-start gap-2.5 p-3 rounded-lg text-sm border print:bg-white print:border-gray-300 print:p-2.5 ${
                           item.isSwapped
-                            ? "bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 text-foreground font-medium"
+                            ? "bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 text-foreground font-medium print:border-emerald-700"
                             : "bg-secondary/40 border-border text-foreground"
                         }`}
                       >
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5 print:text-black" />
                         <span>{item.compiled}</span>
                       </div>
                     )
@@ -417,9 +422,9 @@ export function RecipeCulinaryCompiler() {
                     return (
                       <div
                         key={item.id}
-                        className="flex items-start gap-2.5 p-3 rounded-lg text-sm text-foreground bg-secondary/40 border border-border"
+                        className="recipe-ingredient-item print-avoid-break flex items-start gap-2.5 p-3 rounded-lg text-sm text-foreground bg-secondary/40 border border-border print:bg-white print:border-gray-300 print:p-2.5"
                       >
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5 print:text-black" />
                         <span>{item.compiled}</span>
                       </div>
                     )
@@ -428,27 +433,27 @@ export function RecipeCulinaryCompiler() {
                   return (
                     <div
                       key={item.id}
-                      className="p-4 rounded-xl border border-border bg-secondary/50 space-y-2.5 text-sm sm:col-span-2"
+                      className="recipe-ingredient-item print-avoid-break p-4 rounded-xl border border-border bg-secondary/50 space-y-2.5 text-sm sm:col-span-2 print:col-span-2 print:bg-white print:border-gray-400 print:p-3"
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-xs text-red-700 dark:text-red-300 line-through font-medium bg-red-50 dark:bg-red-950/50 px-2.5 py-0.5 rounded border border-red-200 dark:border-red-900">
+                          <span className="text-xs text-red-700 dark:text-red-300 line-through font-medium bg-red-50 dark:bg-red-950/50 px-2.5 py-0.5 rounded border border-red-200 dark:border-red-900 print:border-red-400 print:bg-gray-100 print:text-red-800">
                             {item.original}
                           </span>
-                          <ArrowRightLeft className="h-3.5 w-3.5 text-muted-foreground" />
-                          <span className="font-semibold text-emerald-900 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-0.5 rounded border border-emerald-300 dark:border-emerald-800">
+                          <ArrowRightLeft className="h-3.5 w-3.5 text-muted-foreground print:text-black" />
+                          <span className="font-semibold text-emerald-900 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-0.5 rounded border border-emerald-300 dark:border-emerald-800 print:border-emerald-700 print:bg-emerald-50/50 print:text-emerald-900">
                             {item.compiled}
                           </span>
                         </div>
-                        <Badge variant="outline" className="text-[10px] bg-card w-fit">
+                        <Badge variant="outline" className="text-[10px] bg-card w-fit print:border-gray-400">
                           {item.category} Swap
                         </Badge>
                       </div>
 
                       {item.culinaryNote && (
-                        <div className="text-xs text-muted-foreground bg-card p-3 rounded-lg border border-border leading-relaxed">
-                          <span className="font-semibold text-foreground inline-flex items-center gap-1 mr-1.5">
-                            <Info className="h-3.5 w-3.5 text-primary inline" />
+                        <div className="text-xs text-muted-foreground bg-card p-3 rounded-lg border border-border leading-relaxed print:bg-gray-50 print:text-gray-800 print:border-gray-300 print:p-2">
+                          <span className="font-semibold text-foreground inline-flex items-center gap-1 mr-1.5 print:text-black">
+                            <Info className="h-3.5 w-3.5 text-primary inline print:text-black" />
                             Culinary Science:
                           </span>
                           {item.culinaryNote}
@@ -461,12 +466,12 @@ export function RecipeCulinaryCompiler() {
             </div>
 
             {/* SECTION 2: INSTRUCTIONS */}
-            <div className="space-y-4 pt-2 border-t border-border">
-              <div className="flex items-center justify-between pb-2.5 border-b border-border">
-                <h3 className="font-editorial text-xl text-foreground">
+            <div className="space-y-4 pt-2 border-t border-border recipe-section print:border-t-2 print:border-gray-300 print:pt-4">
+              <div className="flex items-center justify-between pb-2.5 border-b border-border recipe-section-header print:border-gray-400">
+                <h3 className="font-editorial text-xl text-foreground print:text-lg print:font-bold print:text-black">
                   {viewMode === "original" ? "Original Preparation Steps" : "Compiled Preparation Steps"}
                 </h3>
-                <Badge variant="outline" className="text-xs">
+                <Badge variant="outline" className="text-xs print:border-gray-400">
                   {result.instructions.length} steps
                 </Badge>
               </div>
@@ -475,12 +480,12 @@ export function RecipeCulinaryCompiler() {
                 {result.instructions.map((step) => (
                   <div
                     key={step.stepNumber}
-                    className="flex items-start gap-3.5 text-sm leading-relaxed p-3 rounded-lg bg-secondary/30 border border-border/60"
+                    className="recipe-step-item print-avoid-break flex items-start gap-3.5 text-sm leading-relaxed p-3 rounded-lg bg-secondary/30 border border-border/60 print:bg-white print:border-gray-300 print:p-3"
                   >
-                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-primary-foreground font-bold text-xs shrink-0 mt-0.5">
+                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-primary-foreground font-bold text-xs shrink-0 mt-0.5 print:bg-black print:text-white">
                       {step.stepNumber}
                     </span>
-                    <div className="text-foreground flex-1">
+                    <div className="text-foreground flex-1 print:text-black">
                       {viewMode === "original" ? (
                         <span>{step.original}</span>
                       ) : (
@@ -493,7 +498,7 @@ export function RecipeCulinaryCompiler() {
                             return (
                               <strong
                                 key={sIdx}
-                                className="text-emerald-800 dark:text-emerald-300 font-semibold underline decoration-emerald-500/60 underline-offset-2"
+                                className="text-emerald-800 dark:text-emerald-300 font-semibold underline decoration-emerald-500/60 underline-offset-2 print:text-black print:font-bold"
                               >
                                 {seg.substitute}
                               </strong>
@@ -503,13 +508,13 @@ export function RecipeCulinaryCompiler() {
                           return (
                             <span
                               key={sIdx}
-                              className="inline-flex items-center gap-1 mx-1 px-2 py-0.5 rounded bg-card border border-border text-xs align-middle"
+                              className="inline-flex items-center gap-1 mx-1 px-2 py-0.5 rounded bg-card border border-border text-xs align-middle print:bg-gray-100 print:border-gray-400"
                             >
-                              <span className="line-through text-red-600 dark:text-red-400 font-normal">
+                              <span className="line-through text-red-600 dark:text-red-400 font-normal print:text-red-800">
                                 {seg.original}
                               </span>
-                              <ArrowRightLeft className="h-2.5 w-2.5 text-muted-foreground mx-0.5" />
-                              <strong className="text-emerald-800 dark:text-emerald-300 font-semibold">
+                              <ArrowRightLeft className="h-2.5 w-2.5 text-muted-foreground mx-0.5 print:text-black" />
+                              <strong className="text-emerald-800 dark:text-emerald-300 font-semibold print:text-emerald-950">
                                 {seg.substitute}
                               </strong>
                             </span>
@@ -523,11 +528,11 @@ export function RecipeCulinaryCompiler() {
             </div>
 
             {/* MANDATORY CLINICAL / DIETARY PATTERN DISCLAIMER AT THE BOTTOM */}
-            <div className="pt-2">
-              <div className="p-4 rounded-xl bg-secondary/70 border border-border text-xs leading-relaxed flex items-start gap-3">
-                <AlertCircle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
-                <div className="space-y-1 text-muted-foreground">
-                  <p className="font-semibold text-foreground">Dietary &amp; Tolerance Disclaimer</p>
+            <div className="pt-2 recipe-disclaimer print-avoid-break">
+              <div className="p-4 rounded-xl bg-secondary/70 border border-border text-xs leading-relaxed flex items-start gap-3 print:bg-gray-50 print:border-gray-300 print:text-gray-800">
+                <AlertCircle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5 print:text-black" />
+                <div className="space-y-1 text-muted-foreground print:text-gray-700">
+                  <p className="font-semibold text-foreground print:text-black">Dietary &amp; Tolerance Disclaimer</p>
                   <p>
                     These substitutions are not guaranteed to work for every individual. This is just the general
                     pattern that some patients and clinicians have seen, and they might be good alternatives to
@@ -536,6 +541,9 @@ export function RecipeCulinaryCompiler() {
                   </p>
                 </div>
               </div>
+              <p className="hidden print:block text-center text-[10px] text-gray-500 pt-3">
+                Flare to Care • Private local swap compiler • flaretocare.com
+              </p>
             </div>
           </div>
         </div>

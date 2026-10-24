@@ -227,7 +227,7 @@ export default function DashboardPage() {
                 {
                   icon: Utensils,
                   title: "Color Diet Meal Log",
-                  desc: "Plan and log meals using Green (Safe), Yellow (Recovery), and Red (Trigger) lists.",
+                  desc: "Plan and log meals using Green (Remission), Yellow (Recovery), and White (Active Flare) lists.",
                   href: "/diet",
                   cta: "Open Color Diet",
                 },

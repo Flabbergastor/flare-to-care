@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { createClient } from "@/lib/supabase/client"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -14,6 +14,10 @@ export function MedicalReportGenerator({ userId }: { userId: string }) {
   const [isLoading, setIsLoading] = useState(false)
   const [copiedReport, setCopiedReport] = useState(false)
   const supabase = createClient()
+
+  useEffect(() => {
+    generateReport()
+  }, [dateRange, userId])
 
   const generateReport = async () => {
     setIsLoading(true)

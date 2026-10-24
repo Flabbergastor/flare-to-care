@@ -72,17 +72,19 @@ export function ColorDietGuide() {
           </Card>
 
           {/* White Diet */}
-          <Card className="border-gray-300 bg-gray-50">
+          <Card className="border-2 border-neutral-300 bg-white shadow-xs dark:bg-zinc-900 dark:border-zinc-700">
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
-                <div className="h-12 w-12 rounded-full bg-gray-300" />
+                <div className="h-12 w-12 rounded-full bg-white border-2 border-neutral-400 shadow-xs flex items-center justify-center font-bold text-neutral-600 dark:text-zinc-300 text-xs tracking-wider">
+                  WHITE
+                </div>
                 <div>
-                  <CardTitle className="text-gray-900">White Diet</CardTitle>
-                  <CardDescription className="text-gray-700">Active Flare</CardDescription>
+                  <CardTitle className="text-neutral-900 dark:text-zinc-100">White Diet</CardTitle>
+                  <CardDescription className="text-neutral-600 dark:text-zinc-400">Active Flare</CardDescription>
                 </div>
               </div>
             </CardHeader>
-            <CardContent className="space-y-3 text-gray-900">
+            <CardContent className="space-y-3 text-neutral-900 dark:text-zinc-100">
               <Alert className="border-red-300 bg-red-50 mb-3">
                 <AlertCircle className="h-4 w-4 text-red-600" />
                 <AlertTitle className="text-red-900">Important</AlertTitle>
