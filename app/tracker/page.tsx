@@ -29,26 +29,28 @@ export default function TrackerPage() {
           </div>
 
           <Tabs defaultValue="symptoms" className="space-y-6 w-full">
-            <TabsList className="grid w-full max-w-xl grid-cols-3 bg-secondary p-1 rounded-xl border border-border">
-              <TabsTrigger
-                value="symptoms"
-                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold rounded-lg"
-              >
-                Log Symptoms
-              </TabsTrigger>
-              <TabsTrigger
-                value="history"
-                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold rounded-lg"
-              >
-                History
-              </TabsTrigger>
-              <TabsTrigger
-                value="medications"
-                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold rounded-lg"
-              >
-                Infusions &amp; Meds
-              </TabsTrigger>
-            </TabsList>
+            <div className="flex justify-center w-full">
+              <TabsList className="grid w-full max-w-xl mx-auto grid-cols-3 bg-secondary p-1 rounded-xl border border-border">
+                <TabsTrigger
+                  value="symptoms"
+                  className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold rounded-lg"
+                >
+                  Log Symptoms
+                </TabsTrigger>
+                <TabsTrigger
+                  value="history"
+                  className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold rounded-lg"
+                >
+                  History
+                </TabsTrigger>
+                <TabsTrigger
+                  value="medications"
+                  className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold rounded-lg"
+                >
+                  Infusions &amp; Meds
+                </TabsTrigger>
+              </TabsList>
+            </div>
 
             <TabsContent value="symptoms" className="w-full">
               <SymptomLogForm userId={DEMO_USER_ID} />

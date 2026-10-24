@@ -28,32 +28,34 @@ export default function DietPage() {
           </div>
 
           <Tabs defaultValue="log" className="space-y-6 w-full">
-            <TabsList className="grid w-full max-w-2xl grid-cols-2 sm:grid-cols-4 h-auto gap-1 bg-secondary p-1 rounded-xl border border-border">
-              <TabsTrigger
-                value="log"
-                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg"
-              >
-                Log Meal
-              </TabsTrigger>
-              <TabsTrigger
-                value="history"
-                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg"
-              >
-                Meal History
-              </TabsTrigger>
-              <TabsTrigger
-                value="tolerance"
-                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg"
-              >
-                Food Tolerance
-              </TabsTrigger>
-              <TabsTrigger
-                value="guide"
-                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg"
-              >
-                Phase Guide
-              </TabsTrigger>
-            </TabsList>
+            <div className="flex justify-center w-full">
+              <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-2 sm:grid-cols-4 h-auto gap-1 bg-secondary p-1 rounded-xl border border-border">
+                <TabsTrigger
+                  value="log"
+                  className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg"
+                >
+                  Log Meal
+                </TabsTrigger>
+                <TabsTrigger
+                  value="history"
+                  className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg"
+                >
+                  Meal History
+                </TabsTrigger>
+                <TabsTrigger
+                  value="tolerance"
+                  className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg"
+                >
+                  Food Tolerance
+                </TabsTrigger>
+                <TabsTrigger
+                  value="guide"
+                  className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg"
+                >
+                  Phase Guide
+                </TabsTrigger>
+              </TabsList>
+            </div>
 
             <TabsContent value="log" className="w-full">
               <DietLogForm userId={DEMO_USER_ID} />

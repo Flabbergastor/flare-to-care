@@ -36,43 +36,45 @@ export default function ReportsPage() {
           </div>
 
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6 w-full">
-            <TabsList className="grid w-full max-w-3xl grid-cols-2 sm:grid-cols-5 h-auto gap-1 bg-secondary p-1 rounded-xl border border-border no-print">
-              <TabsTrigger
-                value="ocr"
-                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg gap-1.5"
-              >
-                <Sparkles className="h-3.5 w-3.5 text-purple-700 shrink-0" />
-                <span>Scan Blood Work</span>
-              </TabsTrigger>
-              <TabsTrigger
-                value="add"
-                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg gap-1.5"
-              >
-                <PlusCircle className="h-3.5 w-3.5 shrink-0" />
-                <span>Manual Entry</span>
-              </TabsTrigger>
-              <TabsTrigger
-                value="history"
-                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg gap-1.5"
-              >
-                <History className="h-3.5 w-3.5 shrink-0" />
-                <span>History</span>
-              </TabsTrigger>
-              <TabsTrigger
-                value="charts"
-                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg gap-1.5"
-              >
-                <LineChart className="h-3.5 w-3.5 shrink-0" />
-                <span>Charts</span>
-              </TabsTrigger>
-              <TabsTrigger
-                value="generate"
-                className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg gap-1.5"
-              >
-                <FileText className="h-3.5 w-3.5 shrink-0" />
-                <span>Doctor Report</span>
-              </TabsTrigger>
-            </TabsList>
+            <div className="flex justify-center w-full">
+              <TabsList className="grid w-full max-w-3xl mx-auto grid-cols-2 sm:grid-cols-5 h-auto gap-1 bg-secondary p-1 rounded-xl border border-border no-print">
+                <TabsTrigger
+                  value="ocr"
+                  className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg gap-1.5"
+                >
+                  <Sparkles className="h-3.5 w-3.5 text-purple-700 shrink-0" />
+                  <span>Scan Blood Work</span>
+                </TabsTrigger>
+                <TabsTrigger
+                  value="add"
+                  className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg gap-1.5"
+                >
+                  <PlusCircle className="h-3.5 w-3.5 shrink-0" />
+                  <span>Manual Entry</span>
+                </TabsTrigger>
+                <TabsTrigger
+                  value="history"
+                  className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg gap-1.5"
+                >
+                  <History className="h-3.5 w-3.5 shrink-0" />
+                  <span>History</span>
+                </TabsTrigger>
+                <TabsTrigger
+                  value="charts"
+                  className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg gap-1.5"
+                >
+                  <LineChart className="h-3.5 w-3.5 shrink-0" />
+                  <span>Charts</span>
+                </TabsTrigger>
+                <TabsTrigger
+                  value="generate"
+                  className="data-[state=active]:bg-[#d9c8fa] data-[state=active]:text-[#120d1d] text-xs sm:text-sm font-extrabold py-2 rounded-lg gap-1.5"
+                >
+                  <FileText className="h-3.5 w-3.5 shrink-0" />
+                  <span>Doctor Report</span>
+                </TabsTrigger>
+              </TabsList>
+            </div>
 
             <TabsContent value="ocr" className="w-full">
               <BloodWorkOCRImporter
