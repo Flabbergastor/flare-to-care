@@ -66,7 +66,7 @@ export function LabResultsForm({ userId, onSwitchToOCR }: { userId: string; onSw
   }
 
   return (
-    <Card className="border-purple-200 w-full max-w-2xl mx-auto">
+    <Card className="border-purple-200 w-full">
       <CardHeader>
         <CardTitle className="text-purple-900">Enter Lab Results</CardTitle>
         <CardDescription>Input your latest inflammatory markers and blood work results</CardDescription>

@@ -91,7 +91,7 @@ export function FoodToleranceManager({ userId }: { userId: string }) {
   }
 
   return (
-    <div className="space-y-6 w-full max-w-2xl mx-auto">
+    <div className="space-y-6 w-full">
       <Card className="border-purple-200 w-full">
         <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>

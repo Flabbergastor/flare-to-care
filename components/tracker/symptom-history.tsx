@@ -47,7 +47,7 @@ export function SymptomHistory({ userId }: { userId: string }) {
 
   if (isLoading) {
     return (
-      <Card className="border-purple-200 w-full max-w-2xl mx-auto">
+      <Card className="border-purple-200 w-full">
         <CardContent className="py-8">
           <p className="text-center text-gray-500">Loading symptom history...</p>
         </CardContent>
@@ -57,7 +57,7 @@ export function SymptomHistory({ userId }: { userId: string }) {
 
   if (logs.length === 0) {
     return (
-      <Card className="border-purple-200 w-full max-w-2xl mx-auto">
+      <Card className="border-purple-200 w-full">
         <CardHeader>
           <CardTitle className="text-purple-900">Symptom History</CardTitle>
           <CardDescription>Your past symptom logs will appear here</CardDescription>
@@ -73,7 +73,7 @@ export function SymptomHistory({ userId }: { userId: string }) {
   }
 
   return (
-    <Card className="border-purple-200 w-full max-w-2xl mx-auto">
+    <Card className="border-purple-200 w-full">
       <CardHeader>
         <CardTitle className="text-purple-900">Symptom History</CardTitle>
         <CardDescription>Your last 30 symptom entries</CardDescription>

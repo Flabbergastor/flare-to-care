@@ -8,7 +8,7 @@ export default function ScannerPage() {
       <Header />
 
       <main className="flex-1 py-8 md:py-12">
-        <div className="container max-w-5xl mx-auto px-4 md:px-8">
+        <div className="container max-w-4xl mx-auto px-4 md:px-8">
           <OCRTriggerScanner />
         </div>
       </main>

@@ -74,7 +74,7 @@ export default function ReportsPage() {
               </TabsTrigger>
             </TabsList>
 
-            <TabsContent value="ocr" className="w-full flex justify-center">
+            <TabsContent value="ocr" className="w-full">
               <BloodWorkOCRImporter
                 userId={DEMO_USER_ID}
                 onImportSuccess={(targetTab) => {
@@ -83,22 +83,22 @@ export default function ReportsPage() {
               />
             </TabsContent>
 
-            <TabsContent value="add" className="w-full flex justify-center">
+            <TabsContent value="add" className="w-full">
               <LabResultsForm
                 userId={DEMO_USER_ID}
                 onSwitchToOCR={() => setActiveTab("ocr")}
               />
             </TabsContent>
 
-            <TabsContent value="history" className="w-full flex justify-center">
+            <TabsContent value="history" className="w-full">
               <LabResultsHistory userId={DEMO_USER_ID} />
             </TabsContent>
 
-            <TabsContent value="charts" className="w-full flex justify-center">
+            <TabsContent value="charts" className="w-full">
               <LabResultsChart userId={DEMO_USER_ID} />
             </TabsContent>
 
-            <TabsContent value="generate" className="w-full flex justify-center">
+            <TabsContent value="generate" className="w-full">
               <MedicalReportGenerator userId={DEMO_USER_ID} />
             </TabsContent>
           </Tabs>

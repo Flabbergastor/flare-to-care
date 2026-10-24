@@ -82,7 +82,7 @@ export function MedicalReportGenerator({ userId }: { userId: string }) {
   }
 
   return (
-    <div className="space-y-6 w-full max-w-2xl mx-auto">
+    <div className="space-y-6 w-full">
       <Card className="border-border">
         <CardHeader>
           <CardTitle className="font-editorial text-2xl text-foreground">Generate Clinical Summary Report</CardTitle>

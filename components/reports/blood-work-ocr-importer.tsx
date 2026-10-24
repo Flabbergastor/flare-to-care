@@ -458,7 +458,7 @@ export function BloodWorkOCRImporter({ userId, onImportSuccess }: BloodWorkOCRIm
   ]
 
   return (
-    <div className="w-full max-w-4xl mx-auto space-y-6">
+    <div className="w-full space-y-6">
       {/* HIPAA / Local Privacy Callout */}
       <Alert className="border-emerald-300 bg-emerald-50/80 dark:bg-emerald-950/20 dark:border-emerald-800">
         <Lock className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />

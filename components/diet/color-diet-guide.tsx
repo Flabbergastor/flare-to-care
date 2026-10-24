@@ -4,7 +4,7 @@ import { AlertCircle, CheckCircle, Info } from "lucide-react"
 
 export function ColorDietGuide() {
   return (
-    <div className="space-y-6 w-full max-w-2xl mx-auto">
+    <div className="space-y-6 w-full">
       <Card className="border-purple-200">
         <CardHeader>
           <CardTitle className="text-purple-900">Understanding the Color Diet System</CardTitle>

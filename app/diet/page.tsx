@@ -55,19 +55,19 @@ export default function DietPage() {
               </TabsTrigger>
             </TabsList>
 
-            <TabsContent value="log" className="w-full flex justify-center">
+            <TabsContent value="log" className="w-full">
               <DietLogForm userId={DEMO_USER_ID} />
             </TabsContent>
 
-            <TabsContent value="history" className="w-full flex justify-center">
+            <TabsContent value="history" className="w-full">
               <DietHistory userId={DEMO_USER_ID} />
             </TabsContent>
 
-            <TabsContent value="tolerance" className="w-full flex justify-center">
+            <TabsContent value="tolerance" className="w-full">
               <FoodToleranceManager userId={DEMO_USER_ID} />
             </TabsContent>
 
-            <TabsContent value="guide" className="w-full flex justify-center">
+            <TabsContent value="guide" className="w-full">
               <ColorDietGuide />
             </TabsContent>
           </Tabs>

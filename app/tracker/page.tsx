@@ -50,15 +50,15 @@ export default function TrackerPage() {
               </TabsTrigger>
             </TabsList>
 
-            <TabsContent value="symptoms" className="w-full flex justify-center">
+            <TabsContent value="symptoms" className="w-full">
               <SymptomLogForm userId={DEMO_USER_ID} />
             </TabsContent>
 
-            <TabsContent value="history" className="w-full flex justify-center">
+            <TabsContent value="history" className="w-full">
               <SymptomHistory userId={DEMO_USER_ID} />
             </TabsContent>
 
-            <TabsContent value="medications" className="w-full flex justify-center">
+            <TabsContent value="medications" className="w-full">
               <MedicationManager userId={DEMO_USER_ID} />
             </TabsContent>
           </Tabs>
