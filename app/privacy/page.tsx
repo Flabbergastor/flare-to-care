@@ -93,24 +93,37 @@ export default function PrivacyPage() {
               </ul>
             </section>
 
-            <section className="space-y-2">
+            <section className="space-y-3">
               <h2 className="font-editorial text-2xl text-foreground">
-                3. Third-Party SDK &amp; API Audit Disclosure
+                3. Third-Party APIs, Location Services &amp; Dependency Audit
               </h2>
               <p>
-                We audit all dependencies to guarantee that zero patient data is leaked to external APIs:
+                We audit all external connections and dependencies to guarantee full transparency about when network requests occur and to ensure zero sensitive health data is ever transmitted:
               </p>
-              <ul className="list-disc pl-5 space-y-1.5 pt-1">
+              <ul className="list-disc pl-5 space-y-2 pt-1">
                 <li>
-                  <strong className="text-foreground">On-Device OCR &amp; Document Scanning (Tesseract.js):</strong> Runs via local WebAssembly
-                  inside your browser. Photos of food labels, restaurant menus, and blood work / clinical laboratory reports are processed
-                  strictly on your device and are never uploaded to Google Cloud Vision, OpenAI, or any external server.
+                  <strong className="text-foreground">Refuge Restrooms Public API (<code className="text-xs">refugerestrooms.org</code>):</strong>{" "}
+                  When you search for nearby restrooms using GPS or a specified address, your device queries the public Refuge Restrooms directory using geographic coordinates (latitude and longitude). No personal identifiers, medical logs, or user accounts are attached to these location queries.
+                </li>
+                <li>
+                  <strong className="text-foreground">Geocoding Providers (OpenStreetMap / Google Geocoding):</strong>{" "}
+                  When you search near an address in the Restroom Finder, our stateless geocoding routes (<code className="text-xs">/api/geocode</code> and <code className="text-xs">/api/reverse-geocode</code>) convert the street address string to geographic coordinates. These queries do not contain user health logs and are not linked to individual profiles.
+                </li>
+                <li>
+                  <strong className="text-foreground">External Directions (Google Maps):</strong>{" "}
+                  Clicking &ldquo;Directions&rdquo; or &ldquo;Google Maps&rdquo; opens an outbound link directly to Google Maps in a new browser tab under Google&apos;s respective Terms of Service and Privacy Policy.
+                </li>
+                <li>
+                  <strong className="text-foreground">Community Database &amp; Cloud Sync (Supabase):</strong>{" "}
+                  If you choose to submit a restroom or use cloud bookmarks, the restroom&apos;s location and metadata are saved to our Supabase database. Your personal symptom logs, flare entries, and food diaries are never transmitted to Supabase.
+                </li>
+                <li>
+                  <strong className="text-foreground">On-Device OCR &amp; Document Scanning (Tesseract.js):</strong>{" "}
+                  Runs strictly via local WebAssembly inside your browser. Photos of food labels, restaurant menus, and blood work / clinical laboratory reports are processed entirely on your physical device and are never uploaded to Google Cloud Vision, OpenAI, or any remote server.
                 </li>
                 <li>
                   <strong className="text-foreground">Recipe URL Proxy (<code className="text-xs">/api/parse-recipe</code>):</strong>{" "}
-                  When you paste a public food blog URL in the Culinary Compiler, our stateless serverless route fetches
-                  only the public HTML of that recipe URL to extract <code className="text-xs">application/ld+json</code>{" "}
-                  recipe schema. No user identifiers or health records are attached or logged.
+                  When you paste a public food blog URL in the Culinary Compiler, our stateless serverless route fetches only the public HTML of that recipe URL to extract <code className="text-xs">application/ld+json</code> recipe schema. No user identifiers or health records are attached or logged.
                 </li>
               </ul>
             </section>

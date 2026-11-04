@@ -318,8 +318,8 @@ export function RestroomDetailClient({
               onClick={() => void onToggleSave()}
               className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition-colors cursor-pointer ${
                 bookmarked
-                  ? "bg-[#120d1d] text-[#d9c8fa] border-[#120d1d]"
-                  : "bg-background text-foreground border-border hover:bg-secondary"
+                  ? "bg-[#120d1d] text-[#d9c8fa] border-[#120d1d] dark:bg-[#d9c8fa] dark:text-[#120d1d] dark:border-[#d9c8fa]"
+                  : "bg-background text-foreground border-border dark:border-[#3d315b] hover:bg-secondary dark:hover:bg-[#251e38]"
               }`}
             >
               <Bookmark className="h-4 w-4" />

@@ -1,29 +1,24 @@
 "use client"
 
-import { LocateFixed, MapPin, Search } from "lucide-react"
+import { Search } from "lucide-react"
 import { useState, useEffect, useCallback } from "react"
 import {
   getSessionSearch,
   setSessionSearch,
   type LocationSearchInput,
 } from "@/lib/search-session-memory"
-import { Button } from "@/components/ui/button"
 
 export type { LocationSearchInput }
 
 type LocationSearchBarProps = {
   onSearch: (input: LocationSearchInput) => void
-  onUseLocation: () => void
   loading?: boolean
-  locating?: boolean
 }
 
-export function LocationSearchBar({
-  onSearch,
-  onUseLocation,
-  loading = false,
-  locating = false,
-}: LocationSearchBarProps) {
+const fieldClass =
+  "w-full bg-transparent px-3 py-2.5 text-sm font-semibold text-foreground dark:text-white placeholder:text-muted-foreground/80 dark:placeholder:text-zinc-400 placeholder:font-medium outline-none disabled:opacity-60"
+
+export function LocationSearchBar({ onSearch, loading = false }: LocationSearchBarProps) {
   const [street, setStreet] = useState("")
   const [city, setCity] = useState("")
   const [state, setState] = useState("")
@@ -72,13 +67,10 @@ export function LocationSearchBar({
   }, [])
 
   const canSearch =
-    street.trim().length > 0 &&
-    city.trim().length > 0 &&
-    state.trim().length > 0
+    street.trim().length > 0 && city.trim().length > 0 && state.trim().length > 0
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault()
-
     if (canSearch) {
       onSearch({
         street: street.trim(),
@@ -89,96 +81,63 @@ export function LocationSearchBar({
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="editorial-card p-5 sm:p-6 space-y-4"
-    >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border">
-        <div>
-          <h2 className="font-editorial text-xl sm:text-2xl text-foreground">
-            Search by Address or GPS
-          </h2>
-          <p className="text-xs sm:text-sm text-foreground font-medium">
-            Enter a street address or use GPS to find the closest restrooms.
-          </p>
-        </div>
-        <Button
-          type="button"
-          onClick={onUseLocation}
-          disabled={loading}
-          className="font-extrabold rounded-xl shrink-0"
-        >
-          <LocateFixed className={locating ? "h-4 w-4 mr-2 animate-spin" : "h-4 w-4 mr-2"} />
-          {locating ? "Finding GPS…" : "Find Nearest (GPS)"}
-        </Button>
-      </div>
-
-      <div className="grid gap-3 sm:grid-cols-12">
-        <label className="block space-y-1 sm:col-span-6">
-          <span className="text-xs font-extrabold text-foreground">
-            Street Address *
-          </span>
-          <div className="relative">
-            <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground" />
+    <form onSubmit={handleSubmit} aria-label="Search restrooms by address">
+      <div className="flex flex-col md:flex-row md:items-stretch gap-2 md:gap-0 rounded-2xl border-2 border-border dark:border-[#3d315b] bg-background dark:bg-[#181326] p-1.5 focus-within:border-[#9366e8] dark:focus-within:border-[#d9c8fa] transition-colors">
+        <label className="flex-[1.6] min-w-0">
+          <span className="sr-only">Street address</span>
+          <input
+            id="street-address"
+            type="text"
+            value={street}
+            onChange={(event) => handleStreetChange(event.target.value)}
+            placeholder="Street address"
+            autoComplete="address-line1"
+            required
+            className={fieldClass}
+            disabled={loading}
+          />
+        </label>
+        <div className="hidden md:block w-px my-2 bg-border dark:bg-[#3d315b]" aria-hidden />
+        <div className="flex gap-2 md:gap-0 md:flex-[1.4] min-w-0">
+          <label className="flex-1 min-w-0 rounded-xl md:rounded-none bg-secondary/50 dark:bg-[#251e38] md:bg-transparent dark:md:bg-transparent">
+            <span className="sr-only">City</span>
             <input
-              id="street-address"
+              id="city"
               type="text"
-              value={street}
-              onChange={(event) => handleStreetChange(event.target.value)}
-              placeholder="e.g. 4155 Drew Rd"
-              autoComplete="address-line1"
+              value={city}
+              onChange={(event) => handleCityChange(event.target.value)}
+              placeholder="City"
+              autoComplete="address-level2"
               required
-              className="w-full rounded-xl border-2 border-border bg-background py-2.5 pl-9 pr-3 text-sm font-medium text-foreground outline-none focus:border-[#9366e8]"
+              className={fieldClass}
               disabled={loading}
             />
-          </div>
-        </label>
-
-        <label className="block space-y-1 sm:col-span-4">
-          <span className="text-xs font-extrabold text-foreground">
-            City *
-          </span>
-          <input
-            id="city"
-            type="text"
-            value={city}
-            onChange={(event) => handleCityChange(event.target.value)}
-            placeholder="e.g. Cumming"
-            autoComplete="address-level2"
-            required
-            className="w-full rounded-xl border-2 border-border bg-background px-3 py-2.5 text-sm font-medium text-foreground outline-none focus:border-[#9366e8]"
-            disabled={loading}
-          />
-        </label>
-
-        <label className="block space-y-1 sm:col-span-2">
-          <span className="text-xs font-extrabold text-foreground">
-            State *
-          </span>
-          <input
-            id="state"
-            type="text"
-            value={state}
-            onChange={(event) => handleStateChange(event.target.value)}
-            placeholder="GA"
-            autoComplete="address-level1"
-            maxLength={20}
-            required
-            className="w-full rounded-xl border-2 border-border bg-background px-3 py-2.5 text-sm font-bold uppercase text-foreground outline-none focus:border-[#9366e8]"
-            disabled={loading}
-          />
-        </label>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-3 pt-1">
-        <Button
+          </label>
+          <div className="hidden md:block w-px my-2 bg-border dark:bg-[#3d315b]" aria-hidden />
+          <label className="w-20 shrink-0 rounded-xl md:rounded-none bg-secondary/50 dark:bg-[#251e38] md:bg-transparent dark:md:bg-transparent">
+            <span className="sr-only">State</span>
+            <input
+              id="state"
+              type="text"
+              value={state}
+              onChange={(event) => handleStateChange(event.target.value)}
+              placeholder="State"
+              autoComplete="address-level1"
+              maxLength={20}
+              required
+              className={`${fieldClass} uppercase`}
+              disabled={loading}
+            />
+          </label>
+        </div>
+        <button
           type="submit"
           disabled={loading || !canSearch}
-          className="font-extrabold rounded-xl"
+          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#d9c8fa] px-5 py-2.5 text-sm font-extrabold text-[#120d1d] border-2 border-[#9366e8] hover:bg-[#cbb4f7] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer md:ml-1.5 shadow-[0_2px_0_0_#9366e8]"
         >
-          <Search className="h-4 w-4 mr-1.5" />
-          Find Closest Restrooms
-        </Button>
+          <Search className="h-4 w-4" />
+          Search
+        </button>
       </div>
     </form>
   )

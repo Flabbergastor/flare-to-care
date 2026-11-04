@@ -116,6 +116,18 @@ export default function HIPAAPage() {
             </section>
 
             <section className="space-y-2 border-t border-border pt-6">
+              <h2 className="font-editorial text-2xl text-foreground">
+                Informational Tool &amp; HIPAA Status
+              </h2>
+              <p>
+                <strong className="text-foreground">Not a Covered Healthcare Entity:</strong> Flare to Care is an independent, self-guided educational and symptom-tracking utility designed for personal wellness and lifestyle support. Flare to Care is not a healthcare provider, covered entity, or business associate as defined under the Health Insurance Portability and Accountability Act (HIPAA, 45 CFR § 160.103).
+              </p>
+              <p>
+                <strong className="text-foreground">Zero Protected Health Information (PHI) Transmission:</strong> Because Flare to Care does not transmit, ingest, or store personal symptom logs, lab results, or medical histories on external servers, no PHI is created, maintained, or transferred across our backend systems. Non-health auxiliary features (such as geographic restroom directory lookups) operate statelessly without any connection to your personal health entries.
+              </p>
+            </section>
+
+            <section className="space-y-2 border-t border-border pt-6">
               <h2 className="font-editorial text-2xl text-foreground">Contact Information</h2>
               <div className="text-foreground font-medium space-y-1">
                 <p>

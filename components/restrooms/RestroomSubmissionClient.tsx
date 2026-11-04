@@ -398,6 +398,10 @@ export function RestroomSubmissionClient() {
           </Button>
         </div>
 
+        <p className="text-xs font-medium text-muted-foreground dark:text-zinc-300">
+          Note: Restroom details submitted here are added to the shared public community database.
+        </p>
+
         {notice && (
           <div className="rounded-xl border-2 border-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-4 py-3 text-sm font-extrabold text-emerald-950 dark:text-emerald-200 flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
