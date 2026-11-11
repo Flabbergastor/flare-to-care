@@ -51,11 +51,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/restrooms" className="hover:underline">
-                  Restroom Finder
-                </Link>
-              </li>
-              <li>
                 <Link href="/tracker" className="hover:underline">
                   Symptom Tracker
                 </Link>

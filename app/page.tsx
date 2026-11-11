@@ -259,17 +259,6 @@ export default function HomePage() {
                   size="lg"
                   className="h-12 px-5 text-sm font-extrabold rounded-xl bg-card border-2 border-border text-foreground"
                 >
-                  <Link href="/restrooms">
-                    <MapPin className="mr-2 h-4 w-4 text-[#4c1d95] dark:text-[#d9c8fa]" />
-                    Find a Restroom
-                  </Link>
-                </Button>
-                <Button
-                  asChild
-                  variant="outline"
-                  size="lg"
-                  className="h-12 px-5 text-sm font-extrabold rounded-xl bg-card border-2 border-border text-foreground"
-                >
                   <Link href="/scanner">
                     <Camera className="mr-2 h-4 w-4 text-[#4c1d95] dark:text-[#d9c8fa]" />
                     Scan a Label
@@ -551,13 +540,6 @@ export default function HomePage() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
-              {
-                icon: MapPin,
-                title: "Restroom Finder",
-                description: "Find the closest accessible, single-stall, and public restrooms by GPS or address.",
-                href: "/restrooms",
-                cta: "Find a Restroom",
-              },
               {
                 icon: Camera,
                 title: "Food Label Scanner",

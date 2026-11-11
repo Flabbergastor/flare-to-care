@@ -26,7 +26,6 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/restrooms", label: "Restrooms", icon: MapPin },
   { href: "/scanner", label: "Scanner", icon: Camera },
   { href: "/compiler", label: "Recipes", icon: ChefHat },
   { href: "/tracker", label: "Tracker", icon: Activity },

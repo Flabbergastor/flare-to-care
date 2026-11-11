@@ -131,32 +131,7 @@ export default function DashboardPage() {
               Quick Tools
             </h2>
 
-            <div className="grid md:grid-cols-3 gap-5">
-              <div className="editorial-card editorial-card-interactive p-6 flex flex-col justify-between space-y-5">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between border-b border-border pb-3">
-                    <span className="h-10 w-10 rounded-xl bg-[#d9c8fa] text-[#120d1d] border-2 border-[#a882f0] flex items-center justify-center">
-                      <MapPin className="h-5 w-5" />
-                    </span>
-                    <span className="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#d9c8fa] text-[#120d1d]">
-                      GPS &amp; Address
-                    </span>
-                  </div>
-                  <h3 className="font-editorial text-2xl text-foreground">
-                    Restroom Finder
-                  </h3>
-                  <p className="text-sm text-foreground font-medium leading-snug">
-                    Find the closest accessible, single-stall, and public restrooms near you in seconds.
-                  </p>
-                </div>
-                <Button asChild className="w-full font-extrabold rounded-xl">
-                  <Link href="/restrooms">
-                    Find a Restroom
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </div>
-
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               <div className="editorial-card editorial-card-interactive p-6 flex flex-col justify-between space-y-5">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between border-b border-border pb-3">
