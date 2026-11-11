@@ -39,9 +39,11 @@ export function DietHistory({ userId }: { userId: string }) {
   const handleDelete = async (id: string) => {
     if (!confirm("Are you sure you want to delete this meal log?")) return
 
+    setLogs((prev) => prev.filter((log) => log.id !== id))
     const result = await deleteDietLog({ id })
-    if (!result.error) {
-      setLogs(logs.filter((log) => log.id !== id))
+    if (result.error) {
+      loadLogs()
+    } else {
       router.refresh()
     }
   }

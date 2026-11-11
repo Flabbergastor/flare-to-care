@@ -358,7 +358,7 @@ export function RestroomList() {
       </section>
 
       {/* ── ADDRESS SEARCH ───────────────────────────────── */}
-      <section className="editorial-card p-4 sm:p-5 space-y-3">
+      <section className="editorial-card p-4 sm:p-5 space-y-3 w-full">
         <div className="flex items-center gap-2">
           <Search className="h-4 w-4 text-[#4c1d95] dark:text-[#d9c8fa]" />
           <h2 className="text-sm font-extrabold text-foreground dark:text-white">Or search near an address</h2>
@@ -395,8 +395,8 @@ export function RestroomList() {
 
       {/* ── EMPTY STATE (before any search) ─────────────── */}
       {!hasSearched && !isBusy && !error && (
-        <section className="space-y-5">
-          <div className="editorial-card p-5 sm:p-6 space-y-5">
+        <section className="space-y-5 w-full">
+          <div className="editorial-card p-5 sm:p-6 space-y-5 w-full">
             <h2 className="font-editorial text-2xl text-foreground dark:text-white">How it works</h2>
             <ol className="grid sm:grid-cols-3 gap-4">
               {[

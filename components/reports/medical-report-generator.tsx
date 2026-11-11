@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { FileText, Printer, Copy, Check } from "lucide-react"
+import { FileText, Printer, Copy, Check, RefreshCw } from "lucide-react"
 
 export function MedicalReportGenerator({ userId }: { userId: string }) {
   const [dateRange, setDateRange] = useState("30")
@@ -17,6 +17,17 @@ export function MedicalReportGenerator({ userId }: { userId: string }) {
 
   useEffect(() => {
     generateReport()
+
+    const handleSync = () => {
+      generateReport()
+    }
+
+    window.addEventListener("focus", handleSync)
+    window.addEventListener("storage", handleSync)
+    return () => {
+      window.removeEventListener("focus", handleSync)
+      window.removeEventListener("storage", handleSync)
+    }
   }, [dateRange, userId])
 
   const generateReport = async () => {
@@ -46,16 +57,18 @@ export function MedicalReportGenerator({ userId }: { userId: string }) {
         .eq("user_id", userId)
         .gte("test_date", startDate.toISOString())
         .order("test_date", { ascending: false }),
-      supabase.from("medications").select("*").eq("user_id", userId).eq("is_active", true),
+      supabase.from("medications").select("*").eq("user_id", userId),
       supabase.from("profiles").select("*").eq("id", userId).single(),
     ])
+
+    const activeMeds = (medsRes.data || []).filter((m: any) => m.is_active !== false)
 
     setReportData({
       profile: profileRes.data,
       symptoms: symptomsRes.data || [],
       diet: dietRes.data || [],
       labs: labRes.data || [],
-      medications: medsRes.data || [],
+      medications: activeMeds,
       dateRange: daysAgo,
     })
 
@@ -124,6 +137,10 @@ export function MedicalReportGenerator({ userId }: { userId: string }) {
                 </CardDescription>
               </div>
               <div className="flex items-center gap-2 print:hidden">
+                <Button onClick={generateReport} variant="outline" size="sm" className="bg-background text-xs" disabled={isLoading}>
+                  <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${isLoading ? "animate-spin" : ""}`} />
+                  Refresh Data
+                </Button>
                 <Button onClick={handleCopyReport} variant="outline" size="sm" className="bg-background text-xs">
                   {copiedReport ? (
                     <>

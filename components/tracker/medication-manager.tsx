@@ -118,9 +118,11 @@ export function MedicationManager({ userId }: { userId: string }) {
   const handleDelete = async (id: string) => {
     if (!confirm("Are you sure you want to remove this medication?")) return
 
+    setMedications((prev) => prev.filter((m) => m.id !== id))
     const result = await deactivateMedication({ id })
-    if (!result.error) {
+    if (result.error) {
       loadMedications()
+    } else {
       router.refresh()
     }
   }

@@ -253,12 +253,16 @@ export function compileRecipe(
     const token = tokenizeIngredient(line)
     const textLower = token.ingredientText.toLowerCase()
     const fullLineLower = line.toLowerCase()
+    const isPastaOrNoodle = /\b(pasta|noodles?|fettuccine|spaghetti|penne|linguine|rigatoni|fusilli|macaroni|rotini|lasagna)\b/i.test(fullLineLower)
 
     let matchedEntry: FodmapEntry | null = null
     let matchedTriggerText = ""
 
     // 1. Check against FODMAP dictionary
     for (const entry of FODMAP_DICTIONARY) {
+      if (isPastaOrNoodle && entry.id === "wheat-flour") {
+        continue
+      }
       for (const pattern of entry.triggers) {
         const regex = new RegExp(`\\b${pattern}\\b`, "i")
         if (regex.test(textLower) || regex.test(fullLineLower)) {

@@ -41,9 +41,11 @@ export function LabResultsHistory({ userId }: { userId: string }) {
   const handleDelete = async (id: string) => {
     if (!confirm("Are you sure you want to delete this lab result?")) return
 
+    setResults((prev) => prev.filter((r) => r.id !== id))
     const result = await deleteLabResult({ id })
-    if (!result.error) {
-      setResults(results.filter((r) => r.id !== id))
+    if (result.error) {
+      loadResults()
+    } else {
       router.refresh()
     }
   }

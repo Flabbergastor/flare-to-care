@@ -164,9 +164,9 @@ export function Footer() {
         </div>
 
         {/* Concise Medical Disclaimer & Copyright (Strictly Center-Aligned) */}
-        <div className="border-t border-[#b392f0] dark:border-border pt-6 flex flex-col items-center text-center space-y-3">
-          <div className="p-3.5 bg-white dark:bg-secondary border-2 border-[#9f7aea] dark:border-border rounded-xl max-w-xl mx-auto shadow-2xs">
-            <p className="text-xs text-[#120d1d] dark:text-white text-center font-bold">
+        <div className="border-t border-[#b392f0] dark:border-border pt-6 flex flex-col items-center text-center space-y-3 w-full">
+          <div className="w-full max-w-2xl mx-auto p-3.5 sm:px-6 bg-white dark:bg-secondary border-2 border-[#9f7aea] dark:border-border rounded-xl shadow-2xs">
+            <p className="text-xs text-[#120d1d] dark:text-white text-center font-bold break-words leading-relaxed">
               For personal tracking only. Stores no personal data on servers and does not provide medical advice.
             </p>
           </div>

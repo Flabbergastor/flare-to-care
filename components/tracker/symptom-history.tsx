@@ -38,9 +38,11 @@ export function SymptomHistory({ userId }: { userId: string }) {
   const handleDelete = async (id: string) => {
     if (!confirm("Are you sure you want to delete this log?")) return
 
+    setLogs((prev) => prev.filter((log) => log.id !== id))
     const result = await deleteSymptomLog({ id })
-    if (!result.error) {
-      setLogs(logs.filter((log) => log.id !== id))
+    if (result.error) {
+      loadLogs()
+    } else {
       router.refresh()
     }
   }

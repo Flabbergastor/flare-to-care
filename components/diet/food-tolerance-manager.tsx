@@ -77,9 +77,11 @@ export function FoodToleranceManager({ userId }: { userId: string }) {
   const handleDelete = async (id: string) => {
     if (!confirm("Remove this food from your tolerance list?")) return
 
+    setFoods((prev) => prev.filter((f) => f.id !== id))
     const result = await deleteFoodTolerance({ id })
-    if (!result.error) {
+    if (result.error) {
       loadFoods()
+    } else {
       router.refresh()
     }
   }

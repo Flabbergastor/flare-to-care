@@ -101,7 +101,7 @@ export default function ReportsPage() {
             </TabsContent>
 
             <TabsContent value="generate" className="w-full">
-              <MedicalReportGenerator userId={DEMO_USER_ID} />
+              <MedicalReportGenerator key={activeTab} userId={DEMO_USER_ID} />
             </TabsContent>
           </Tabs>
         </div>

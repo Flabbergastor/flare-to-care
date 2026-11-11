@@ -83,7 +83,7 @@ const foodToleranceSchema = z.object({
 })
 
 const deleteRecordSchema = z.object({
-  id: z.string().uuid("Invalid record ID"),
+  id: z.string().min(1, "Record ID is required"),
 })
 
 // ============================================================
@@ -283,12 +283,14 @@ export async function deactivateMedication(rawData: { id: string }) {
 
   const { supabase } = await getAuthenticatedUser()
 
-  const { error } = await supabase.from("medications").update({ is_active: false }).eq("id", parsed.data.id)
+  const { error } = await supabase.from("medications").delete().eq("id", parsed.data.id)
 
   if (error) return { error: (error as any).message }
 
   return { success: true }
 }
+
+export const deleteMedication = deactivateMedication
 
 // ============================================================
 // Lab Results

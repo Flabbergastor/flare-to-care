@@ -34,6 +34,17 @@ const setSessionDb = (db: any) => {
   }
 }
 
+function generateUUID(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID()
+  }
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0
+    const v = c === "x" ? r : (r & 0x3) | 0x8
+    return v.toString(16)
+  })
+}
+
 class MockClientQueryBuilder {
   private table: string
   private filters: Array<(item: any) => boolean> = []
@@ -41,6 +52,9 @@ class MockClientQueryBuilder {
   private orderAscending = true
   private limitVal: number | null = null
   private selectCols: string | null = null
+  private action: "select" | "insert" | "update" | "delete" = "select"
+  private insertData: any = null
+  private updateData: any = null
 
   constructor(table: string) {
     this.table = table
@@ -88,13 +102,100 @@ class MockClientQueryBuilder {
     return this
   }
 
-  async executeQuery() {
+  insert(record: any) {
+    this.action = "insert"
+    this.insertData = record
+    return this
+  }
+
+  update(updates: any) {
+    this.action = "update"
+    this.updateData = updates
+    return this
+  }
+
+  delete() {
+    this.action = "delete"
+    return this
+  }
+
+  async executeQuery(): Promise<{ data: any; error: any }> {
     if (typeof window === "undefined") {
-      return { data: [], error: null }
+      return { data: this.action === "insert" ? this.insertData : [], error: null }
     }
-    
+
     const db = getSessionDb()
-    let data = db[this.table] || []
+    if (!db[this.table]) db[this.table] = []
+
+    // ── INSERT ACTION ──────────────────────────────────────
+    if (this.action === "insert") {
+      const recordsToInsert = Array.isArray(this.insertData) ? this.insertData : [this.insertData]
+      const insertedList = recordsToInsert.map((rec) => ({
+        id: rec?.id || generateUUID(),
+        created_at: new Date().toISOString(),
+        ...rec,
+      }))
+
+      db[this.table].push(...insertedList)
+      setSessionDb(db)
+
+      const resultData = Array.isArray(this.insertData) ? insertedList : insertedList[0]
+      return { data: resultData, error: null }
+    }
+
+    // ── DELETE ACTION ──────────────────────────────────────
+    if (this.action === "delete") {
+      let items = db[this.table] || []
+      const deletedItems: any[] = []
+      const remainingItems = items.filter((item: any) => {
+        let match = true
+        for (const filter of this.filters) {
+          if (!filter(item)) {
+            match = false
+            break
+          }
+        }
+        if (match) {
+          deletedItems.push(item)
+          return false
+        }
+        return true
+      })
+
+      db[this.table] = remainingItems
+      setSessionDb(db)
+
+      return { data: deletedItems, error: null }
+    }
+
+    // ── UPDATE ACTION ──────────────────────────────────────
+    if (this.action === "update") {
+      let items = db[this.table] || []
+      const updatedItems: any[] = []
+      items = items.map((item: any) => {
+        let match = true
+        for (const filter of this.filters) {
+          if (!filter(item)) {
+            match = false
+            break
+          }
+        }
+        if (match) {
+          const updated = { ...item, ...this.updateData, updated_at: new Date().toISOString() }
+          updatedItems.push(updated)
+          return updated
+        }
+        return item
+      })
+
+      db[this.table] = items
+      setSessionDb(db)
+
+      return { data: updatedItems, error: null }
+    }
+
+    // ── SELECT ACTION (Default) ───────────────────────────
+    let data = [...(db[this.table] || [])]
 
     // Seed empty profiles list with a mock profile if table is profiles
     if (this.table === "profiles" && data.length === 0) {
@@ -104,8 +205,8 @@ class MockClientQueryBuilder {
           email: "user@example.com",
           full_name: "User",
           diagnosis_type: null,
-          diagnosis_date: null
-        }
+          diagnosis_date: null,
+        },
       ]
       db.profiles = data
       setSessionDb(db)
@@ -123,7 +224,7 @@ class MockClientQueryBuilder {
         const profile = profiles.find((p: any) => p.id === item.user_id)
         return {
           ...item,
-          profiles: profile ? { full_name: profile.full_name } : null
+          profiles: profile ? { full_name: profile.full_name } : null,
         }
       })
     }
@@ -133,20 +234,20 @@ class MockClientQueryBuilder {
       data.sort((a: any, b: any) => {
         const valA = a[this.orderCol!]
         const valB = b[this.orderCol!]
-        
+
         if (valA === undefined || valA === null) return 1
         if (valB === undefined || valB === null) return -1
-        
+
         if (typeof valA === "string" && typeof valB === "string") {
           return this.orderAscending ? valA.localeCompare(valB) : valB.localeCompare(valA)
         }
-        
+
         const timeA = Date.parse(valA)
         const timeB = Date.parse(valB)
         if (!isNaN(timeA) && !isNaN(timeB)) {
           return this.orderAscending ? timeA - timeB : timeB - timeA
         }
-        
+
         return this.orderAscending ? valA - valB : valB - valA
       })
     }
@@ -165,133 +266,8 @@ class MockClientQueryBuilder {
 
   async single() {
     const { data } = await this.executeQuery()
-    return { data: data && data.length > 0 ? data[0] : null, error: data && data.length > 0 ? null : new Error("Not found") }
-  }
-
-  insert(record: any) {
-    if (typeof window === "undefined") {
-      const promise = Promise.resolve({ data: [], error: null })
-      return {
-        select: () => ({
-          single: () => Promise.resolve({ data: null, error: null }),
-          then: (r: any) => r({ data: [] })
-        }),
-        then: (onfulfilled?: (value: any) => any, onrejected?: (reason: any) => any) => {
-          return promise.then(onfulfilled, onrejected)
-        }
-      }
-    }
-
-    const newRecord = {
-      id: record.id || Math.random().toString(36).substr(2, 9) + "-" + Math.random().toString(36).substr(2, 9),
-      created_at: new Date().toISOString(),
-      ...record,
-    }
-
-    const db = getSessionDb()
-    if (!db[this.table]) db[this.table] = []
-    db[this.table].push(newRecord)
-    setSessionDb(db)
-
-    const result = { data: newRecord, error: null }
-    const promise = Promise.resolve(result)
-
-    return {
-      select() {
-        return {
-          single() {
-            return Promise.resolve({ data: newRecord, error: null })
-          },
-          then(onfulfilled?: (value: any) => any, onrejected?: (reason: any) => any) {
-            return Promise.resolve({ data: [newRecord], error: null }).then(onfulfilled, onrejected)
-          }
-        }
-      },
-      then(onfulfilled?: (value: any) => any, onrejected?: (reason: any) => any) {
-        return promise.then(onfulfilled, onrejected)
-      }
-    }
-  }
-
-  update(updates: any) {
-    if (typeof window === "undefined") {
-      const promise = Promise.resolve({ data: [], error: null })
-      return {
-        then(onfulfilled?: (value: any) => any, onrejected?: (reason: any) => any) {
-          return promise.then(onfulfilled, onrejected)
-        }
-      }
-    }
-
-    const db = getSessionDb()
-    let items = db[this.table] || []
-    let updatedItems: any[] = []
-    items = items.map((item: any) => {
-      let match = true
-      for (const filter of this.filters) {
-        if (!filter(item)) {
-          match = false
-          break
-        }
-      }
-      if (match) {
-        const updated = { ...item, ...updates, updated_at: new Date().toISOString() }
-        updatedItems.push(updated)
-        return updated
-      }
-      return item
-    })
-    db[this.table] = items
-    setSessionDb(db)
-
-    const result = { data: updatedItems, error: null }
-    const promise = Promise.resolve(result)
-
-    return {
-      then(onfulfilled?: (value: any) => any, onrejected?: (reason: any) => any) {
-        return promise.then(onfulfilled, onrejected)
-      }
-    }
-  }
-
-  delete() {
-    if (typeof window === "undefined") {
-      const promise = Promise.resolve({ data: [], error: null })
-      return {
-        then(onfulfilled?: (value: any) => any, onrejected?: (reason: any) => any) {
-          return promise.then(onfulfilled, onrejected)
-        }
-      }
-    }
-
-    const db = getSessionDb()
-    let items = db[this.table] || []
-    let deletedItems: any[] = []
-    const remainingItems = items.filter((item: any) => {
-      let match = true
-      for (const filter of this.filters) {
-        if (!filter(item)) {
-          match = false
-          break
-        }
-      }
-      if (match) {
-        deletedItems.push(item)
-        return false
-      }
-      return true
-    })
-    db[this.table] = remainingItems
-    setSessionDb(db)
-
-    const result = { data: deletedItems, error: null }
-    const promise = Promise.resolve(result)
-
-    return {
-      then(onfulfilled?: (value: any) => any, onrejected?: (reason: any) => any) {
-        return promise.then(onfulfilled, onrejected)
-      }
-    }
+    const item = Array.isArray(data) ? (data.length > 0 ? data[0] : null) : data
+    return { data: item, error: item ? null : new Error("Not found") }
   }
 }
 
