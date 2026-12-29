@@ -72,11 +72,15 @@ export function LabResultsHistory({ userId }: { userId: string }) {
   const getStatusBadge = (value: number | null, normalMax: number) => {
     if (!value) return null
     if (value <= normalMax) {
-      return <Badge className="bg-green-500 text-white">Normal</Badge>
+      return <Badge className="bg-emerald-700 text-white">Normal</Badge>
     } else if (value <= normalMax * 1.5) {
-      return <Badge className="bg-yellow-500 text-white">Elevated</Badge>
+      return (
+        <Badge className="bg-amber-100 text-amber-900 border border-amber-400 dark:bg-amber-950 dark:text-amber-200 dark:border-amber-700">
+          Elevated
+        </Badge>
+      )
     } else {
-      return <Badge className="bg-red-500 text-white">High</Badge>
+      return <Badge className="bg-red-700 text-white">High</Badge>
     }
   }
 

@@ -268,7 +268,7 @@ export function RecipeCulinaryCompiler() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-1.5 print:space-y-1">
                 <div className="flex items-center justify-between">
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-primary print:text-black">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-[#4c1d95] dark:text-[#d9c8fa] print:text-black">
                     Flare to Care • Low-FODMAP Recipe
                   </p>
                   <span className="hidden print:inline-block text-[11px] text-gray-600 font-medium">
@@ -278,7 +278,7 @@ export function RecipeCulinaryCompiler() {
                 <h2 className="font-editorial text-2xl sm:text-3xl text-foreground print:text-2xl print:text-black print:font-bold">{result.recipeName}</h2>
                 <div className="flex flex-wrap items-center gap-2.5 pt-1 text-xs text-muted-foreground print:text-black">
                   <span className="inline-flex items-center gap-1 font-semibold text-foreground print:text-black bg-card print:bg-transparent px-2.5 py-0.5 rounded border border-border print:border-gray-400">
-                    <Flame className="h-3.5 w-3.5 text-primary print:text-black" />
+                    <Flame className="h-3.5 w-3.5 text-[#4c1d95] dark:text-[#d9c8fa] print:text-black" />
                     {result.swapsCount} Trigger{result.swapsCount === 1 ? "" : "s"} Swapped
                   </span>
                   <span>•</span>
@@ -453,7 +453,7 @@ export function RecipeCulinaryCompiler() {
                       {item.culinaryNote && (
                         <div className="text-xs text-muted-foreground bg-card p-3 rounded-lg border border-border leading-relaxed print:bg-gray-50 print:text-gray-800 print:border-gray-300 print:p-2">
                           <span className="font-semibold text-foreground inline-flex items-center gap-1 mr-1.5 print:text-black">
-                            <Info className="h-3.5 w-3.5 text-primary inline print:text-black" />
+                            <Info className="h-3.5 w-3.5 text-[#4c1d95] dark:text-[#d9c8fa] inline print:text-black" />
                             Culinary Science:
                           </span>
                           {item.culinaryNote}

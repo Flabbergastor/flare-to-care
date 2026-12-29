@@ -19,6 +19,7 @@ interface ClickSparkle {
 export function MouseEffect() {
   const [mounted, setMounted] = useState(false)
   const [isPointerFine, setIsPointerFine] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
   const [isHovering, setIsHovering] = useState(false)
   const [isPressed, setIsPressed] = useState(false)
@@ -35,18 +36,27 @@ export function MouseEffect() {
   useEffect(() => {
     setMounted(true)
     const mediaQuery = window.matchMedia("(pointer: fine)")
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
     setIsPointerFine(mediaQuery.matches)
+    setReducedMotion(motionQuery.matches)
 
     const handleMediaChange = (e: MediaQueryListEvent) => {
       setIsPointerFine(e.matches)
     }
+    const handleMotionChange = (e: MediaQueryListEvent) => {
+      setReducedMotion(e.matches)
+    }
 
     mediaQuery.addEventListener("change", handleMediaChange)
-    return () => mediaQuery.removeEventListener("change", handleMediaChange)
+    motionQuery.addEventListener("change", handleMotionChange)
+    return () => {
+      mediaQuery.removeEventListener("change", handleMediaChange)
+      motionQuery.removeEventListener("change", handleMotionChange)
+    }
   }, [])
 
   useEffect(() => {
-    if (!isPointerFine) return
+    if (!isPointerFine || reducedMotion) return
 
     let animFrameId: number
 
@@ -67,7 +77,6 @@ export function MouseEffect() {
       setIsPressed(true)
       const now = Date.now()
 
-      // 1. Expanding shockwave ring
       const newRipple: ClickRipple = {
         id: now,
         x: e.clientX,
@@ -75,7 +84,6 @@ export function MouseEffect() {
       }
       setRipples((prev) => [...prev.slice(-3), newRipple])
 
-      // 2. Burst of 6 delicate mini sparkles radiating outward
       const newSparkles: ClickSparkle[] = []
       const sparkCount = 6
       const baseDist = 22
@@ -109,13 +117,11 @@ export function MouseEffect() {
     const handleMouseLeave = () => setIsVisible(false)
     const handleMouseEnter = () => setIsVisible(true)
 
-    // Silky lerp loop: dot is ultra-responsive, ring has organic elastic follow
+    // Smooth cursor lerp: inner dot tracks faster than outer ring
     const render = () => {
-      // Inner dot: quick 0.45 follow
       dotPos.current.x += (mousePos.current.x - dotPos.current.x) * 0.45
       dotPos.current.y += (mousePos.current.y - dotPos.current.y) * 0.45
 
-      // Outer ring: fluid 0.18 follow
       followerPos.current.x += (mousePos.current.x - followerPos.current.x) * 0.18
       followerPos.current.y += (mousePos.current.y - followerPos.current.y) * 0.18
 
@@ -146,9 +152,9 @@ export function MouseEffect() {
       document.removeEventListener("mouseenter", handleMouseEnter)
       cancelAnimationFrame(animFrameId)
     }
-  }, [isPointerFine, isVisible])
+  }, [isPointerFine, isVisible, reducedMotion])
 
-  if (!mounted || !isPointerFine) return null
+  if (!mounted || !isPointerFine || reducedMotion) return null
 
   return (
     <>
@@ -183,7 +189,6 @@ export function MouseEffect() {
         }`}
         aria-hidden="true"
       >
-        {/* 1. Fluid Lagging Ring with Magnetic Hover & Tactile Press */}
         <div
           ref={followerRef}
           className="absolute top-0 left-0 pointer-events-none will-change-transform"
@@ -199,7 +204,6 @@ export function MouseEffect() {
           />
         </div>
 
-        {/* 2. Responsive Center Cursor Dot */}
         <div
           ref={dotRef}
           className="absolute top-0 left-0 pointer-events-none will-change-transform"
@@ -215,7 +219,6 @@ export function MouseEffect() {
           />
         </div>
 
-        {/* 3. Satisfying Click Shockwave Ripples */}
         {ripples.map((ripple) => (
           <div
             key={ripple.id}
@@ -230,7 +233,6 @@ export function MouseEffect() {
           />
         ))}
 
-        {/* 4. Delicate Click Sparkle Particle Burst */}
         {sparkles.map((spark) => (
           <div
             key={spark.id}

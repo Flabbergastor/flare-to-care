@@ -19,7 +19,7 @@ import {
   CheckCircle2,
   AlertTriangle,
   RotateCcw,
-  Sparkles,
+  ScanLine,
   ArrowRight,
   Lock,
 } from "lucide-react"
@@ -276,7 +276,7 @@ export function BloodWorkOCRImporter({ userId, onImportSuccess }: BloodWorkOCRIm
     // Header banner
     ctx.fillStyle = "#1e293b"
     ctx.font = "bold 24px sans-serif"
-    ctx.fillText("QUEST DIAGNOSTICS — CLINICAL LABORATORY REPORT", 40, 65)
+    ctx.fillText("QUEST DIAGNOSTICS - CLINICAL LABORATORY REPORT", 40, 65)
 
     ctx.fillStyle = "#64748b"
     ctx.font = "14px sans-serif"
@@ -477,7 +477,7 @@ export function BloodWorkOCRImporter({ userId, onImportSuccess }: BloodWorkOCRIm
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <CardTitle className="text-xl sm:text-2xl font-bold flex items-center gap-2">
-                <Sparkles className="h-5 w-5 text-purple-600" />
+                <ScanLine className="h-5 w-5 text-purple-600" />
                 Import Blood Work Biomarkers
               </CardTitle>
               <CardDescription>
@@ -592,7 +592,7 @@ export function BloodWorkOCRImporter({ userId, onImportSuccess }: BloodWorkOCRIm
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-bold text-foreground">Scanned Document</p>
                 <p className="text-[11px] text-muted-foreground truncate">
-                  {parsedData?.labProvider ? `${parsedData.labProvider} — ` : ""}
+                  {parsedData?.labProvider ? `${parsedData.labProvider}: ` : ""}
                   {parsedData?.detectedCount ?? 0} biomarker(s) detected via private scanner
                 </p>
               </div>

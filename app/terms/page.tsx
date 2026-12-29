@@ -15,7 +15,7 @@ export default function TermsPage() {
           {/* Editorial Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-8">
             <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#4c1d95] dark:text-[#d9c8fa]">
                 <span>Terms of Service &amp; Clinical Disclaimers</span>
                 <span className="text-muted-foreground">•</span>
                 <span className="text-muted-foreground font-mono">Last Updated: October 2026</span>

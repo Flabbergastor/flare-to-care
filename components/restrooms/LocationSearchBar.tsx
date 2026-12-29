@@ -16,7 +16,7 @@ type LocationSearchBarProps = {
 }
 
 const fieldClass =
-  "w-full bg-transparent px-3 py-2.5 text-sm font-semibold text-foreground dark:text-white placeholder:text-muted-foreground/80 dark:placeholder:text-zinc-400 placeholder:font-medium outline-none disabled:opacity-60"
+  "w-full bg-transparent px-3 py-2.5 text-sm font-semibold text-foreground dark:text-white placeholder:text-muted-foreground/80 dark:placeholder:text-zinc-400 placeholder:font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg disabled:opacity-60"
 
 export function LocationSearchBar({ onSearch, loading = false }: LocationSearchBarProps) {
   const [street, setStreet] = useState("")

@@ -174,7 +174,7 @@ export function TriggerBlocklistManager({
               <button
                 type="button"
                 onClick={() => handleRemove(trigger)}
-                className="rounded hover:bg-background p-0.5 text-muted-foreground hover:text-foreground focus:outline-none"
+                className="rounded hover:bg-background p-0.5 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label={`Remove ${trigger} from blocklist`}
               >
                 <X className="h-3 w-3" />

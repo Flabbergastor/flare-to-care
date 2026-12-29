@@ -95,7 +95,7 @@ const RESOURCE_FAQS = [
   },
   {
     q: "Can I print this guide for my doctor visit?",
-    a: "Yes — click 'Print Guide' at the top of the page for a clean 1-page handout.",
+    a: "Yes. Click 'Print Guide' at the top of the page for a clean 1-page handout.",
   },
 ]
 

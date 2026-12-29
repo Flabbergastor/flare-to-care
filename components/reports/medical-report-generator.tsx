@@ -82,7 +82,7 @@ export function MedicalReportGenerator({ userId }: { userId: string }) {
   const handleCopyReport = () => {
     if (!reportData) return
     const summary = [
-      `Flare to Care — Clinical Health Report (Last ${reportData.dateRange} Days)`,
+      `Flare to Care: Clinical Health Report (Last ${reportData.dateRange} Days)`,
       `Generated: ${new Date().toLocaleDateString()}`,
       `Symptom Logs Recorded: ${reportData.symptoms.length}`,
       `Diet Logs Recorded: ${reportData.diet.length}`,
@@ -349,7 +349,7 @@ export function MedicalReportGenerator({ userId }: { userId: string }) {
                 <h3 className="font-semibold text-lg mb-3">Diet Summary</h3>
                 <div className="space-y-2 text-sm">
                   <p>Total meals logged: {reportData.diet.length}</p>
-                  <div className="grid grid-cols-3 gap-4 mt-2">
+                  <div className="grid grid-cols-1 min-[440px]:grid-cols-3 gap-2.5 sm:gap-4 mt-2">
                     <div className="bg-green-50 p-2 rounded text-center">
                       <p className="font-semibold text-green-900">Green Diet</p>
                       <p className="text-lg">{reportData.diet.filter((d: any) => d.diet_color === "green").length}</p>

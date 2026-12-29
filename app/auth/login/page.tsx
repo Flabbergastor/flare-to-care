@@ -45,7 +45,7 @@ export default function LoginPage() {
       <main className="flex-1 flex items-center justify-center py-12 px-4">
         <div className="editorial-card w-full max-w-md p-6 sm:p-8 space-y-6">
           <div className="space-y-2 border-b border-border pb-4">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4c1d95] dark:text-[#d9c8fa]">
               <Lock className="h-3.5 w-3.5" />
               100% On-Device Access
             </div>
@@ -116,7 +116,7 @@ export default function LoginPage() {
             </Button>
             <p className="text-xs text-muted-foreground">
               Want to set up a local passcode &amp; consent profile?{" "}
-              <Link href="/auth/sign-up" className="text-primary font-semibold hover:underline">
+              <Link href="/auth/sign-up" className="text-[#4c1d95] dark:text-[#d9c8fa] font-semibold hover:underline">
                 Configure Local Profile
               </Link>
             </p>

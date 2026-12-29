@@ -62,7 +62,7 @@ export default function SignUpPage() {
       <main className="flex-1 flex items-center justify-center py-12 px-4">
         <div className="editorial-card w-full max-w-lg p-6 sm:p-8 space-y-6">
           <div className="space-y-2 border-b border-border pb-4">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4c1d95] dark:text-[#d9c8fa]">
               <ShieldCheck className="h-3.5 w-3.5" />
               Zero Cloud Storage • Local Profile Setup
             </div>
@@ -86,7 +86,7 @@ export default function SignUpPage() {
                 type="text"
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
-                placeholder="e.g., Alex M."
+                placeholder="Your display name"
                 className="bg-background text-sm"
               />
             </div>
@@ -115,7 +115,6 @@ export default function SignUpPage() {
               </div>
             </div>
 
-            {/* Mandatory Consent Checkboxes (Video 4 #6 & #17) */}
             <div className="space-y-3 pt-2">
               <label className="flex items-start gap-2.5 cursor-pointer text-xs text-muted-foreground leading-relaxed">
                 <input
@@ -141,11 +140,11 @@ export default function SignUpPage() {
                 <span>
                   <strong className="text-foreground">Privacy &amp; Medical Disclaimer Consent:</strong> I have read and
                   agree to the{" "}
-                  <Link href="/privacy" className="text-primary underline">
+                  <Link href="/privacy" className="text-[#4c1d95] dark:text-[#d9c8fa] underline">
                     Privacy &amp; Local Storage Policy
                   </Link>{" "}
                   and{" "}
-                  <Link href="/terms" className="text-primary underline">
+                  <Link href="/terms" className="text-[#4c1d95] dark:text-[#d9c8fa] underline">
                     Terms of Service
                   </Link>
                   , and understand that this tool does not provide medical advice.
@@ -187,7 +186,7 @@ export default function SignUpPage() {
             </Button>
             <p className="text-xs text-muted-foreground">
               Already configured a local passcode?{" "}
-              <Link href="/auth/login" className="text-primary font-semibold hover:underline">
+              <Link href="/auth/login" className="text-[#4c1d95] dark:text-[#d9c8fa] font-semibold hover:underline">
                 Unlock Local Profile
               </Link>
             </p>

@@ -457,7 +457,7 @@ export function OCRTriggerScanner() {
 
   const handleCopyScanSummary = () => {
     const lines = [
-      `Flare to Care — Food Label Scan Summary`,
+      `Flare to Care: Food Label Scan Summary`,
       `Flagged Triggers (${flaggedMatches.length}): ${
         flaggedMatches.length > 0 ? flaggedMatches.map((m) => m.triggerWord).join(", ") : "None"
       }`,
@@ -773,7 +773,7 @@ export function OCRTriggerScanner() {
               <div className="space-y-2.5 pt-2 border-t border-border">
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-extrabold text-foreground uppercase tracking-wider flex items-center gap-1.5">
-                    <ListFilter className="h-3.5 w-3.5 text-primary" />
+                    <ListFilter className="h-3.5 w-3.5 text-[#4c1d95] dark:text-[#d9c8fa]" />
                     All Detected Ingredients {allIngredients.length > 0 && `(${allIngredients.length})`}:
                   </p>
                 </div>

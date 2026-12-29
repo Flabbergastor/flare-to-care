@@ -23,7 +23,6 @@ export default function AboutPage() {
 
       <main className="flex-1 py-10 md:py-14">
         <div className="container mx-auto px-4 md:px-8 max-w-4xl space-y-8">
-          {/* High-Contrast #d9c8fa Header with Seamless Logo */}
           <div className="lavender-hero-banner p-8 text-center space-y-3">
             <div className="flex justify-center mb-1">
               <Image
@@ -48,7 +47,7 @@ export default function AboutPage() {
             <div className="editorial-card p-5 space-y-2">
               <h2 className="font-editorial text-xl text-foreground">Private by Default</h2>
               <p className="text-xs sm:text-sm text-foreground font-medium leading-snug">
-                Your symptom logs, meal records, and lab results stay on your own device — no accounts required.
+                Your symptom logs, meal records, and lab results stay on your own device, no accounts required.
               </p>
             </div>
 

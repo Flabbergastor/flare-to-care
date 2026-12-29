@@ -125,7 +125,7 @@ export function ColorDietGuide() {
                 </AlertDescription>
               </Alert>
               <p className="text-gray-700">
-                Most people start their IBD journey with a Mediterranean diet. This consists of plain, non-processed
+                Many people start managing IBD meals with a Mediterranean diet. This consists of plain, non-processed
                 foods such as:
               </p>
               <ul className="list-disc list-inside space-y-1 text-sm text-gray-700">

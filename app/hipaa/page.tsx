@@ -19,7 +19,7 @@ export default function HIPAAPage() {
           {/* Editorial Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-8">
             <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#4c1d95] dark:text-[#d9c8fa]">
                 <span>Zero-Server PHI Architecture</span>
                 <span className="text-muted-foreground">•</span>
                 <span className="text-muted-foreground font-mono">Last Updated: October 2026</span>
@@ -59,7 +59,6 @@ export default function HIPAAPage() {
           {/* Architectural Cards */}
           <div className="grid md:grid-cols-2 gap-6">
             <div className="editorial-card p-6 space-y-3">
-              <span className="font-mono text-xs font-semibold text-primary">ARCHITECTURE 01</span>
               <h2 className="font-editorial text-xl text-foreground">
                 100% On-Device Storage (localStorage / sessionStorage)
               </h2>
@@ -71,7 +70,6 @@ export default function HIPAAPage() {
             </div>
 
             <div className="editorial-card p-6 space-y-3">
-              <span className="font-mono text-xs font-semibold text-primary">ARCHITECTURE 02</span>
               <h2 className="font-editorial text-xl text-foreground">
                 Zero Server Transmission of Health Records
               </h2>

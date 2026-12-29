@@ -19,7 +19,7 @@ export default function PrivacyPage() {
           {/* Editorial Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-8">
             <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#4c1d95] dark:text-[#d9c8fa]">
                 <span>Privacy, Cookie &amp; Data Protection Policy</span>
                 <span className="text-muted-foreground">•</span>
                 <span className="text-muted-foreground font-mono">Last Updated: October 2026</span>
@@ -61,8 +61,8 @@ export default function PrivacyPage() {
               <p>
                 Flare to Care is engineered as a <strong className="text-foreground">100% client-side application</strong>.
                 We do not operate cloud user databases, analytics telemetry servers, or remote health record storage.
-                Any information you enter into the platform — including symptom logs, pain scores, Color Diet meals,
-                biologic infusion dates, laboratory test values, and custom OCR trigger blocklists — remains strictly on
+                Any information you enter into the platform (including symptom logs, pain scores, Color Diet meals,
+                biologic infusion dates, laboratory test values, and custom OCR trigger blocklists) remains strictly on
                 your physical device inside your web browser&apos;s <code className="px-1 py-0.5 bg-secondary rounded text-foreground">localStorage</code>.
               </p>
             </section>

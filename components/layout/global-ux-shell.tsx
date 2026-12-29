@@ -26,9 +26,10 @@ import {
   ArrowRight,
   Lock,
   MapPin,
+  Stethoscope,
 } from "lucide-react"
 import { FODMAP_DICTIONARY, DEFAULT_TRIGGER_BLOCKLIST } from "@/lib/fodmapDictionary"
-import { MouseEffect } from "@/components/ui/mouse-effect"
+import { MobileLumaNav } from "@/components/layout/mobile-luma-nav"
 
 interface SearchItem {
   id: string
@@ -111,6 +112,13 @@ const SITE_PAGES: SearchItem[] = [
     href: "/reports",
   },
   {
+    id: "page-directory",
+    title: "Care & Wellness Directory",
+    subtitle: "Find nearby doctors, dietitians, therapists, acupuncturists, and PTs ranked by distance",
+    category: "Page",
+    href: "/directory",
+  },
+  {
     id: "page-resources",
     title: "IBD Food & Trigger Guide",
     subtitle: "Simple guide to food additives, sweeteners, and flare triggers",
@@ -186,7 +194,7 @@ export function GlobalUXShell({ children }: { children: React.ReactNode }) {
         setCookieConsentGiven(false)
       }
 
-      // Privacy-safe client-side UTM capture (Video 3 #14)
+      // Store campaign UTM parameters in sessionStorage only
       if (typeof window !== "undefined" && window.location.search) {
         const params = new URLSearchParams(window.location.search)
         const utmData: Record<string, string> = {}
@@ -239,6 +247,7 @@ export function GlobalUXShell({ children }: { children: React.ReactNode }) {
     }
 
     const handleOpenSearch = () => setSearchOpen(true)
+    const handleOpenHelp = () => setHelpOpen(true)
     const handleOpenErasure = () => {
       countLocalKeys()
       setErasureSuccess(false)
@@ -247,10 +256,12 @@ export function GlobalUXShell({ children }: { children: React.ReactNode }) {
 
     window.addEventListener("keydown", handleKeyDown)
     window.addEventListener("open-site-search", handleOpenSearch)
+    window.addEventListener("open-help-popover", handleOpenHelp)
     window.addEventListener("open-data-erasure-modal", handleOpenErasure)
     return () => {
       window.removeEventListener("keydown", handleKeyDown)
       window.removeEventListener("open-site-search", handleOpenSearch)
+      window.removeEventListener("open-help-popover", handleOpenHelp)
       window.removeEventListener("open-data-erasure-modal", handleOpenErasure)
     }
   }, [])
@@ -264,6 +275,10 @@ export function GlobalUXShell({ children }: { children: React.ReactNode }) {
         "labResults",
         "trigger_blocklist",
         "ftc_local_storage_consent",
+        "ftc_care_team_ids",
+        "ftc_community_providers",
+        "ftc_directory_location",
+        "ftc_provider_reports",
       ]
       const count = appKeys.filter((k) => localStorage.getItem(k) !== null).length
       setStoredKeyCount(count)
@@ -341,29 +356,15 @@ export function GlobalUXShell({ children }: { children: React.ReactNode }) {
     setTimeout(() => setCopiedEmail(null), 2000)
   }
 
-  const mobileNavItems = [
-    { href: "/", label: "Home", icon: Home },
-    { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { href: "/restrooms", label: "Restrooms", icon: MapPin },
-    { href: "/scanner", label: "Scan", icon: Camera },
-    { href: "/compiler", label: "Recipes", icon: ChefHat },
-    { href: "/tracker", label: "Tracker", icon: Activity },
-  ]
-
   return (
     <>
-      {/* Interactive Lavender Mouse Follower & Ambient Glow Effect */}
-      <MouseEffect />
-
-      {/* 1. Skip to Main Content Accessibility Link */}
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-md focus:bg-[#d9c8fa] focus:text-[#120d1d] focus:font-bold focus:shadow-lg no-print"
       >
-        Skip to main content ↓
+        Skip to main content
       </a>
 
-      {/* 2. Top Scroll Progress Bar */}
       <div
         className="fixed top-0 left-0 right-0 h-[3px] z-[70] bg-transparent pointer-events-none no-print"
         role="progressbar"
@@ -378,44 +379,18 @@ export function GlobalUXShell({ children }: { children: React.ReactNode }) {
         />
       </div>
 
-      {/* 3. Main Page Content with Seamless Route Transition */}
       <div
         id="main-content"
         key={pathname}
-        className="page-transition-wrapper min-h-screen flex flex-col pb-28 lg:pb-0"
+        className="page-transition-wrapper min-h-screen flex flex-col pb-24 min-[1120px]:pb-0"
       >
         {children}
       </div>
 
-      {/* 4. Mobile Bottom Navigation Bar - Floating & Lifted for Easy Tapping */}
-      <nav
-        aria-label="Mobile quick navigation"
-        className="lg:hidden fixed bottom-4 inset-x-3 sm:inset-x-6 z-50 max-w-md mx-auto bg-card/95 dark:bg-[#1a1426]/95 backdrop-blur-md border-2 border-[#b392f0]/80 dark:border-border rounded-2xl shadow-xl px-1.5 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] no-print"
-      >
-        <div className="grid grid-cols-6 gap-1 items-center">
-          {mobileNavItems.map((item) => {
-            const Icon = item.icon
-            const active = pathname === item.href
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`flex flex-col items-center justify-center py-2 px-1 rounded-xl min-h-[48px] text-[10px] font-bold transition-all ${
-                  active
-                    ? "bg-[#d9c8fa] text-[#120d1d] shadow-2xs font-extrabold"
-                    : "text-foreground hover:bg-secondary active:scale-95"
-                }`}
-              >
-                <Icon className={`h-4 w-4 mb-1 transition-transform ${active ? "scale-110" : ""}`} />
-                <span className="truncate max-w-full leading-none">{item.label}</span>
-              </Link>
-            )
-          })}
-        </div>
-      </nav>
+      <MobileLumaNav />
 
       {/* 5. Floating Quick Help / Contact & Back-to-Top Controls */}
-      <div className="fixed bottom-24 lg:bottom-6 right-4 z-40 flex flex-col items-end gap-2.5 no-print">
+      <div className="fixed bottom-24 min-[1120px]:bottom-6 right-3 min-[1120px]:right-4 z-40 flex flex-col items-end gap-2.5 no-print">
         {showBackToTop && (
           <button
             type="button"
@@ -433,10 +408,10 @@ export function GlobalUXShell({ children }: { children: React.ReactNode }) {
           onClick={() => setHelpOpen((prev) => !prev)}
           aria-label="Open help, contact, and data controls"
           title="Help & Data Controls"
-          className="h-10 px-4 rounded-full bg-[#d9c8fa] text-[#120d1d] border-2 border-[#9f7aea] shadow-md hover:bg-[#cbb5f8] flex items-center gap-2 text-xs font-bold"
+          className="hidden min-[1120px]:flex h-10 px-4 rounded-full bg-[#d9c8fa] text-[#120d1d] border-2 border-[#9f7aea] shadow-md hover:bg-[#cbb5f8] items-center gap-2 text-xs font-bold"
         >
           <HelpCircle className="h-4 w-4" />
-          <span className="hidden sm:inline">Help &amp; Data</span>
+          <span>Help &amp; Data</span>
         </button>
       </div>
 
@@ -445,7 +420,7 @@ export function GlobalUXShell({ children }: { children: React.ReactNode }) {
         <div
           role="dialog"
           aria-label="Quick Help and Contact Information"
-          className="fixed bottom-36 lg:bottom-20 right-4 z-50 w-[calc(100vw-2rem)] max-w-sm bg-card text-card-foreground border border-border rounded-xl shadow-xl p-5 no-print"
+          className="fixed bottom-24 min-[1120px]:bottom-20 right-3 min-[1120px]:right-4 z-50 w-[calc(100vw-1.5rem)] max-w-sm bg-card text-card-foreground border border-border rounded-xl shadow-xl p-5 no-print"
         >
           <div className="flex items-start justify-between gap-3 mb-3 pb-3 border-b border-border">
             <div>
@@ -525,15 +500,14 @@ export function GlobalUXShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {/* 6. Cookie & Local Storage Consent Banner (Video 3 #2 & Video 4 #4, #5) */}
       {!cookieConsentGiven && (
         <div
           role="region"
           aria-label="Local Storage and Cookie Notice"
-          className="fixed bottom-16 lg:bottom-4 left-4 right-4 lg:left-auto lg:right-6 lg:max-w-md z-50 bg-card text-card-foreground border border-border rounded-xl shadow-xl p-4 no-print"
+          className="fixed bottom-24 min-[1120px]:bottom-4 left-4 right-4 min-[1120px]:left-auto min-[1120px]:right-6 min-[1120px]:max-w-md z-50 bg-card text-card-foreground border border-border rounded-xl shadow-xl p-4 no-print"
         >
           <div className="flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-secondary text-primary shrink-0 mt-0.5">
+            <div className="p-2 rounded-lg bg-secondary text-[#4c1d95] dark:text-[#d9c8fa] shrink-0 mt-0.5">
               <Lock className="h-4 w-4" />
             </div>
             <div className="space-y-2 flex-1">
@@ -578,7 +552,6 @@ export function GlobalUXShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {/* 7. Global Site Search Modal (Ctrl+K / /) (Video 3 #3) */}
       {searchOpen && (
         <div
           className="fixed inset-0 z-[80] bg-black/50 backdrop-blur-xs flex items-start justify-center pt-16 sm:pt-24 px-4 no-print"
@@ -599,7 +572,7 @@ export function GlobalUXShell({ children }: { children: React.ReactNode }) {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search tools, FODMAP swaps (e.g., garlic, onion, milk), or IBD triggers..."
-                className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+                className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md px-1"
               />
               <button
                 type="button"
@@ -629,7 +602,7 @@ export function GlobalUXShell({ children }: { children: React.ReactNode }) {
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-foreground group-hover:text-primary truncate">
+                        <span className="text-sm font-semibold text-foreground group-hover:text-[#4c1d95] dark:group-hover:text-[#d9c8fa] truncate">
                           {item.title}
                         </span>
                         {item.badge && (
@@ -657,7 +630,6 @@ export function GlobalUXShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {/* 8. 1-Click Local Data Erasure Confirmation Modal (Video 3 #17 & Video 4 #20) */}
       {erasureModalOpen && (
         <div
           className="fixed inset-0 z-[90] bg-black/55 backdrop-blur-xs flex items-center justify-center p-4 no-print"

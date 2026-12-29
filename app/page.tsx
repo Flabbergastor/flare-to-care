@@ -23,7 +23,7 @@ import {
   Smile,
   Sun,
   Umbrella,
-  MapPin,
+  Stethoscope,
 } from "lucide-react"
 
 const DEMO_RECIPES = [
@@ -228,16 +228,11 @@ export default function HomePage() {
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <Header />
 
-      {/* Section 1: Clean High-Contrast Hero */}
-      <section className="border-b border-border py-10 md:py-16">
+      <main className="flex-1">
+      <section className="border-b border-border py-6 sm:py-10 md:py-16">
         <div className="container max-w-6xl mx-auto px-4 md:px-8">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#d9c8fa] text-[#120d1d] border-2 border-[#a882f0] text-xs font-extrabold">
-                <Heart className="h-3.5 w-3.5 text-[#4c1d95] fill-current" />
-                <span>Your Partner in Remission • 100% Private</span>
-              </div>
-
+          <div className="grid min-[1120px]:grid-cols-12 gap-8 min-[1120px]:gap-12 items-center">
+            <div className="min-[1120px]:col-span-7 space-y-5">
               <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[3.4rem] font-normal tracking-tight text-foreground leading-[1.08]">
                 Eat with confidence alongside Crohn&apos;s &amp; Colitis.
               </h1>
@@ -277,8 +272,7 @@ export default function HomePage() {
                 </Button>
               </div>
 
-              {/* High-Contrast Stat Cards */}
-              <div className="pt-2 grid grid-cols-3 gap-3 max-w-lg">
+              <div className="pt-2 grid grid-cols-1 min-[440px]:grid-cols-3 gap-2.5 sm:gap-3 max-w-lg">
                 <div className="p-3.5 rounded-2xl bg-[#d9c8fa] text-[#120d1d] border-2 border-[#a882f0]">
                   <p className="font-editorial text-xl sm:text-2xl font-bold text-[#120d1d]">100% Private</p>
                   <p className="text-xs text-[#120d1d] font-bold">Stays on your device</p>
@@ -295,7 +289,7 @@ export default function HomePage() {
             </div>
 
             {/* Right Column: Live Interactive Preview */}
-            <div className="lg:col-span-5 w-full">
+            <div className="min-[1120px]:col-span-5 w-full">
               <div className="editorial-card overflow-hidden">
                 <div className="px-4 py-3.5 bg-[#d9c8fa] text-[#120d1d] border-b-2 border-[#a882f0] flex items-center justify-between gap-2">
                   <span className="text-xs font-extrabold uppercase tracking-wider text-[#120d1d]">
@@ -391,9 +385,9 @@ export default function HomePage() {
                       <span className="text-xs text-foreground font-semibold">Have your own recipe?</span>
                       <Link
                         href="/compiler"
-                        className="text-xs font-extrabold text-[#4c1d95] dark:text-[#d9c8fa] hover:underline inline-flex items-center gap-1"
+                        className="text-xs font-extrabold text-[#4c1d95] dark:text-[#d9c8fa] hover:underline"
                       >
-                        Open Recipe Swapper <ArrowRight className="h-3.5 w-3.5" />
+                        Open Recipe Swapper
                       </Link>
                     </div>
                   </div>
@@ -444,9 +438,9 @@ export default function HomePage() {
                       <span className="text-xs text-foreground font-semibold">Check a food package now:</span>
                       <Link
                         href="/scanner"
-                        className="text-xs font-extrabold text-[#4c1d95] dark:text-[#d9c8fa] hover:underline inline-flex items-center gap-1"
+                        className="text-xs font-extrabold text-[#4c1d95] dark:text-[#d9c8fa] hover:underline"
                       >
-                        Open Label Scanner <ArrowRight className="h-3.5 w-3.5" />
+                        Open Label Scanner
                       </Link>
                     </div>
                   </div>
@@ -457,7 +451,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 2: Quick Daily Gut Check-In */}
       <section className="py-10 border-b border-border bg-secondary/50">
         <div className="container max-w-6xl mx-auto px-4 md:px-8">
           <div className="editorial-card p-6 sm:p-8">
@@ -503,7 +496,6 @@ export default function HomePage() {
                 <Button asChild className="font-extrabold rounded-xl">
                   <Link href={activeMood.ctaHref}>
                     {activeMood.ctaLabel}
-                    <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
               </div>
@@ -526,52 +518,85 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 3: 6 Simple Tools */}
       <section className="py-14 border-b border-border">
-        <div className="container max-w-6xl mx-auto px-4 md:px-8">
-          <div className="max-w-xl mb-8 space-y-1.5">
+        <div className="container max-w-6xl mx-auto px-4 md:px-8 space-y-6">
+          <div className="max-w-xl space-y-1.5">
             <h2 className="font-editorial text-3xl sm:text-4xl text-foreground">
               Daily Tools for Store &amp; Kitchen
             </h2>
             <p className="text-sm sm:text-base text-foreground font-medium">
-              Simple tools designed to take the guesswork out of eating with IBD.
+              Simple tools designed to take the guesswork out of eating and finding care with IBD.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 min-[821px]:grid-cols-2 gap-5">
             {[
               {
                 icon: Camera,
                 title: "Food Label Scanner",
-                description: "Snap a photo of any ingredient label or menu to spot hidden gut triggers.",
+                description: "Snap a photo of any ingredient label or menu to spot hidden gut triggers before you buy.",
                 href: "/scanner",
                 cta: "Scan a Label",
               },
               {
+                icon: Stethoscope,
+                title: "Care & Wellness Directory",
+                description: "Find nearby doctors, dietitians, therapists, acupuncturists, and PTs ranked by distance.",
+                href: "/directory",
+                cta: "Find Care Nearby",
+              },
+            ].map((mod) => {
+              const Icon = mod.icon
+              return (
+                <Link
+                  key={mod.title}
+                  href={mod.href}
+                  className="editorial-card editorial-card-interactive p-6 flex flex-col justify-between gap-5"
+                >
+                  <div className="space-y-3">
+                    <span className="h-11 w-11 rounded-xl bg-[#d9c8fa] text-[#120d1d] border-2 border-[#a882f0] flex items-center justify-center">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="font-editorial text-2xl font-medium text-foreground">{mod.title}</h3>
+                    <p className="text-sm text-foreground font-medium leading-relaxed">{mod.description}</p>
+                  </div>
+                  <div>
+                    <span className="inline-flex items-center text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-[#d9c8fa] text-[#120d1d]">
+                      {mod.cta}
+                    </span>
+                  </div>
+                </Link>
+              )
+            })}
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-4">
+            {[
+              {
                 icon: ChefHat,
                 title: "Recipe Swapper",
-                description: "Turn any recipe link or ingredient list into a gentle, gut-friendly meal.",
+                description: "Turn any recipe link or ingredient list into a gentle meal.",
                 href: "/compiler",
                 cta: "Swap a Recipe",
               },
               {
                 icon: Activity,
                 title: "Symptom & Med Tracker",
-                description: "Log daily pain, energy, and flare triggers alongside medication reminders.",
+                description: "Log daily pain, energy, flare notes, and medication reminders.",
                 href: "/tracker",
                 cta: "Track Symptoms",
               },
               {
                 icon: Utensils,
                 title: "Color Diet Guide",
-                description: "Match your meals to how you feel with Green, Yellow, and White food lists.",
+                description: "Match meals to how you feel with Green, Yellow, and White lists.",
                 href: "/diet",
                 cta: "View Color Diet",
               },
               {
                 icon: FileText,
                 title: "Lab & Doctor Reports",
-                description: "Track lab trends and print a clean 1-page summary for your GI doctor.",
+                description: "Track lab trends and print a clean 1-page summary for visits.",
                 href: "/reports",
                 cta: "View Reports",
               },
@@ -581,21 +606,16 @@ export default function HomePage() {
                 <Link
                   key={mod.title}
                   href={mod.href}
-                  className="editorial-card editorial-card-interactive p-5 flex flex-col justify-between group"
+                  className="editorial-card editorial-card-interactive p-4 flex items-start gap-4"
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="h-10 w-10 rounded-xl bg-[#d9c8fa] text-[#120d1d] border-2 border-[#a882f0] flex items-center justify-center">
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <ArrowRight className="h-4 w-4 text-foreground group-hover:translate-x-1 transition-transform" />
-                    </div>
+                  <span className="h-10 w-10 rounded-xl bg-secondary text-[#4c1d95] dark:text-[#d9c8fa] border border-border flex items-center justify-center shrink-0 mt-0.5">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0 space-y-1">
                     <h3 className="font-editorial text-xl font-medium text-foreground">{mod.title}</h3>
-                    <p className="text-sm text-foreground font-medium leading-snug">{mod.description}</p>
-                  </div>
-                  <div className="pt-4 mt-4 border-t border-border">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-[#d9c8fa] text-[#120d1d]">
-                      {mod.cta} →
+                    <p className="text-sm text-muted-foreground font-medium leading-snug">{mod.description}</p>
+                    <span className="inline-block pt-1 text-xs font-extrabold text-[#4c1d95] dark:text-[#d9c8fa]">
+                      {mod.cta}
                     </span>
                   </div>
                 </Link>
@@ -605,7 +625,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 4: Concise Color Diet System */}
       <section className="py-14 border-b border-border bg-secondary/40">
         <div className="container max-w-6xl mx-auto px-4 md:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
@@ -620,12 +639,11 @@ export default function HomePage() {
             <Button asChild className="font-extrabold rounded-xl self-start md:self-auto">
               <Link href="/diet">
                 Open Diet Tracker
-                <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 min-[781px]:grid-cols-3 gap-5">
             <div className="editorial-card p-5 space-y-3">
               <div className="flex items-center justify-between border-b border-border pb-3">
                 <div className="flex items-center gap-2">
@@ -689,7 +707,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 5: Short FAQ */}
       <section className="py-14">
         <div className="container max-w-3xl mx-auto px-4 md:px-8">
           <div className="text-center mb-8 space-y-1">
@@ -729,6 +746,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>

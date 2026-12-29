@@ -15,7 +15,7 @@ import {
   Utensils,
   FileText,
   Heart,
-  MapPin,
+  Stethoscope,
 } from "lucide-react"
 
 interface LocalStats {
@@ -59,10 +59,9 @@ export default function DashboardPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Header />
 
-      <main className="flex-1 py-8 md:py-12">
-        <div className="container max-w-6xl mx-auto px-4 md:px-8 space-y-8">
-          {/* High-Contrast #d9c8fa Welcome Banner */}
-          <div className="lavender-hero-banner p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <main className="flex-1 py-5 sm:py-8 md:py-12">
+        <div className="container max-w-6xl mx-auto px-4 md:px-8 space-y-6 sm:space-y-8">
+          <div className="lavender-hero-banner p-4 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#120d1d] text-xs font-extrabold border-2 border-[#120d1d]/15">
                 <Heart className="h-3.5 w-3.5 text-[#4c1d95] fill-current" />
@@ -98,8 +97,7 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Quick Stats Row */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 min-[680px]:grid-cols-3 min-[1020px]:grid-cols-5 gap-3 sm:gap-4">
             {[
               { label: "Symptom Logs", value: stats.symptomCount, href: "/tracker" },
               { label: "Logged Meals", value: stats.mealCount, href: "/diet" },
@@ -110,7 +108,7 @@ export default function DashboardPage() {
               <Link
                 key={stat.label}
                 href={stat.href}
-                className="editorial-card editorial-card-interactive p-4 flex flex-col justify-between group"
+                className="editorial-card editorial-card-interactive p-4 flex flex-col justify-between group last:col-span-2 min-[680px]:last:col-span-1"
               >
                 <span className="text-xs font-extrabold text-foreground">{stat.label}</span>
                 <div className="flex items-baseline justify-between mt-2">
@@ -131,7 +129,7 @@ export default function DashboardPage() {
               Quick Tools
             </h2>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 min-[700px]:grid-cols-2 min-[1040px]:grid-cols-3 gap-4 sm:gap-5">
               <div className="editorial-card editorial-card-interactive p-6 flex flex-col justify-between space-y-5">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between border-b border-border pb-3">
@@ -181,16 +179,40 @@ export default function DashboardPage() {
                   </Link>
                 </Button>
               </div>
+
+              <div className="editorial-card editorial-card-interactive p-6 flex flex-col justify-between space-y-5 min-[700px]:col-span-2 min-[1040px]:col-span-1">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between border-b border-border pb-3">
+                    <span className="h-10 w-10 rounded-xl bg-[#d9c8fa] text-[#120d1d] border-2 border-[#a882f0] flex items-center justify-center">
+                      <Stethoscope className="h-5 w-5" />
+                    </span>
+                    <span className="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#d9c8fa] text-[#120d1d]">
+                      Nearby Care
+                    </span>
+                  </div>
+                  <h3 className="font-editorial text-2xl text-foreground">
+                    Care &amp; Wellness Directory
+                  </h3>
+                  <p className="text-sm text-foreground font-medium leading-snug">
+                    Find nearby GI doctors, dietitians, therapists, acupuncturists, and PTs ranked by distance.
+                  </p>
+                </div>
+                <Button asChild className="w-full font-extrabold rounded-xl">
+                  <Link href="/directory">
+                    Open Care Directory
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
             </div>
           </section>
 
-          {/* Daily Health Tracking */}
           <section className="space-y-4">
             <h2 className="font-editorial text-2xl sm:text-3xl text-foreground">
               Daily Health Tracking
             </h2>
 
-            <div className="grid md:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 min-[780px]:grid-cols-3 gap-4 sm:gap-5">
               {[
                 {
                   icon: Activity,

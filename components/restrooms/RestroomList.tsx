@@ -334,7 +334,7 @@ export function RestroomList() {
           </div>
 
           {/* Feature tiles */}
-          <div className="grid grid-cols-3 md:grid-cols-1 gap-2.5 md:self-center">
+          <div className="grid grid-cols-1 min-[480px]:grid-cols-3 md:grid-cols-1 gap-2.5 md:self-center">
             {[
               { icon: LocateFixed, title: "One-tap GPS", text: "Nearest first, with walk times" },
               { icon: Accessibility, title: "Filter what matters", text: "Accessible & single-stall" },
@@ -476,7 +476,7 @@ export function RestroomList() {
 
       {/* ── RESULTS ─────────────────────────────────────── */}
       {!isBusy && !error && restrooms.length > 0 && (
-        <section className="grid lg:grid-cols-[1fr_340px] gap-5 items-start">
+        <section className="grid min-[1040px]:grid-cols-[1fr_320px] gap-5 items-start">
           <div className="space-y-4 min-w-0">
             {/* Results toolbar */}
             <div className="editorial-card p-4 space-y-3">

@@ -135,7 +135,7 @@ export function RestroomSubmissionClient() {
     e.preventDefault()
 
     if (form.middleName.trim() !== "") {
-      setNotice("Thanks — restroom saved!")
+      setNotice("Thanks, restroom saved!")
       return
     }
 
@@ -203,7 +203,7 @@ export function RestroomSubmissionClient() {
         middleName: "",
       })
       setPreviewMode(false)
-      setNotice("Thanks — restroom saved to our community database!")
+      setNotice("Thanks, restroom saved to our community database!")
       void loadSubs()
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to save restroom.")

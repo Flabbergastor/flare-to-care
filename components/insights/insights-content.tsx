@@ -187,7 +187,7 @@ export default function InsightsContent() {
     if (symptomData.length === 0 || dietData.length === 0) {
       newInsights.push({
         type: "recommendation",
-        title: "Start Tracking Your Journey",
+        title: "Start Logging Symptoms & Meals",
         description:
           "Begin logging your symptoms and diet regularly to help identify patterns and triggers. Consistent tracking is key to understanding your IBD.",
         severity: "info",
@@ -225,7 +225,7 @@ export default function InsightsContent() {
           <Lightbulb className="h-16 w-16 text-purple-600 mx-auto mb-4" />
           <h1 className="text-4xl font-bold mb-4 text-gray-900">Symptom & Trigger Insights</h1>
           <p className="text-lg text-gray-700 max-w-2xl mx-auto">
-            AI-powered analysis of your symptoms and diet to identify patterns and potential triggers
+            On-device pattern checks across your symptom logs and meals to spot possible triggers.
           </p>
         </div>
 
